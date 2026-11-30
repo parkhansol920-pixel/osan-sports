@@ -160,6 +160,9 @@ button{font:inherit;color:inherit}
 .onb{max-width:620px;align-items:center;text-align:center;overflow-y:auto}
 .onb h3{margin:2px 0 0;font-size:clamp(22px,4.6vw,30px)}
 .ochs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;width:100%}
+#resetBtn{background:#ffe5e3;color:#d92d20}
+#resetBtn.armed{background:#ff3b30;color:#fff;animation:shk .35s}
+.ochs.one{grid-template-columns:minmax(0,200px);justify-content:center}
 .och.legend{background:linear-gradient(180deg,#fff7d6,#ffe1a8)}
 .och{border:4px solid #e6eefc;background:#fff;border-radius:22px;padding:8px 6px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .15s}
 .och img{width:100%;max-width:130px;aspect-ratio:1;object-fit:contain}
@@ -322,7 +325,8 @@ button{font:inherit;color:inherit}
 <div id="onbOv" class="modal hidden"><div class="rpanel onb"><div class="rhead" style="width:100%;justify-content:flex-end;min-height:0"><button class="ibtn hidden" id="onbClose">닫기 ✕</button></div>
   <h3 id="onbTitle"></h3><div class="rnote" id="onbSub"></div><div class="ochs" id="onbChars"></div>
   <div class="rnote" style="margin-top:4px">랭킹에 보일 닉네임 (최대 12자)</div><input id="onbNick" maxlength="12" placeholder="예: 오산달리기왕" autocomplete="off">
-  <button class="big" id="onbGo"></button></div></div>
+  <button class="big" id="onbGo"></button>
+  <div id="resetBox" class="hidden" style="width:100%;border-top:2px dashed #e6eefc;margin-top:8px;padding-top:10px;text-align:center"><div class="rnote" style="margin-bottom:6px">캐릭터·코인·메달·꾸미기가 모두 지워지고 처음 화면으로 돌아가요</div><button class="ibtn" id="resetBtn"></button></div></div></div>
 <div id="play" class="screen hidden">
   <div class="topbar"><button class="pbtn" id="backBtn">← 종목 선택</button><div class="ttl" id="pTitle"></div><button class="pbtn" id="muteBtn">🔊</button></div>
   <div id="stage"><div id="wrap"><canvas id="gc"></canvas><div id="ov" class="off"></div></div></div>
@@ -1711,9 +1715,6 @@ function renderShop() {
     if (own) { onEquip(); persist(); Snd.click(); shopSel = null; }
     else if (isSel(t, k)) { if (Save.coins < pr) { Snd.bad(); return; } Save.coins -= pr; onBuy(); onEquip(); persist(); buyFx(); shopSel = null; }
     else { shopSel = [t, k]; Snd.click(); } renderShop(); });
-  const g0 = sec('🧑‍🤝‍🧑 친구 (사면 프로필에서 바꿔 쓸 수 있어요)');
-  for (const k in CHARS) { const c = CHARS[k], im = document.createElement('img'); im.className = 'cimg'; im.src = charURL('plain', k, null, '');
-    perm(g0, 'ch', k, im, c.name, c.price, Save.own.chars.includes(k), curChar() === k, () => { Save.ch = k; Rank.lastSent = ''; Rank.push(); }, () => Save.own.chars.push(k), c.perk); }
   const g1 = sec('🎒 게임 도우미 (한 번 쓰면 사라져요 · 게임 시작 화면에서 골라요)');
   for (const k in ITEMS) { const [ic, nm, ds, pr] = ITEMS[k]; mk(g1, ic, nm, `🪙 ${pr} · 보유 ${Save.inv[k]}`, ds, Save.coins < pr ? 'poor' : '', () => {
     if (Save.coins < pr) { Snd.bad(); return; } Save.coins -= pr; Save.inv[k]++; persist(); buyFx(); renderShop(); }); }
@@ -1725,7 +1726,7 @@ function renderShop() {
     for (const k in DECO[slot]) { const [nm, ic, pr] = DECO[slot][k]; perm(gr, slot, k, ic, nm, pr, Save.own[slot].includes(k), Save.eq[slot] === k, () => { Save.eq[slot] = k; }, () => Save.own[slot].push(k)); } }
   let pch = curChar(), peq = Object.assign({}, Save.eq), pcol = Save.eq.color;
   if (shopSel) { const [t, k] = shopSel; if (t === 'ch') pch = k; else if (t === 'color') pcol = k; else peq[t] = k; }
-  const price = shopSel ? (shopSel[0] === 'ch' ? CHARS[shopSel[1]].price : shopSel[0] === 'color' ? COLORS[shopSel[1]][2] : DECO[shopSel[0]][shopSel[1]][2]) : 0;
+  const price = shopSel ? (shopSel[0] === 'color' ? COLORS[shopSel[1]][2] : DECO[shopSel[0]][shopSel[1]][2]) : 0;
   $('prevN').textContent = shopSel ? `미리보기 · 한 번 더 누르면 구매 (🪙 ${price})` : `지금 내 ${CHARS[curChar()].name}`;
   drawPrev(pch, pcol, peq);
 }
@@ -1734,18 +1735,29 @@ function drawPrev(ch, col, eq) { const c = $('prevC'), x = c.getContext('2d'); x
 
 /* ===== onboarding / profile ===== */
 let obSel = null, obMode = 'first';
-function openOnb(mode) { obMode = mode; obSel = curChar(); if (mode === 'first') obSel = null; $('onbOv').classList.remove('hidden'); $('onbTitle').textContent = mode === 'first' ? '어떤 친구로 참가할까요?' : '내 프로필'; $('onbSub').textContent = mode === 'first' ? '한 명을 무료로 골라요 · 다른 친구는 나중에 상점에서 데려올 수 있어요' : '친구를 바꾸거나 닉네임을 고칠 수 있어요';
-  $('onbNick').value = Rank.nick || ''; $('onbGo').textContent = mode === 'first' ? '🏁 대회 참가하기!' : '저장하기'; $('onbClose').classList.toggle('hidden', mode === 'first'); renderOnb(); }
-function renderOnb() { const L = $('onbChars'); L.innerHTML = '';
-  for (const k in CHARS) { if (obMode === 'first' && CHARS[k].legend) continue; const c = CHARS[k], own = obMode === 'first' || Save.own.chars.includes(k), b = document.createElement('button'); b.className = 'och' + (obSel === k ? ' on' : '') + (own ? '' : ' lock'); b.style.setProperty('--cc', c.col);
-    b.innerHTML = '<img alt=""><b></b><i></i><small></small>'; b.querySelector('img').src = charURL('plain', k, obMode === 'first' ? null : undefined, obMode === 'first' || k !== curChar() ? '' : undefined); b.querySelector('b').textContent = c.name; b.querySelector('i').textContent = c.intro; b.querySelector('small').textContent = own ? c.perk : `🔒 상점에서 🪙${c.price}`; if (c.legend) b.classList.add('legend');
-    b.onclick = () => { Snd.init(); if (!own) { Snd.bad(); return; } obSel = k; Snd.tone(660 + Object.keys(CHARS).indexOf(k) * 120, .12, 'square', .08); renderOnb(); }; L.appendChild(b); } }
+function openOnb(mode) { obMode = mode; obSel = mode === 'first' ? null : curChar(); $('onbOv').classList.remove('hidden');
+  $('onbTitle').textContent = mode === 'first' ? '어떤 친구로 참가할까요?' : '내 프로필';
+  $('onbSub').textContent = mode === 'first' ? '⚠️ 한 번 고르면 바꿀 수 없어요! 신중하게 골라 주세요' : '캐릭터는 바꿀 수 없어요 · 닉네임은 고칠 수 있어요';
+  $('onbNick').value = Rank.nick || ''; $('onbGo').textContent = mode === 'first' ? '🏁 대회 참가하기!' : '닉네임 저장';
+  $('onbClose').classList.toggle('hidden', mode === 'first'); $('resetBox').classList.toggle('hidden', mode === 'first'); resetArm(false); renderOnb(); }
+function renderOnb() { const L = $('onbChars'); L.innerHTML = ''; L.classList.toggle('one', obMode !== 'first');
+  for (const k in CHARS) { if (obMode !== 'first' && k !== curChar()) continue; const c = CHARS[k], b = document.createElement('button'); b.className = 'och' + (obSel === k ? ' on' : ''); b.style.setProperty('--cc', c.col);
+    b.innerHTML = '<img alt=""><b></b><i></i><small></small>'; b.querySelector('img').src = charURL('plain', k, obMode === 'first' ? null : undefined, obMode === 'first' ? '' : undefined); b.querySelector('b').textContent = c.name; b.querySelector('i').textContent = c.intro; b.querySelector('small').textContent = c.perk;
+    if (obMode === 'first') b.onclick = () => { Snd.init(); obSel = k; Snd.tone(660 + Object.keys(CHARS).indexOf(k) * 120, .12, 'square', .08); renderOnb(); }; L.appendChild(b); } }
 function onbGo() { const nick = $('onbNick').value.replace(/\s+/g, ' ').trim().slice(0, 12);
   if (!obSel) { $('onbChars').classList.remove('shake'); void $('onbChars').offsetWidth; $('onbChars').classList.add('shake'); Snd.bad(); return; }
   if (!nick) { $('onbNick').focus(); $('onbNick').classList.add('need'); Snd.bad(); return; }
-  Save.ch = obSel; if (!Save.own.chars.includes(obSel)) Save.own.chars.push(obSel); Save.onb = 1; persist();
+  if (obMode === 'first') { Save.ch = obSel; Save.own.chars = [obSel]; Save.onb = 1; persist(); }
   Rank.nick = nick; try { localStorage.setItem('osanNick', nick); } catch (e) {} Rank.lastSent = ''; Rank.push();
-  $('onbOv').classList.add('hidden'); Snd.fanfare(); Office.refreshMe(); Office.O.me.pop = .6; renderHub(); refreshRankUI(); }
+  $('onbOv').classList.add('hidden'); Snd.fanfare(); Office.refreshMe(); if (obMode === 'first') Office.O.me.pop = .6; renderHub(); refreshRankUI(); }
+let resetArmed = false;
+function resetArm(on) { resetArmed = on; const b = $('resetBtn'); b.classList.toggle('armed', on); b.textContent = on ? '⚠️ 정말요? 한 번 더 누르면 모두 지워져요' : '🗑️ 처음부터 다시 하기'; }
+async function doReset() { const b = $('resetBtn'); b.disabled = true; b.textContent = '지우는 중…';
+  try { if (Rank.db && Rank.me) await Promise.race([Rank.db.doc('scores/' + Rank.me).set({ v: 2, b: {}, pts: 0, g: [0, 0, 0], nick: '', ch: '', t: Date.now() }), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
+  try { if (Office.O.ref) await Promise.race([Office.O.ref.remove(), new Promise(r => setTimeout(r, 1500))]); if (Office.O.db && Office.O.uid) Office.O.db.ref('news/' + Office.O.uid).remove(); } catch (e) {}
+  try { localStorage.removeItem(SKEY); localStorage.removeItem('osanNick'); } catch (e) {}
+  location.reload(); }
+$('resetBtn').onclick = () => { Snd.init(); if (!resetArmed) { resetArm(true); Snd.bad(); setTimeout(() => { if (resetArmed) resetArm(false); }, 5000); } else doReset(); };
 $('onbGo').onclick = onbGo; $('onbNick').addEventListener('keydown', e => { e.stopPropagation(); $('onbNick').classList.remove('need'); if (e.key === 'Enter') onbGo(); });
 $('onbClose').onclick = () => $('onbOv').classList.add('hidden');
 $('profBtn').onclick = () => { Snd.init(); openOnb('edit'); };
