@@ -37,10 +37,10 @@ button{font:inherit;color:inherit}
 /* hub */
 #hub{display:block;overflow-y:auto;padding:12px 12px 24px}
 #hub>*{margin-left:auto;margin-right:auto}
-#hub>.topline,#hub>#emb,#hub>.chatbar{display:flex}
+#hub>.topline,#hub>#emb,#hub>.officeRow{display:flex}
 #hub>.hero,#hub>#map{display:block}
 #hub>.foot{text-align:center}
-.topline{width:100%;max-width:760px;display:flex;align-items:center;gap:8px;margin-bottom:10px;flex:none}
+.topline{width:100%;max-width:1120px;display:flex;align-items:center;gap:8px;margin-bottom:10px;flex:none}
 .coinpill{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px 14px 6px 8px;font-weight:900;font-size:18px;box-shadow:0 4px 0 #b9d7ee;color:#a86b00}
 .coinpill i{font-style:normal;font-size:22px}
 .topline .sp{flex:1}
@@ -48,7 +48,7 @@ button{font:inherit;color:inherit}
 .pbtn.y{background:linear-gradient(180deg,#ffe46b,#ffbf1f);color:#4a2a00;box-shadow:0 4px 0 #d98e00}
 .pbtn.p{background:linear-gradient(180deg,#ff8fc0,#ff5a9c);color:#fff;box-shadow:0 4px 0 #c93676}
 .pbtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
-.hero{position:relative;width:100%;max-width:760px;border-radius:26px;overflow:hidden;flex:none;border:5px solid #fff;box-shadow:0 8px 0 #9cc9ea,0 16px 30px rgba(30,90,160,.25)}
+.hero{position:relative;width:100%;max-width:760px;margin:0 auto;border-radius:26px;overflow:hidden;flex:none;border:5px solid #fff;box-shadow:0 8px 0 #9cc9ea,0 16px 30px rgba(30,90,160,.25)}
 .hero canvas{display:block;width:100%;height:auto}
 .hero .ttl{position:absolute;left:14px;top:10px;pointer-events:none}
 .hero h1{margin:0;font-size:clamp(26px,5.6vw,46px);line-height:1;letter-spacing:-1px;color:#fff;
@@ -204,10 +204,31 @@ button{font:inherit;color:inherit}
 @media (max-width:640px){#map{aspect-ratio:760/2550}.node.nbig{width:29%}.node .bst{font-size:10.5px}.node .lbl{margin-top:9px;padding:3px 11px}}
 .hero canvas{touch-action:manipulation;cursor:pointer}
 .tapnote{position:absolute;right:10px;bottom:10px;font-size:12px;background:rgba(255,255,255,.85);border-radius:999px;padding:3px 10px;pointer-events:none}
-.chatbar{width:100%;max-width:760px;margin:12px auto 0;display:flex;gap:6px;align-items:center}
+.officeRow{width:100%;max-width:1120px;gap:12px;align-items:stretch;flex:none}
+.officeL{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
+.officeL .hero{max-width:none}
+.emorow{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.chatP{flex:0 0 330px;display:flex;flex-direction:column;background:#fff;border-radius:26px;border:5px solid #fff;box-shadow:0 8px 0 #9cc9ea,0 16px 30px rgba(30,90,160,.25);overflow:hidden;position:relative;max-height:var(--ch,520px)}
+.chatH{padding:10px 14px;background:linear-gradient(180deg,#5aa8ff,#2f7bff);color:#fff;font-size:17px;flex:none}
+.chatH span{font-size:13px;opacity:.85;margin-left:4px}
+.chatL{flex:1;min-height:0;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:7px;background:#f3f8ff}
+.cm{display:flex;gap:6px;align-items:flex-end;max-width:92%}
+.cm img{width:30px;height:30px;object-fit:contain;flex:none;background:#fff;border-radius:50%;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.cm .bx{display:flex;flex-direction:column;min-width:0}
+.cm .nm{font-size:12px;color:var(--sub);margin:0 0 2px 4px}
+.cm .tx{background:#fff;border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:15px;line-height:1.35;word-break:break-all;box-shadow:0 2px 0 rgba(0,0,0,.06);user-select:text;-webkit-user-select:text}
+.cm .tm{font-size:10.5px;color:#9aa6c4;margin:0 4px 2px;flex:none}
+.cm.me{align-self:flex-end;flex-direction:row-reverse}
+.cm.me .tx{background:#ffe46b;border-radius:14px 14px 4px 14px}
+.cm.me .nm{display:none}
+.cs{align-self:center;font-size:12px;color:#7a86a8;background:#e6eefc;border-radius:999px;padding:3px 10px;text-align:center}
+.cs.medal{background:#fff4c2;color:#a86b00}
+.chatNew{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);border:none;border-radius:999px;padding:5px 12px;background:#2f7bff;color:#fff;font-size:13px;cursor:pointer;box-shadow:0 3px 0 #1b56c4}
+.chatbar{display:flex;gap:6px;align-items:center;padding:8px;background:#fff;flex:none}
+@media (max-width:760px){.officeRow{flex-direction:column}.chatP{flex:none;height:230px;max-height:none}}
 #chatIn{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 14px;border-radius:999px;border:3px solid #fff;background:#fffbea;color:var(--ink);outline:none;user-select:text;-webkit-user-select:text;box-shadow:inset 0 2px 4px rgba(0,0,0,.08),0 4px 0 #b9d7ee}
 #chatIn:focus{border-color:#ffcc1f}
-.chatbar .pbtn{padding:9px 14px}
+.chatbar .pbtn{padding:9px 12px;font-size:14px;white-space:nowrap}
 .emo{border:none;cursor:pointer;font-size:20px;width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08),0 4px 0 #b9d7ee;flex:none}
 .emo:active{transform:translateY(3px) scale(.92)}
 @media (max-width:480px){.emo{width:36px;height:36px;font-size:17px}.chatbar{gap:4px}#chatIn{font-size:15px;padding:9px 11px}}
@@ -280,9 +301,12 @@ button{font:inherit;color:inherit}
 <body oncontextmenu="return false">
 <div id="hub" class="screen">
   <div class="topline"><button class="prof" id="profBtn"></button><div class="coinpill"><i>🪙</i><span id="coinT">0</span></div><div class="sp"></div><button class="pbtn y" id="shopBtn">🏪 상점</button><button class="pbtn p" id="heroRank">🏆 랭킹</button></div>
-  <div class="hero"><canvas id="heroC" width="980" height="700"></canvas><div class="tapnote">👆 바닥을 누르면 걸어가요</div></div>
-  <div class="chatbar"><input id="chatIn" maxlength="40" placeholder="말풍선으로 인사해요 (5초 동안 보여요)" autocomplete="off" enterkeyhint="send"><button id="chatGo" class="pbtn y">💬</button>
-    <button class="emo">👋</button><button class="emo">😆</button><button class="emo">🎉</button><button class="emo">👍</button></div>
+  <div class="officeRow">
+    <div class="officeL"><div class="hero"><canvas id="heroC" width="980" height="700"></canvas><div class="tapnote">👆 바닥을 누르면 걸어가요</div></div>
+      <div class="emorow"><button class="emo">👋</button><button class="emo">😆</button><button class="emo">🎉</button><button class="emo">👍</button><button class="emo">❤️</button><button class="emo">😢</button></div></div>
+    <div class="chatP"><div class="chatH">💬 사무실 대화 <span id="chatCnt"></span></div><div class="chatL" id="chatL"></div><button class="chatNew hidden" id="chatNew">⬇ 새 대화</button>
+      <div class="chatbar"><input id="chatIn" maxlength="40" placeholder="메시지 입력 (Enter)" autocomplete="off" enterkeyhint="send"><button id="chatGo" class="pbtn y">보내기</button></div></div>
+  </div>
   <div id="emb" class="emblem"></div>
   <div id="map"><svg id="mapSvg" viewBox="0 0 760 2100" preserveAspectRatio="none"></svg><div id="board"></div></div>
   <div class="foot">MADE BY HANSOL</div>
@@ -1455,7 +1479,7 @@ def({ id: 'alkkagi', name: '알까기 연승 도전', short: '알까기', img: '
 const Office = (() => {
   const OW = 760, OH = 540, FY0 = 205, FY1 = 515;
   const DESKS = [[70, 250, 170], [520, 250, 170], [55, 445, 150], [555, 445, 150]];
-  const O = { me: null, others: {}, db: null, ref: null, on: false, online: 1, toasts: [], off: 0, lastSay: 0, err: '' };
+  const O = { onLog: null, logged: {}, me: null, others: {}, db: null, ref: null, on: false, online: 1, toasts: [], off: 0, lastSay: 0, err: '' };
   const encEq = () => [Save.eq.color || '', Save.eq.hat || '', Save.eq.face || '', Save.eq.body || ''].join('|');
   const decEq = s => { const [color, hat, face, body] = String(s || '').split('|'); return { color: color || '', hat: hat || '', face: face || '', body: body || '' }; };
   const now = () => Date.now() + O.off;
@@ -1474,23 +1498,29 @@ const Office = (() => {
       db.ref('.info/connected').on('value', s => { O.on = !!s.val(); if (O.on) { O.ref = db.ref('office/' + uid); O.ref.onDisconnect().remove(); O.ref.set(Object.assign(payload(), { t: firebase.database.ServerValue.TIMESTAMP })).catch(e => { O.err = 'rules'; }); } });
       const room = db.ref('office');
       const upd = s => { const id = s.key; if (id === uid) return; const d = s.val() || {}; let p = O.others[id];
-        if (!p) { p = O.others[id] = { x: +d.x || 380, y: +d.y || 480, walk: 0, dir: 1, msg: '', msgT: 0, em: '', emT: 0, pop: .6 }; }
+        if (!p) { if (O.ready) log({ sys: `${String(d.n || '친구').slice(0, 12)}님이 사무실에 들어왔어요 👋` }); p = O.others[id] = { x: +d.x || 380, y: +d.y || 480, walk: 0, dir: 1, msg: '', msgT: 0, em: '', emT: 0, pop: .6 }; }
         p.n = String(d.n || '친구').slice(0, 12); p.c = CHARS[d.c] ? d.c : 'kasan'; p.eq = decEq(d.e); [p.tx, p.ty] = [clamp(+d.x || p.x, 30, OW - 30), clamp(+d.y || p.y, FY0, FY1)];
         if (d.m && d.mt && d.mt !== p.mt) { p.mt = d.mt; if (now() - d.mt < 6000) { p.msg = String(d.m).slice(0, 40); p.msgT = 5; } }
         if (d.em && d.et && d.et !== p.et) { p.et = d.et; if (now() - d.et < 4000) { p.em = String(d.em).slice(0, 4); p.emT = 2.5; } }
         O.online = 1 + Object.keys(O.others).length; };
-      room.on('child_added', upd); room.on('child_changed', upd);
-      room.on('child_removed', s => { delete O.others[s.key]; O.online = 1 + Object.keys(O.others).length; });
+      room.on('child_added', upd); room.on('child_changed', upd); setTimeout(() => { O.ready = true; }, 2500);
+      db.ref('chat').limitToLast(60).on('child_added', s => { const d = s.val() || {}; if (!d.m) return; const m = String(d.m).slice(0, 40), mine = d.u === uid; log({ id: s.key, u: d.u, n: String(d.n || '친구').slice(0, 12), c: CHARS[d.c] ? d.c : 'kasan', m, t: d.t || now(), me: mine });
+        if (now() - (d.t || 0) < 5500) { const p = mine ? O.me : O.others[d.u]; if (p && !(mine && O.me.msgT > 0 && O.me.msg === m)) { p.msg = m; p.msgT = 5; } } });
+      room.on('child_removed', s => { const p = O.others[s.key]; if (p) log({ sys: `${p.n}님이 나갔어요` }); delete O.others[s.key]; O.online = 1 + Object.keys(O.others).length; });
       const news = db.ref('news');
-      const nw = s => { const d = s.val() || {}; if (d.t && d.t !== (O.seen || {})[s.key] && now() - d.t < 20000) { (O.seen = O.seen || {})[s.key] = d.t; toast(String(d.txt || '').slice(0, 40)); } };
+      const nw = s => { const d = s.val() || {}; if (d.t && d.t !== (O.seen || {})[s.key] && now() - d.t < 20000) { (O.seen = O.seen || {})[s.key] = d.t; if (s.key !== uid) { toast(String(d.txt || '').slice(0, 40)); log({ sys: String(d.txt || '').slice(0, 40), medal: 1 }); } } };
       news.on('child_added', nw); news.on('child_changed', nw);
     } catch (e) { O.err = 'connect'; console.warn('사무실 실시간 연결 실패', e); }
   }
+  function log(e) { if (e.id) { if (O.logged[e.id]) return; O.logged[e.id] = 1; } if (O.onLog) O.onLog(e); }
   function toast(txt) { if (txt) O.toasts.push({ txt, t: 0 }); }
   function say(txt) { txt = String(txt || '').replace(/\s+/g, ' ').trim().slice(0, 40); if (!txt) return false; if (performance.now() - O.lastSay < 900) return false; O.lastSay = performance.now();
-    O.me.msg = txt; O.me.msgT = 5; push({ m: txt, mt: typeof firebase !== 'undefined' && firebase.database ? firebase.database.ServerValue.TIMESTAMP : Date.now() }); Snd.tone(990, .05, 'sine', .08); return true; }
+    O.me.msg = txt; O.me.msgT = 5; Snd.tone(990, .05, 'sine', .08);
+    const nick = (Rank.nick || CHARS[curChar()].name).slice(0, 12);
+    if (O.db && O.on && O.uid) { try { O.db.ref('chat').push({ u: O.uid, n: nick, c: curChar(), m: txt, t: firebase.database.ServerValue.TIMESTAMP }).catch(() => log({ sys: '메시지를 보내지 못했어요 (Firebase 규칙 확인)' })); } catch (e) {} }
+    else log({ id: 'local' + Date.now(), u: 'me', n: nick, c: curChar(), m: txt, t: Date.now(), me: true }); return true; }
   function emote(em) { O.me.em = em; O.me.emT = 2.5; push({ em, et: typeof firebase !== 'undefined' && firebase.database ? firebase.database.ServerValue.TIMESTAMP : Date.now() }); Snd.tone(1200, .06, 'square', .06); }
-  function brag(txt) { toast(txt); if (!O.db || !O.uid) return; try { O.db.ref('news/' + O.uid).set({ txt: txt.slice(0, 40), t: firebase.database.ServerValue.TIMESTAMP }); } catch (e) {} }
+  function brag(txt) { toast(txt); log({ sys: txt, medal: 1 }); if (!O.db || !O.uid) return; try { O.db.ref('news/' + O.uid).set({ txt: txt.slice(0, 40), t: firebase.database.ServerValue.TIMESTAMP }); } catch (e) {} }
   function tap(x, y) { const [tx, ty] = fixTarget(x, y); O.me.tx = tx; O.me.ty = ty; push(); Snd.tone(660, .04, 'sine', .05); }
   function refreshMe() { push(); }
   function step(p, dt) { const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), sp = 240 * dt;
@@ -1552,7 +1582,7 @@ const Office = (() => {
     if (O.toasts.length) { const tt = O.toasts[0], k = Math.min(1, tt.t * 4, (4.5 - tt.t) * 3); g.globalAlpha = clamp(k, 0, 1); g.font = `19px ${FONT}`; const w = g.measureText(tt.txt).width + 40;
       g.save(); g.shadowColor = 'rgba(0,0,0,.2)'; g.shadowBlur = 10; const tg2 = g.createLinearGradient(0, 100, 0, 140); tg2.addColorStop(0, '#fff3a8'); tg2.addColorStop(1, '#ffbf1f'); g.fillStyle = tg2; rr(g, 380 - w / 2, 98 + (1 - k) * -20, w, 40, 20); g.fill(); g.restore();
       txt2(g, tt.txt, 380, 118 + (1 - k) * -20, 19, '#4a2a00'); g.globalAlpha = 1; } }
-  return { O, connect, update, draw, tap, say, emote, brag, refreshMe, OW, OH, initMe };
+  return { O, log, connect, update, draw, tap, say, emote, brag, refreshMe, OW, OH, initMe };
 })();
 
 /* ===== records & coins ===== */
@@ -1614,7 +1644,7 @@ function renderHub() {
   em.querySelector('#emBtn').onclick = () => openRank('total');
 }
 const heroC = $('heroC'), hg = heroC.getContext('2d');
-function sizeHero() { const w = heroC.clientWidth || 760; heroC.width = w * DPR; heroC.height = w * Office.OH / Office.OW * DPR; }
+function sizeHero() { const w = heroC.clientWidth || 760; heroC.width = w * DPR; heroC.height = w * Office.OH / Office.OW * DPR; requestAnimationFrame(() => { const L = document.querySelector('.officeL'); if (L) document.querySelector('.chatP').style.setProperty('--ch', L.offsetHeight + 'px'); }); }
 let heroT = 0;
 function drawHero() {
   const w = heroC.width, h = heroC.height; if (!w) return; hg.setTransform(1, 0, 0, 1, 0, 0);
@@ -1886,6 +1916,18 @@ $('rkClose').onclick = () => $('rankOv').classList.add('hidden');
 $('rankOv').addEventListener('click', e => { if (e.target.id === 'rankOv') $('rankOv').classList.add('hidden'); });
 $('heroRank').onclick = () => openRank('total');
 heroC.addEventListener('pointerdown', e => { e.preventDefault(); Snd.init(); const r = heroC.getBoundingClientRect(); Office.tap((e.clientX - r.left) / r.width * Office.OW, (e.clientY - r.top) / r.height * Office.OH); });
+const chatL = $('chatL'); let chatN = 0;
+const atBottom = () => chatL.scrollHeight - chatL.scrollTop - chatL.clientHeight < 40;
+const hhmm = t => { const d = new Date(t); return d.getHours().toString().padStart(2, '0') + ':' + d.getMinutes().toString().padStart(2, '0'); };
+Office.O.onLog = e => { const stick = atBottom(); let el;
+  if (e.sys) { el = document.createElement('div'); el.className = 'cs' + (e.medal ? ' medal' : ''); el.textContent = e.sys; }
+  else { el = document.createElement('div'); el.className = 'cm' + (e.me ? ' me' : ''); el.innerHTML = '<img alt=""><div class="bx"><div class="nm"></div><div class="tx"></div></div><div class="tm"></div>';
+    el.querySelector('img').src = charURL('plain', e.c, null, ''); el.querySelector('.nm').textContent = e.n; el.querySelector('.tx').textContent = e.m; el.querySelector('.tm').textContent = hhmm(e.t); chatN++; $('chatCnt').textContent = ''; }
+  chatL.appendChild(el); while (chatL.children.length > 120) chatL.firstChild.remove();
+  if (stick || e.me) chatL.scrollTop = chatL.scrollHeight; else $('chatNew').classList.remove('hidden'); };
+chatL.addEventListener('scroll', () => { if (atBottom()) $('chatNew').classList.add('hidden'); });
+$('chatNew').onclick = () => { chatL.scrollTop = chatL.scrollHeight; $('chatNew').classList.add('hidden'); };
+Office.log({ sys: '사무실에 오신 걸 환영해요! 바닥을 누르면 걸어가요 🙂' });
 const chatSend = () => { if (Office.say($('chatIn').value)) $('chatIn').value = ''; };
 $('chatGo').onclick = () => { Snd.init(); chatSend(); }; $('chatIn').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter' && !e.isComposing) chatSend(); });
 document.querySelectorAll('.emo').forEach(b => b.onclick = () => { Snd.init(); Office.emote(b.textContent); });
