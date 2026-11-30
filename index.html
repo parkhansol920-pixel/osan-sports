@@ -159,7 +159,8 @@ button{font:inherit;color:inherit}
 #onbOv{z-index:55}
 .onb{max-width:620px;align-items:center;text-align:center;overflow-y:auto}
 .onb h3{margin:2px 0 0;font-size:clamp(22px,4.6vw,30px)}
-.ochs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.ochs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;width:100%}
+.och.legend{background:linear-gradient(180deg,#fff7d6,#ffe1a8)}
 .och{border:4px solid #e6eefc;background:#fff;border-radius:22px;padding:8px 6px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .15s}
 .och img{width:100%;max-width:130px;aspect-ratio:1;object-fit:contain}
 .och b{font-size:19px}.och i{font-style:normal;font-size:12.5px;color:var(--sub);font-weight:800}
@@ -777,6 +778,7 @@ const CHARS = {
   kasan: { name: '까산이', intro: '오산시 대표 마스코트', perk: '⏱ 체력왕 · 시작 시간 +5초', price: 500, col: '#2f7bff' },
   otter: { name: '수달이', intro: '오산천 수영왕', perk: '💪 튼튼이 · 부딪혀도 덜 깎여요 (−10초 → −7초)', price: 500, col: '#ff8a3d' },
   kao: { name: '까오', intro: '오산시 귀염둥이', perk: '🍀 행운 · 코인 +30%', price: 500, col: '#ff5a9c' },
+  sam: { name: '삼족오', intro: '오산의 전설 (성격 나쁨)', perk: '☀️ 태양의 힘 · 시작 +3초, 코인 +15%', price: 1000, col: '#e53935', legend: true },
 };
 const COLORS = { '': ['기본색', null, 0], blue: ['하늘 파랑', [47, 123, 255], 80], red: ['딸기 빨강', [235, 64, 64], 80], green: ['풀잎 초록', [34, 170, 90], 80], purple: ['포도 보라', [140, 80, 230], 120], pink: ['벚꽃 분홍', [255, 100, 170], 120], orange: ['귤 주황', [255, 140, 20], 120], gold: ['황금색', [230, 175, 20], 250] };
 const DECO = {
@@ -857,6 +859,32 @@ function drawKao(x, key, col) { const B = [139, 125, 155], Bs = rgbS(B), O = col
   if (key === 'swim') { for (const ex of [198, 282]) { x.strokeStyle = '#2f8fe0'; x.lineWidth = 9; x.beginPath(); x.ellipse(ex, 165, 42, 46, 0, 0, 7); x.stroke(); } }
   drawProp(x, key, [hl, hr], [240, 140]);
   return { eyes: [[162, 123, 72, 84], [246, 123, 72, 84]] }; }
+function drawSam(x, key, col) { const B = col || [34, 30, 44], Bs = rgbS(B), Bd = rgbS(mulC(B, -.4)), P = POSE[key] || POSE.plain;
+  const sun = x.createRadialGradient(240, 190, 20, 240, 200, 170); sun.addColorStop(0, '#ff6a2a'); sun.addColorStop(.6, '#e8231f'); sun.addColorStop(1, '#a50d22'); x.fillStyle = sun; ell(x, 240, 205, 160, 160);
+  const blade = (bx, by, a, len, wid, tip) => { const ux = Math.cos(a), uy = Math.sin(a), nx = -uy, ny = ux; x.fillStyle = Bs; x.beginPath(); x.moveTo(bx + nx * wid, by + ny * wid);
+    x.quadraticCurveTo(bx + ux * len * .55 + nx * wid * 1.4, by + uy * len * .55 + ny * wid * 1.4, bx + ux * len, by + uy * len); x.quadraticCurveTo(bx + ux * len * .55 - nx * wid * .6, by + uy * len * .55 - ny * wid * .6, bx - nx * wid, by - ny * wid); x.fill();
+    x.fillStyle = tip; x.beginPath(); x.moveTo(bx + ux * len * .78 + nx * wid * .7, by + uy * len * .78 + ny * wid * .7); x.lineTo(bx + ux * len, by + uy * len); x.lineTo(bx + ux * len * .8 - nx * wid * .3, by + uy * len * .8 - ny * wid * .3); x.fill(); };
+  for (const [a, l, w] of [[-2.2, 230, 26], [-2.55, 250, 28], [-2.9, 220, 24], [-1.85, 190, 22], [3.05, 180, 20]]) blade(225, 380, a, l, w, '#d81b2a');
+  for (const [a, l, w] of [[-.9, 150, 18], [-.55, 130, 16]]) blade(260, 385, a, l, w, '#d81b2a');
+  x.strokeStyle = '#e8661a'; x.lineCap = 'round'; for (const lx of [200, 240, 280]) { x.lineWidth = 12; x.beginPath(); x.moveTo(lx, 405); x.lineTo(lx + (lx - 240) * .15, 450); x.stroke();
+    x.lineWidth = 7; const fx = lx + (lx - 240) * .15; x.beginPath(); x.moveTo(fx, 450); x.lineTo(fx - 20, 462); x.moveTo(fx, 450); x.lineTo(fx, 466); x.moveTo(fx, 450); x.lineTo(fx + 20, 462); x.stroke();
+    x.fillStyle = '#222'; for (const dx of [-22, 0, 22]) ell(x, fx + dx, 463 + (dx ? 0 : 4), 4, 4); }
+  x.fillStyle = rg(x, 240, 345, 104, B); ell(x, 240, 345, 92, 98);
+  x.fillStyle = Bs; for (let i = 0; i < 9; i++) { const a = Math.PI * (.15 + i * .088), r = 92; x.beginPath(); x.moveTo(240 + Math.cos(a) * (r - 14), 345 + Math.sin(a) * (r - 10)); x.lineTo(240 + Math.cos(a + .05) * (r + 16), 345 + Math.sin(a + .05) * (r + 12)); x.lineTo(240 + Math.cos(a + .14) * (r - 8), 345 + Math.sin(a + .14) * (r - 6)); x.fill(); }
+  const hl = limb(x, 164, 300, P[0], -1, 90, 40, Bs), hr = limb(x, 316, 300, P[1], 1, 90, 40, Bs);
+  x.strokeStyle = Bs; x.lineWidth = 14; x.beginPath(); x.moveTo(250, 70); x.bezierCurveTo(275, 10, 345, 0, 362, 40); x.bezierCurveTo(372, 68, 335, 76, 330, 54); x.stroke();
+  x.strokeStyle = '#d81b2a'; x.lineWidth = 9; x.beginPath(); x.moveTo(330, 54); x.bezierCurveTo(335, 76, 372, 68, 362, 40); x.stroke();
+  x.fillStyle = Bs; for (const [dx, dy, a, l] of [[-40, 78, -.9, 40], [-18, 66, -.4, 46], [8, 64, .1, 40], [-70, 110, -1.3, 34], [70, 106, 1.2, 30]]) { x.save(); x.translate(240 + dx, dy); x.rotate(a); x.beginPath(); x.moveTo(-12, 10); x.lineTo(0, -l); x.lineTo(12, 10); x.fill(); x.restore(); }
+  x.fillStyle = rg(x, 240, 178, 122, B); ell(x, 240, 178, 122, 114);
+  for (const [ex, s] of [[198, 1], [282, -1]]) { x.fillStyle = '#f4ecd0'; ell(x, ex, 170, 30, 26); x.fillStyle = '#c8102e'; ell(x, ex + s * 4, 174, 13, 15); x.fillStyle = '#111'; ell(x, ex + s * 4, 174, 6, 8); x.fillStyle = '#fff'; ell(x, ex + s * 7, 169, 3, 3);
+    x.fillStyle = Bs; x.beginPath(); x.moveTo(ex - 36, 140); x.lineTo(ex + 36, 140); x.lineTo(ex + 36, 166 - s * 10); x.lineTo(ex - 36, 166 + s * 10); x.fill(); }
+  x.strokeStyle = '#0c0a10'; x.lineWidth = 12; x.lineCap = 'round'; x.beginPath(); x.moveTo(158, 128); x.lineTo(228, 160); x.moveTo(322, 128); x.lineTo(252, 160); x.stroke();
+  x.strokeStyle = 'rgba(255,255,255,.15)'; x.lineWidth = 4; for (const [x1, y1, x2, y2] of [[150, 210, 172, 222], [330, 210, 308, 222], [200, 250, 214, 262]]) { x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke(); }
+  { const bg = x.createLinearGradient(0, 190, 0, 270); bg.addColorStop(0, '#f0a020'); bg.addColorStop(1, '#a85a00'); x.fillStyle = bg; }
+  x.beginPath(); x.moveTo(204, 200); x.quadraticCurveTo(240, 182, 276, 200); x.quadraticCurveTo(286, 232, 262, 266); x.quadraticCurveTo(256, 248, 244, 240); x.quadraticCurveTo(224, 232, 204, 200); x.fill();
+  x.strokeStyle = '#6a3a00'; x.lineWidth = 3; x.beginPath(); x.moveTo(210, 214); x.quadraticCurveTo(238, 236, 262, 240); x.stroke(); x.fillStyle = '#6a3a00'; ell(x, 252, 206, 4, 3);
+  drawProp(x, key, [hl, hr], [240, 140]);
+  return { eyes: [[168, 144, 60, 52], [252, 144, 60, 52]] }; }
 const sprCache = {};
 function sprite(key, ch, color) { ch = ch || curChar(); color = color === undefined ? (Save && Save.eq && Save.eq.color) || '' : color;
   const ck = ch + ':' + key + ':' + color; if (sprCache[ck]) return sprCache[ck];
@@ -867,7 +895,7 @@ function sprite(key, ch, color) { ch = ch || curChar(); color = color === undefi
     out = puff(out.width ? out : (() => { const [c2, x2] = mkC(im.naturalWidth, im.naturalHeight); x2.drawImage(im, 0, 0); return c2; })(), im.naturalWidth / 480);
     return sprCache[ck] = { im: out, w: im.naturalWidth, h: im.naturalHeight, eyes: meta.eyes || [] }; }
   const [c, x] = mkC(480, 480); const col = color && COLORS[color] ? COLORS[color][1] : null;
-  const m = ch === 'otter' ? drawOtter(x, key, col) : drawKao(x, key, col); const st = stickerize(puff(c), 9);
+  const m = ch === 'otter' ? drawOtter(x, key, col) : ch === 'sam' ? drawSam(x, key, col) : drawKao(x, key, col); const st = stickerize(puff(c), 9);
   return sprCache[ck] = { im: st, w: 480, h: 480, eyes: m.eyes.map(([a, b, w, h]) => [a / 480, b / 480, w / 480, h / 480]) }; }
 function anchorOf(S) { if (S.anc) return S.anc; const eyes = S.eyes.slice().sort((a, b) => a[1] - b[1]).slice(0, 2);
   const ex = eyes.length ? eyes.reduce((a, e) => a + e[0] + e[2] / 2, 0) / eyes.length : .5, w = S.w, h = S.h; let top = .05;
@@ -1678,11 +1706,11 @@ function renderShop() {
     else { shopSel = [t, k]; Snd.click(); } renderShop(); });
   const g0 = sec('🧑‍🤝‍🧑 친구 (사면 프로필에서 바꿔 쓸 수 있어요)');
   for (const k in CHARS) { const c = CHARS[k], im = document.createElement('img'); im.className = 'cimg'; im.src = charURL('plain', k, null, '');
-    perm(g0, 'ch', k, im, c.name, c.price, Save.own.chars.includes(k), curChar() === k, () => { Save.ch = k; Rank.lastSent = ''; Rank.push(); }, () => Save.own.chars.push(k), c.perk); }
+    perm(g0, 'ch', k, im, (c.legend ? '✨ ' : '') + c.name, c.price, Save.own.chars.includes(k), curChar() === k, () => { Save.ch = k; Rank.lastSent = ''; Rank.push(); }, () => Save.own.chars.push(k), c.perk); }
   const g1 = sec('🎒 게임 도우미 (한 번 쓰면 사라져요 · 게임 시작 화면에서 골라요)');
   for (const k in ITEMS) { const [ic, nm, ds, pr] = ITEMS[k]; mk(g1, ic, nm, `🪙 ${pr} · 보유 ${Save.inv[k]}`, ds, Save.coins < pr ? 'poor' : '', () => {
     if (Save.coins < pr) { Snd.bad(); return; } Save.coins -= pr; Save.inv[k]++; persist(); buyFx(); renderShop(); }); }
-  const g2 = sec('🎨 색깔 (' + ({ kasan: '까산이 몸', otter: '수달이 털', kao: '까오 옷' })[curChar()] + ' 색이 바뀌어요)');
+  const g2 = sec('🎨 색깔 (' + ({ kasan: '까산이 몸', otter: '수달이 털', kao: '까오 옷', sam: '삼족오 몸' })[curChar()] + ' 색이 바뀌어요)');
   for (const k in COLORS) { const [nm, rgb, pr] = COLORS[k]; const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = rgb ? `rgb(${rgb})` : 'conic-gradient(#222 0 33%,#a0683e 0 66%,#ff80b8 0)';
     perm(g2, 'color', k, sw, nm, pr, Save.own.colors.includes(k), Save.eq.color === k, () => { Save.eq.color = k; }, () => Save.own.colors.push(k)); }
   const names = { hat: '🎩 모자', face: '😎 얼굴', body: '🦸 옷·장식' };
@@ -1702,8 +1730,8 @@ let obSel = null, obMode = 'first';
 function openOnb(mode) { obMode = mode; obSel = curChar(); if (mode === 'first') obSel = null; $('onbOv').classList.remove('hidden'); $('onbTitle').textContent = mode === 'first' ? '어떤 친구로 참가할까요?' : '내 프로필'; $('onbSub').textContent = mode === 'first' ? '한 명을 무료로 골라요 · 다른 친구는 나중에 상점에서 데려올 수 있어요' : '친구를 바꾸거나 닉네임을 고칠 수 있어요';
   $('onbNick').value = Rank.nick || ''; $('onbGo').textContent = mode === 'first' ? '🏁 대회 참가하기!' : '저장하기'; $('onbClose').classList.toggle('hidden', mode === 'first'); renderOnb(); }
 function renderOnb() { const L = $('onbChars'); L.innerHTML = '';
-  for (const k in CHARS) { const c = CHARS[k], own = obMode === 'first' || Save.own.chars.includes(k), b = document.createElement('button'); b.className = 'och' + (obSel === k ? ' on' : '') + (own ? '' : ' lock'); b.style.setProperty('--cc', c.col);
-    b.innerHTML = '<img alt=""><b></b><i></i><small></small>'; b.querySelector('img').src = charURL('plain', k, obMode === 'first' ? null : undefined, obMode === 'first' || k !== curChar() ? '' : undefined); b.querySelector('b').textContent = c.name; b.querySelector('i').textContent = c.intro; b.querySelector('small').textContent = own ? c.perk : `🔒 상점에서 🪙${c.price}`;
+  for (const k in CHARS) { if (obMode === 'first' && CHARS[k].legend) continue; const c = CHARS[k], own = obMode === 'first' || Save.own.chars.includes(k), b = document.createElement('button'); b.className = 'och' + (obSel === k ? ' on' : '') + (own ? '' : ' lock'); b.style.setProperty('--cc', c.col);
+    b.innerHTML = '<img alt=""><b></b><i></i><small></small>'; b.querySelector('img').src = charURL('plain', k, obMode === 'first' ? null : undefined, obMode === 'first' || k !== curChar() ? '' : undefined); b.querySelector('b').textContent = c.name; b.querySelector('i').textContent = c.intro; b.querySelector('small').textContent = own ? c.perk : `🔒 상점에서 🪙${c.price}`; if (c.legend) b.classList.add('legend');
     b.onclick = () => { Snd.init(); if (!own) { Snd.bad(); return; } obSel = k; Snd.tone(660 + Object.keys(CHARS).indexOf(k) * 120, .12, 'square', .08); renderOnb(); }; L.appendChild(b); } }
 function onbGo() { const nick = $('onbNick').value.replace(/\s+/g, ' ').trim().slice(0, 12);
   if (!obSel) { $('onbChars').classList.remove('shake'); void $('onbChars').offsetWidth; $('onbChars').classList.add('shake'); Snd.bad(); return; }
@@ -1733,7 +1761,7 @@ function openGame(gd) {
   cur = gd; inst = gd.make({ time: gd.time || BASE_TIME }); state = 'intro'; show('play'); useItems = {};
   $('pTitle').textContent = gd.name; buildCtrl(); fit(); requestAnimationFrame(fit);
   const b = box(gd), best = bestOf(gd.id);
-  b.innerHTML = `<span class="tagline">게임 방법</span><img class="hero-img" alt=""><h2></h2><div class="steps"></div><div class="chips">${gd.noTime ? '<span class="chip y">⏱ 시간 제한 없음</span><span class="chip">이기면 다음 판 · 지면 끝!</span>' : `<span class="chip y">⏱ ${(gd.time || BASE_TIME) + (curChar() === 'kasan' ? 5 : 0)}초로 시작</span><span class="chip">시간이 0이 되면 끝!</span>`}<span class="chip g">${CHARS[curChar()].name}: ${CHARS[curChar()].perk.split(' · ')[1]}</span></div><div class="ctlline"></div><div class="useit"></div><div class="sub" style="margin-top:6px"></div><div class="row"><button class="big" id="goBtn">시작하기 ▶</button></div>`;
+  b.innerHTML = `<span class="tagline">게임 방법</span><img class="hero-img" alt=""><h2></h2><div class="steps"></div><div class="chips">${gd.noTime ? '<span class="chip y">⏱ 시간 제한 없음</span><span class="chip">이기면 다음 판 · 지면 끝!</span>' : `<span class="chip y">⏱ ${(gd.time || BASE_TIME) + (curChar() === 'kasan' ? 5 : curChar() === 'sam' ? 3 : 0)}초로 시작</span><span class="chip">시간이 0이 되면 끝!</span>`}<span class="chip g">${CHARS[curChar()].name}: ${CHARS[curChar()].perk.split(' · ')[1]}</span></div><div class="ctlline"></div><div class="useit"></div><div class="sub" style="margin-top:6px"></div><div class="row"><button class="big" id="goBtn">시작하기 ▶</button></div>`;
   b.querySelector('img').src = charURL(gd.img); b.querySelector('h2').textContent = gd.name;
   gd.how.forEach((h, i) => { const d = document.createElement('div'); d.className = 'step'; d.innerHTML = `<b>${i + 1}</b><span></span>`; d.querySelector('span').textContent = h; b.querySelector('.steps').appendChild(d); });
   b.querySelector('.ctlline').textContent = '조작: ' + gd.ctl;
@@ -1745,12 +1773,12 @@ function openGame(gd) {
       u.onclick = () => { useItems[k] = !useItems[k]; u.classList.toggle('on', useItems[k]); Snd.click(); }; ui.querySelector('.ubtns').appendChild(u); } }
   ov.classList.remove('off'); $('goBtn').onclick = begin;
 }
-function begin() { Snd.init(); const ctx = { time: (cur.time || BASE_TIME) + (curChar() === 'kasan' ? 5 : 0), shield: 0, tough: curChar() === 'otter' }; runX2 = false;
+function begin() { Snd.init(); const ctx = { time: (cur.time || BASE_TIME) + (curChar() === 'kasan' ? 5 : curChar() === 'sam' ? 3 : 0), shield: 0, tough: curChar() === 'otter' }; runX2 = false;
   for (const k in useItems) if (useItems[k] && Save.inv[k] > 0) { Save.inv[k]--; if (k === 'time') ctx.time += 10; if (k === 'shield') ctx.shield = 1; if (k === 'x2') runX2 = true; }
   persist(); inst = cur.make(ctx); ov.classList.add('off'); state = 'count'; cd = 3.0; Snd.beep(); }
 function finish() {
   state = 'result'; const s = inst.score || 0, id = cur.id, old = bestOf(id), m = medalOf(cur, s), om = medalOf(cur, old), nb = s > old;
-  const earned = Math.round(Math.max(0, Math.floor(inst.coins || 0)) * (runX2 ? 2 : 1) * (curChar() === 'kao' ? 1.3 : 1)) + (m > om ? (m - om) * 10 : 0);
+  const earned = Math.round(Math.max(0, Math.floor(inst.coins || 0)) * (runX2 ? 2 : 1) * (curChar() === 'kao' ? 1.3 : curChar() === 'sam' ? 1.15 : 1)) + (m > om ? (m - om) * 10 : 0);
   if (nb) Save.b2[id] = s; Save.coins += earned; if (m > om) Office.brag(`${Rank.nick || CHARS[curChar()].name}님 ${cur.short} ${['', '동', '은', '금'][m]}메달! ${MEDAL[m]}`); persist(); Rank.push(); if (Rank.mode === 'fb' && Rank.on && !Rank.nick && s > 0) setTimeout(() => { if (state === 'result') askNick(); }, 900);
   m === 3 ? Snd.fanfare() : m ? Snd.good() : Snd.sad();
   const b = box(cur); b.innerHTML = `<div class="medal"></div><h2></h2><div class="score"></div><div class="sub"></div><div class="earn"></div><div class="sub rkl" style="margin-top:6px"></div><div class="row" id="rbtn"></div>`;
