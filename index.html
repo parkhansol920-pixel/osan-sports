@@ -37,7 +37,7 @@ button{font:inherit;color:inherit}
 /* hub */
 #hub{display:block;overflow-y:auto;padding:12px 12px 24px}
 #hub>*{margin-left:auto;margin-right:auto}
-#hub>.topline,#hub>#emb{display:flex}
+#hub>.topline,#hub>#emb,#hub>.chatbar{display:flex}
 #hub>.hero,#hub>#map{display:block}
 #hub>.foot{text-align:center}
 .topline{width:100%;max-width:760px;display:flex;align-items:center;gap:8px;margin-bottom:10px;flex:none}
@@ -202,6 +202,15 @@ button{font:inherit;color:inherit}
 #emb .col{display:flex;flex-direction:column;align-items:center}
 #emb .rkbtn{margin-top:0}
 @media (max-width:640px){#map{aspect-ratio:760/2550}.node.nbig{width:29%}.node .bst{font-size:10.5px}.node .lbl{margin-top:9px;padding:3px 11px}}
+.hero canvas{touch-action:manipulation;cursor:pointer}
+.tapnote{position:absolute;right:10px;bottom:10px;font-size:12px;background:rgba(255,255,255,.85);border-radius:999px;padding:3px 10px;pointer-events:none}
+.chatbar{width:100%;max-width:760px;margin:12px auto 0;display:flex;gap:6px;align-items:center}
+#chatIn{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 14px;border-radius:999px;border:3px solid #fff;background:#fffbea;color:var(--ink);outline:none;user-select:text;-webkit-user-select:text;box-shadow:inset 0 2px 4px rgba(0,0,0,.08),0 4px 0 #b9d7ee}
+#chatIn:focus{border-color:#ffcc1f}
+.chatbar .pbtn{padding:9px 14px}
+.emo{border:none;cursor:pointer;font-size:20px;width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08),0 4px 0 #b9d7ee;flex:none}
+.emo:active{transform:translateY(3px) scale(.92)}
+@media (max-width:480px){.emo{width:36px;height:36px;font-size:17px}.chatbar{gap:4px}#chatIn{font-size:15px;padding:9px 11px}}
 .foot{flex:none;margin-top:18px;font-size:12px;font-weight:900;letter-spacing:.3em;color:#3d8bd6}
 /* play */
 #play{padding:8px 8px 10px;gap:6px}
@@ -271,8 +280,9 @@ button{font:inherit;color:inherit}
 <body oncontextmenu="return false">
 <div id="hub" class="screen">
   <div class="topline"><button class="prof" id="profBtn"></button><div class="coinpill"><i>🪙</i><span id="coinT">0</span></div><div class="sp"></div><button class="pbtn y" id="shopBtn">🏪 상점</button><button class="pbtn p" id="heroRank">🏆 랭킹</button></div>
-  <div class="hero"><canvas id="heroC" width="980" height="300"></canvas>
-    <div class="ttl"><h1><small>까산이와 함께하는</small><br>오산시 체육대회</h1></div></div>
+  <div class="hero"><canvas id="heroC" width="980" height="700"></canvas><div class="tapnote">👆 바닥을 누르면 걸어가요</div></div>
+  <div class="chatbar"><input id="chatIn" maxlength="40" placeholder="말풍선으로 인사해요 (5초 동안 보여요)" autocomplete="off" enterkeyhint="send"><button id="chatGo" class="pbtn y">💬</button>
+    <button class="emo">👋</button><button class="emo">😆</button><button class="emo">🎉</button><button class="emo">👍</button></div>
   <div id="emb" class="emblem"></div>
   <div id="map"><svg id="mapSvg" viewBox="0 0 760 2100" preserveAspectRatio="none"></svg><div id="board"></div></div>
   <div class="foot">MADE BY HANSOL</div>
@@ -1441,6 +1451,110 @@ def({ id: 'alkkagi', name: '알까기 연승 도전', short: '알까기', img: '
         fx.draw(g); } };
     return o; } });
 
+/* ===== 홍보담당관 사무실 (실시간 만남) ===== */
+const Office = (() => {
+  const OW = 760, OH = 540, FY0 = 205, FY1 = 515;
+  const DESKS = [[70, 250, 170], [520, 250, 170], [55, 445, 150], [555, 445, 150]];
+  const O = { me: null, others: {}, db: null, ref: null, on: false, online: 1, toasts: [], off: 0, lastSay: 0, err: '' };
+  const encEq = () => [Save.eq.color || '', Save.eq.hat || '', Save.eq.face || '', Save.eq.body || ''].join('|');
+  const decEq = s => { const [color, hat, face, body] = String(s || '').split('|'); return { color: color || '', hat: hat || '', face: face || '', body: body || '' }; };
+  const now = () => Date.now() + O.off;
+  const inDesk = (x, y) => DESKS.some(([dx, dy, w]) => x > dx - 20 && x < dx + w + 20 && y > dy - 20 && y < dy + 70);
+  function fixTarget(x, y) { x = clamp(x, 45, OW - 45); y = clamp(y, FY0 + 20, FY1 - 5); let k = 0; while (inDesk(x, y) && k++ < 20) y += 12; return [x, clamp(y, FY0 + 20, FY1 - 5)]; }
+  function initMe() { const [x, y] = fixTarget(rand(300, 460), rand(470, 505)); O.me = { x, y, tx: x, ty: y, walk: 0, dir: 1, msg: '', msgT: 0, em: '', emT: 0, pop: .6 }; }
+  initMe();
+  function payload() { return { n: (Rank.nick || CHARS[curChar()].name).slice(0, 12), c: curChar(), e: encEq(), x: Math.round(O.me.tx), y: Math.round(O.me.ty) }; }
+  function push(extra) { if (!O.ref) return; try { O.ref.update(Object.assign(payload(), extra || {})); } catch (e) {} }
+  async function connect(cfg, uid) {
+    try {
+      await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js');
+      const url = cfg.databaseURL || `https://${cfg.projectId}-default-rtdb.firebaseio.com`;
+      const db = firebase.app().database(url); O.db = db; O.uid = uid;
+      db.ref('.info/serverTimeOffset').on('value', s => { O.off = s.val() || 0; });
+      db.ref('.info/connected').on('value', s => { O.on = !!s.val(); if (O.on) { O.ref = db.ref('office/' + uid); O.ref.onDisconnect().remove(); O.ref.set(Object.assign(payload(), { t: firebase.database.ServerValue.TIMESTAMP })).catch(e => { O.err = 'rules'; }); } });
+      const room = db.ref('office');
+      const upd = s => { const id = s.key; if (id === uid) return; const d = s.val() || {}; let p = O.others[id];
+        if (!p) { p = O.others[id] = { x: +d.x || 380, y: +d.y || 480, walk: 0, dir: 1, msg: '', msgT: 0, em: '', emT: 0, pop: .6 }; }
+        p.n = String(d.n || '친구').slice(0, 12); p.c = CHARS[d.c] ? d.c : 'kasan'; p.eq = decEq(d.e); [p.tx, p.ty] = [clamp(+d.x || p.x, 30, OW - 30), clamp(+d.y || p.y, FY0, FY1)];
+        if (d.m && d.mt && d.mt !== p.mt) { p.mt = d.mt; if (now() - d.mt < 6000) { p.msg = String(d.m).slice(0, 40); p.msgT = 5; } }
+        if (d.em && d.et && d.et !== p.et) { p.et = d.et; if (now() - d.et < 4000) { p.em = String(d.em).slice(0, 4); p.emT = 2.5; } }
+        O.online = 1 + Object.keys(O.others).length; };
+      room.on('child_added', upd); room.on('child_changed', upd);
+      room.on('child_removed', s => { delete O.others[s.key]; O.online = 1 + Object.keys(O.others).length; });
+      const news = db.ref('news');
+      const nw = s => { const d = s.val() || {}; if (d.t && d.t !== (O.seen || {})[s.key] && now() - d.t < 20000) { (O.seen = O.seen || {})[s.key] = d.t; toast(String(d.txt || '').slice(0, 40)); } };
+      news.on('child_added', nw); news.on('child_changed', nw);
+    } catch (e) { O.err = 'connect'; console.warn('사무실 실시간 연결 실패', e); }
+  }
+  function toast(txt) { if (txt) O.toasts.push({ txt, t: 0 }); }
+  function say(txt) { txt = String(txt || '').replace(/\s+/g, ' ').trim().slice(0, 40); if (!txt) return false; if (performance.now() - O.lastSay < 900) return false; O.lastSay = performance.now();
+    O.me.msg = txt; O.me.msgT = 5; push({ m: txt, mt: typeof firebase !== 'undefined' && firebase.database ? firebase.database.ServerValue.TIMESTAMP : Date.now() }); Snd.tone(990, .05, 'sine', .08); return true; }
+  function emote(em) { O.me.em = em; O.me.emT = 2.5; push({ em, et: typeof firebase !== 'undefined' && firebase.database ? firebase.database.ServerValue.TIMESTAMP : Date.now() }); Snd.tone(1200, .06, 'square', .06); }
+  function brag(txt) { toast(txt); if (!O.db || !O.uid) return; try { O.db.ref('news/' + O.uid).set({ txt: txt.slice(0, 40), t: firebase.database.ServerValue.TIMESTAMP }); } catch (e) {} }
+  function tap(x, y) { const [tx, ty] = fixTarget(x, y); O.me.tx = tx; O.me.ty = ty; push(); Snd.tone(660, .04, 'sine', .05); }
+  function refreshMe() { push(); }
+  function step(p, dt) { const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), sp = 240 * dt;
+    if (d > 1) { const k = Math.min(1, sp / d); p.x += dx * k; p.y += dy * k; p.walk += dt * 12; if (Math.abs(dx) > 2) p.dir = dx > 0 ? 1 : -1; } else p.walk = 0;
+    p.msgT = Math.max(0, p.msgT - dt); p.emT = Math.max(0, p.emT - dt); p.pop = Math.max(0, p.pop - dt); }
+  function update(dt) { step(O.me, dt); for (const id in O.others) step(O.others[id], dt); for (const t of O.toasts) t.t += dt; O.toasts = O.toasts.filter(t => t.t < 4.5); }
+  /* ---- drawing ---- */
+  function desk(g, x, y, w) { const h = 34, fh = 46;
+    g.fillStyle = 'rgba(60,40,20,.18)'; g.beginPath(); g.ellipse(x + w / 2, y + h + fh + 6, w * .55, 12, 0, 0, 7); g.fill();
+    g.fillStyle = '#b5844f'; g.fillRect(x + 8, y + h, 10, fh + 4); g.fillRect(x + w - 18, y + h, 10, fh + 4);
+    const fg = g.createLinearGradient(0, y + h, 0, y + h + fh); fg.addColorStop(0, '#d9a066'); fg.addColorStop(1, '#b97f45'); g.fillStyle = fg; rr(g, x, y + h - 4, w, fh, 8); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.25)'; rr(g, x + w * .3, y + h + 10, w * .4, 8, 4); g.fill();
+    const tg = g.createLinearGradient(0, y, 0, y + h); tg.addColorStop(0, '#f6d29c'); tg.addColorStop(1, '#e8b679'); g.fillStyle = tg; rr(g, x - 4, y, w + 8, h, 10); g.fill(); g.strokeStyle = '#fff'; g.globalAlpha = .5; g.lineWidth = 3; g.stroke(); g.globalAlpha = 1;
+    const mx = x + w * .5 - 34; g.fillStyle = '#555'; g.fillRect(mx + 30, y - 8, 8, 14); g.fillStyle = '#3a3f4a'; rr(g, mx, y - 58, 68, 50, 7); g.fill();
+    const sg = g.createLinearGradient(mx, y - 54, mx + 60, y - 12); sg.addColorStop(0, '#7fd3ff'); sg.addColorStop(1, '#2f7bff'); g.fillStyle = sg; rr(g, mx + 5, y - 53, 58, 40, 4); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.6)'; g.fillRect(mx + 10, y - 47, 30, 4); g.fillRect(mx + 10, y - 39, 40, 4); g.fillRect(mx + 10, y - 31, 22, 4);
+    g.fillStyle = '#fff'; rr(g, x + 14, y + 6, 30, 16, 3); g.fill(); g.fillStyle = '#ff7a5a'; g.beginPath(); g.arc(x + w - 26, y + 14, 9, 0, 7); g.fill(); g.fillStyle = '#fff'; g.fillRect(x + w - 30, y + 6, 8, 3); }
+  function chair(g, x, y) { g.fillStyle = 'rgba(0,0,0,.12)'; g.beginPath(); g.ellipse(x, y + 16, 26, 8, 0, 0, 7); g.fill(); g.fillStyle = '#2f7bff'; rr(g, x - 22, y - 30, 44, 28, 10); g.fill(); g.fillStyle = '#4d94ff'; rr(g, x - 24, y - 6, 48, 16, 8); g.fill(); g.fillStyle = '#444'; g.fillRect(x - 3, y + 8, 6, 8); }
+  function plant(g, x, y, s = 1) { g.fillStyle = 'rgba(0,0,0,.12)'; g.beginPath(); g.ellipse(x, y + 4, 26 * s, 8 * s, 0, 0, 7); g.fill(); g.fillStyle = '#e07a4a'; rr(g, x - 18 * s, y - 34 * s, 36 * s, 38 * s, 8); g.fill();
+    for (const [dx, dy, r] of [[-14, -60, 20], [12, -66, 22], [0, -84, 20], [-20, -40, 14], [20, -42, 14]]) { g.fillStyle = '#3fb35a'; g.beginPath(); g.arc(x + dx * s, y + dy * s, r * s, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.2)'; g.beginPath(); g.arc(x + (dx - 5) * s, y + (dy - 6) * s, r * .4 * s, 0, 7); g.fill(); } }
+  function bubble(g, x, y, txt) { g.font = `18px ${FONT}`; const lines = []; let cur = ''; for (const ch of txt) { if (g.measureText(cur + ch).width > 190) { lines.push(cur); cur = ch; } else cur += ch; } if (cur) lines.push(cur); const L = lines.slice(0, 3);
+    const w = Math.max(...L.map(l => g.measureText(l).width)) + 26, h = L.length * 22 + 14, bx = clamp(x - w / 2, 6, OW - w - 6), by = y - h - 14;
+    g.save(); g.shadowColor = 'rgba(0,40,90,.25)'; g.shadowBlur = 8; g.shadowOffsetY = 3; g.fillStyle = '#fff'; rr(g, bx, by, w, h, 14); g.fill(); g.restore();
+    g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x - 9, by + h - 1); g.lineTo(x, by + h + 12); g.lineTo(x + 9, by + h - 1); g.fill();
+    L.forEach((l, i) => txt2(g, l, bx + w / 2, by + 18 + i * 22, 18, '#1d2a5c')); }
+  function txt2(g, s, x, y, size, col) { g.font = `${size}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(s, x, y); }
+  function person(g, p, isMe, t) { const ch = p.c || curChar(), col = isMe ? undefined : (p.eq || {}).color || '', S = sprite('plain', ch, col); if (!S) return;
+    const H = 74, W = H * S.w / S.h, bob = p.walk ? Math.abs(Math.sin(p.walk)) * 5 : Math.sin(t * 2 + p.x) * 1.5, sc = p.pop > 0 ? 1 + Math.sin((1 - p.pop / .6) * Math.PI) * .2 : 1;
+    g.fillStyle = 'rgba(40,20,60,.2)'; g.beginPath(); g.ellipse(p.x, p.y + 2, 21, 6, 0, 0, 7); g.fill();
+    if (isMe) { g.strokeStyle = 'rgba(255,204,31,.9)'; g.lineWidth = 4; g.beginPath(); g.ellipse(p.x, p.y + 2, 26, 8, 0, 0, 7); g.stroke(); }
+    g.save(); g.translate(p.x, p.y - bob); g.rotate(p.walk ? Math.sin(p.walk) * .06 : 0); g.scale(p.dir * sc, sc); drawChar(g, 'plain', -W / 2, -H, W, H, { S, eq: isMe ? undefined : p.eq || null }); g.restore();
+    const nm = isMe ? (Rank.nick || CHARS[ch].name) : p.n; g.font = `13px ${FONT}`; const nw = g.measureText(nm).width + 14;
+    g.fillStyle = isMe ? 'rgba(255,170,0,.92)' : 'rgba(29,42,92,.7)'; rr(g, p.x - nw / 2, p.y + 8, nw, 19, 9.5); g.fill(); txt2(g, nm, p.x, p.y + 18, 13, '#fff');
+    if (p.emT > 0) { const k = p.emT > 2.2 ? (2.5 - p.emT) / .3 : 1; g.save(); g.translate(p.x + 22, p.y - H - 6 - (1 - k) * 10); g.scale(k, k); g.font = `30px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.em, 0, 0); g.restore(); }
+    if (p.msgT > 0) { g.globalAlpha = Math.min(1, p.msgT * 2); bubble(g, p.x, p.y - H, p.msg); g.globalAlpha = 1; } }
+  function draw(g, t) {
+    const wg = g.createLinearGradient(0, 0, 0, FY0); wg.addColorStop(0, '#fff6e2'); wg.addColorStop(1, '#ffe7bf'); g.fillStyle = wg; g.fillRect(0, 0, OW, FY0);
+    g.fillStyle = 'rgba(255,200,120,.25)'; for (let x = 0; x < OW; x += 40) g.fillRect(x, 0, 18, FY0);
+    for (const [wx, id] of [[40, 'hall'], [560, 'river']]) { g.fillStyle = '#fff'; rr(g, wx - 8, 28, 176, 132, 12); g.fill(); if (!photo(g, id, wx, 36, 160, 116, .5)) { g.fillStyle = '#9fdcff'; g.fillRect(wx, 36, 160, 116); }
+      g.fillStyle = 'rgba(255,255,255,.25)'; g.beginPath(); g.moveTo(wx, 36); g.lineTo(wx + 60, 36); g.lineTo(wx, 110); g.fill(); g.fillStyle = '#fff'; g.fillRect(wx + 77, 36, 6, 116); g.fillRect(wx, 91, 160, 6);
+      g.fillStyle = 'rgba(255,255,255,.85)'; for (let i = 0; i < 4; i++) g.fillRect(wx, 36 + i * 8, 160, 4); }
+    g.save(); g.shadowColor = 'rgba(80,50,20,.3)'; g.shadowBlur = 10; g.shadowOffsetY = 5; const pg = g.createLinearGradient(0, 40, 0, 110); pg.addColorStop(0, '#2f7bff'); pg.addColorStop(1, '#1b56c4'); g.fillStyle = pg; rr(g, 248, 26, 264, 64, 16); g.fill(); g.restore();
+    txt2(g, '오산시 홍보담당관', 380, 48, 26, '#fff'); txt2(g, '2027 경기도체육대회 본부 🏆', 380, 75, 15, '#ffe46b');
+    const posters = [['kasan', '#ff7a5a', 290], ['otter', '#2fbf71', 380], ['kao', '#ff5a9c', 470]];
+    for (const [ch, col, px] of posters) { g.save(); g.translate(px, 140); g.rotate((px - 380) * .0008); g.fillStyle = '#fff'; rr(g, -34, -36, 68, 78, 6); g.fill(); g.fillStyle = col; rr(g, -29, -31, 58, 52, 4); g.fill(); img(g, 'plain', 0, 22, 50, { ch }); txt2(g, CHARS[ch].name, 0, 32, 12, '#1d2a5c'); g.restore(); }
+    g.fillStyle = '#a0683e'; g.fillRect(0, FY0 - 8, OW, 10);
+    const fg = g.createLinearGradient(0, FY0, 0, OH); fg.addColorStop(0, '#f2cf98'); fg.addColorStop(1, '#e3b06e'); g.fillStyle = fg; g.fillRect(0, FY0 + 2, OW, OH - FY0);
+    g.strokeStyle = 'rgba(150,95,40,.18)'; g.lineWidth = 2; for (let y = FY0 + 34; y < OH; y += 34) { g.beginPath(); g.moveTo(0, y); g.lineTo(OW, y); g.stroke(); const off = (y / 34 % 2) * 90; for (let x = off; x < OW; x += 180) { g.beginPath(); g.moveTo(x, y - 34); g.lineTo(x, y); g.stroke(); } }
+    g.fillStyle = 'rgba(47,123,255,.18)'; rr(g, 250, 300, 260, 150, 60); g.fill(); g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 4; g.setLineDash([12, 10]); rr(g, 262, 312, 236, 126, 52); g.stroke(); g.setLineDash([]);
+    txt2(g, '오산', 380, 375, 34, 'rgba(255,255,255,.55)');
+    const items = [];
+    for (const [x, y, w] of DESKS) { items.push({ y: y + 80, d: () => desk(g, x, y, w) }); items.push({ y: y + 92, d: () => chair(g, x + w / 2, y + 96) }); }
+    items.push({ y: FY0 + 40, d: () => plant(g, 30, FY0 + 40, 1) }); items.push({ y: FY0 + 40, d: () => plant(g, 730, FY0 + 40, 1) });
+    items.push({ y: O.me.y, d: () => person(g, O.me, true, t) });
+    for (const id in O.others) { const p = O.others[id]; items.push({ y: p.y, d: () => person(g, p, false, t) }); }
+    items.sort((a, b) => a.y - b.y).forEach(it => it.d());
+    g.fillStyle = 'rgba(255,255,255,.92)'; rr(g, 12, OH - 46, 196, 34, 17); g.fill(); txt2(g, (O.on ? '🟢' : '⚪') + ` 지금 ${O.online}명 접속 중`, 110, OH - 29, 16, '#1d2a5c');
+    if (!O.on && Rank.mode === 'fb' && O.err) txt2(g, '실시간 연결 준비 중이에요', 380, OH - 29, 14, '#8a6a40');
+    if (O.toasts.length) { const tt = O.toasts[0], k = Math.min(1, tt.t * 4, (4.5 - tt.t) * 3); g.globalAlpha = clamp(k, 0, 1); g.font = `19px ${FONT}`; const w = g.measureText(tt.txt).width + 40;
+      g.save(); g.shadowColor = 'rgba(0,0,0,.2)'; g.shadowBlur = 10; const tg2 = g.createLinearGradient(0, 100, 0, 140); tg2.addColorStop(0, '#fff3a8'); tg2.addColorStop(1, '#ffbf1f'); g.fillStyle = tg2; rr(g, 380 - w / 2, 98 + (1 - k) * -20, w, 40, 20); g.fill(); g.restore();
+      txt2(g, tt.txt, 380, 118 + (1 - k) * -20, 19, '#4a2a00'); g.globalAlpha = 1; } }
+  return { O, connect, update, draw, tap, say, emote, brag, refreshMe, OW, OH, initMe };
+})();
+
 /* ===== records & coins ===== */
 const BASE_TIME = 45;
 function medalOf(gd, s) { if (!s) return 0; const [a, b, c] = gd.medal; return s >= a ? 3 : s >= b ? 2 : s >= c ? 1 : 0; }
@@ -1500,7 +1614,7 @@ function renderHub() {
   em.querySelector('#emBtn').onclick = () => openRank('total');
 }
 const heroC = $('heroC'), hg = heroC.getContext('2d');
-function sizeHero() { const w = heroC.clientWidth || 760; heroC.width = w * DPR; heroC.height = w * .3 * DPR; }
+function sizeHero() { const w = heroC.clientWidth || 760; heroC.width = w * DPR; heroC.height = w * Office.OH / Office.OW * DPR; }
 let heroT = 0;
 function drawHero() {
   const w = heroC.width, h = heroC.height; if (!w) return; hg.setTransform(1, 0, 0, 1, 0, 0);
@@ -1518,7 +1632,7 @@ function drawHero() {
 /* ===== shop ===== */
 let shopSel = null;
 function openShop() { $('shopOv').classList.remove('hidden'); shopSel = null; renderShop(); }
-function closeShop() { $('shopOv').classList.add('hidden'); if (state === 'hub') renderHub(); }
+function closeShop() { $('shopOv').classList.add('hidden'); Office.refreshMe(); if (state === 'hub') renderHub(); }
 $('shopClose').onclick = closeShop; $('shopOv').addEventListener('click', e => { if (e.target.id === 'shopOv') closeShop(); });
 $('shopBtn').onclick = () => { Snd.init(); openShop(); };
 function buyFx() { Snd.tone(1320, .08, 'square', .08); Snd.tone(1760, .12, 'square', .08, null, .08); }
@@ -1566,7 +1680,7 @@ function onbGo() { const nick = $('onbNick').value.replace(/\s+/g, ' ').trim().s
   if (!nick) { $('onbNick').focus(); $('onbNick').classList.add('need'); Snd.bad(); return; }
   Save.ch = obSel; if (!Save.own.chars.includes(obSel)) Save.own.chars.push(obSel); Save.onb = 1; persist();
   Rank.nick = nick; try { localStorage.setItem('osanNick', nick); } catch (e) {} Rank.lastSent = ''; Rank.push();
-  $('onbOv').classList.add('hidden'); Snd.fanfare(); renderHub(); refreshRankUI(); }
+  $('onbOv').classList.add('hidden'); Snd.fanfare(); Office.refreshMe(); Office.O.me.pop = .6; renderHub(); refreshRankUI(); }
 $('onbGo').onclick = onbGo; $('onbNick').addEventListener('keydown', e => { e.stopPropagation(); $('onbNick').classList.remove('need'); if (e.key === 'Enter') onbGo(); });
 $('onbClose').onclick = () => $('onbOv').classList.add('hidden');
 $('profBtn').onclick = () => { Snd.init(); openOnb('edit'); };
@@ -1607,7 +1721,7 @@ function begin() { Snd.init(); const ctx = { time: (cur.time || BASE_TIME) + (cu
 function finish() {
   state = 'result'; const s = inst.score || 0, id = cur.id, old = bestOf(id), m = medalOf(cur, s), om = medalOf(cur, old), nb = s > old;
   const earned = Math.round(Math.max(0, Math.floor(inst.coins || 0)) * (runX2 ? 2 : 1) * (curChar() === 'kao' ? 1.3 : 1)) + (m > om ? (m - om) * 10 : 0);
-  if (nb) Save.b2[id] = s; Save.coins += earned; persist(); Rank.push(); if (Rank.mode === 'fb' && Rank.on && !Rank.nick && s > 0) setTimeout(() => { if (state === 'result') askNick(); }, 900);
+  if (nb) Save.b2[id] = s; Save.coins += earned; if (m > om) Office.brag(`${Rank.nick || CHARS[curChar()].name}님 ${cur.short} ${['', '동', '은', '금'][m]}메달! ${MEDAL[m]}`); persist(); Rank.push(); if (Rank.mode === 'fb' && Rank.on && !Rank.nick && s > 0) setTimeout(() => { if (state === 'result') askNick(); }, 900);
   m === 3 ? Snd.fanfare() : m ? Snd.good() : Snd.sad();
   const b = box(cur); b.innerHTML = `<div class="medal"></div><h2></h2><div class="score"></div><div class="sub"></div><div class="earn"></div><div class="sub rkl" style="margin-top:6px"></div><div class="row" id="rbtn"></div>`;
   if (m) b.querySelector('.medal').textContent = MEDAL[m];
@@ -1666,7 +1780,7 @@ addEventListener('resize', () => { fit(); sizeHero(); });
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(.033, (now - last) / 1000); last = now; clock += dt;
-  if (state === 'hub') { heroT += dt; drawHero(); }
+  if (state === 'hub') { heroT += dt; Office.update(dt); const w = heroC.width; if (w) { hg.setTransform(w / Office.OW, 0, 0, w / Office.OW, 0, 0); Office.draw(hg, heroT); } }
   else if (inst) {
     if (state === 'count') { const before = Math.ceil(cd); cd -= dt; const after = Math.ceil(cd); if (after !== before && after > 0) Snd.beep(); if (cd <= 0) { state = 'play'; Snd.go(); inst.start(); inst._go = .7; } }
     if (state === 'play' || state === 'result') inst.update(dt);
@@ -1711,7 +1825,7 @@ async function initFirebase(cfg) {
   try {
     const B = 'https://www.gstatic.com/firebasejs/10.12.2/';
     await loadScript(B + 'firebase-app-compat.js'); await loadScript(B + 'firebase-auth-compat.js'); await loadScript(B + 'firebase-firestore-compat.js');
-    firebase.initializeApp(cfg); const cred = await firebase.auth().signInAnonymously();
+    firebase.initializeApp(cfg); const cred = await firebase.auth().signInAnonymously(); Office.connect(cfg, cred.user.uid);
     const fs = firebase.firestore(); Rank.db = fs; Rank.me = cred.user.uid; Rank.on = true;
     try { const snap = await fs.doc('scores/' + Rank.me).get(); if (snap.exists) { const d = snap.data(); Rank.mergeRemote(d); if (!Rank.nick && typeof d.nick === 'string') Rank.nick = d.nick.slice(0, 12); } } catch (e) {}
     const tm = setTimeout(() => { if (!Rank.ready) { Rank.slow = true; refreshRankUI(); } }, 10000);
@@ -1771,6 +1885,10 @@ $('rkNick').onclick = askNick;
 $('rkClose').onclick = () => $('rankOv').classList.add('hidden');
 $('rankOv').addEventListener('click', e => { if (e.target.id === 'rankOv') $('rankOv').classList.add('hidden'); });
 $('heroRank').onclick = () => openRank('total');
+heroC.addEventListener('pointerdown', e => { e.preventDefault(); Snd.init(); const r = heroC.getBoundingClientRect(); Office.tap((e.clientX - r.left) / r.width * Office.OW, (e.clientY - r.top) / r.height * Office.OH); });
+const chatSend = () => { if (Office.say($('chatIn').value)) $('chatIn').value = ''; };
+$('chatGo').onclick = () => { Snd.init(); chatSend(); }; $('chatIn').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter' && !e.isComposing) chatSend(); });
+document.querySelectorAll('.emo').forEach(b => b.onclick = () => { Snd.init(); Office.emote(b.textContent); });
 if (!Save.ch) Save.ch = 'kasan';
 initRank();
 renderHub(); sizeHero(); requestAnimationFrame(frame);
