@@ -234,8 +234,36 @@ button{font:inherit;color:inherit}
 #chatIn:focus{border-color:#ffcc1f}
 .chatbar .pbtn{padding:9px 12px;font-size:14px;white-space:nowrap}
 .emo{border:none;cursor:pointer;font-size:20px;width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08),0 4px 0 #b9d7ee;flex:none}
+.emo.atk{background:#ffe5e3}
+.esep{width:6px}
 .emo:active{transform:translateY(3px) scale(.92)}
 @media (max-width:480px){.emo{width:36px;height:36px;font-size:17px}.chatbar{gap:4px}#chatIn{font-size:15px;padding:9px 11px}}
+.stabs{display:flex;gap:5px;flex-wrap:wrap;position:sticky;top:0;background:#fff;padding-bottom:6px;z-index:2}
+.stab{border:none;cursor:pointer;border-radius:999px;padding:7px 11px;font:inherit;font-size:13.5px;background:#eef4ff;color:var(--ink)}
+.stab.on{background:#ffcc1f;color:#4a2a00;box-shadow:0 3px 0 #d98e00}
+.sit{position:relative}
+.sit .rb{position:absolute;top:3px;right:5px;font-size:10px;color:#fff;border-radius:999px;padding:1px 6px}
+.sit.rar-c .rb{background:#8a95b5}.sit.rar-r .rb{background:#2f7bff}.sit.rar-e .rb{background:#a24bff}.sit.rar-l .rb{background:linear-gradient(90deg,#ff8a00,#ff3d8b)}
+.sit.rar-r{border-color:#cfe0ff}.sit.rar-e{border-color:#e4cfff;background:linear-gradient(180deg,#fff,#f8f1ff)}.sit.rar-l{border-color:#ffd59a;background:linear-gradient(180deg,#fffaf0,#ffe9d0)}
+.sit.boxonly .pr{color:#a24bff}
+.sit.eq{border-color:#ffcc1f!important;background:#fffbea}
+.sit .sw{width:34px;height:34px}
+.boxpane{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px}
+.bigbox{font-size:90px;animation:bob 1.4s ease-in-out infinite;filter:drop-shadow(0 8px 6px rgba(0,0,0,.2))}
+.bt{font-size:24px;margin-top:2px}.bd2{font-size:13px;color:var(--sub);line-height:1.5}
+.odds{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0 0}
+.odds span{font-size:12px;color:#fff;background:var(--rc);border-radius:999px;padding:3px 9px}
+.boxov{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(30,20,60,.82);overflow:hidden;border-radius:20px}
+.boxov.hidden{display:none}
+.bxbig{font-size:120px;animation:shake .12s linear infinite}
+@keyframes shake{0%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.06)}100%{transform:rotate(-8deg) scale(1)}}
+.bxtxt{color:#fff;font-size:22px;margin-top:10px}
+.rays{position:absolute;width:200%;height:200%;left:-50%;top:-50%;background:repeating-conic-gradient(from 0deg,var(--rc) 0 8deg,transparent 8deg 20deg);opacity:.35;animation:spin 8s linear infinite}
+.bxcard{position:relative;background:#fff;border-radius:26px;border:6px solid var(--rc);padding:14px 18px;text-align:center;box-shadow:0 0 40px var(--rc);animation:pop .5s cubic-bezier(.2,1.6,.4,1);max-width:90%}
+.bxcard canvas{width:200px;height:200px}
+.bxr{display:inline-block;color:#fff;background:var(--rc);border-radius:999px;padding:4px 14px;font-size:16px}
+.bxn{font-size:24px;margin-top:2px}.bxs{font-size:13px;color:var(--sub);margin-top:4px}
+.boxov.rar-l .bxcard{background:linear-gradient(180deg,#fffaf0,#ffe9d0)}
 .foot{flex:none;margin-top:18px;font-size:12px;font-weight:900;letter-spacing:.3em;color:#3d8bd6}
 /* play */
 #play{padding:8px 8px 10px;gap:6px}
@@ -306,8 +334,8 @@ button{font:inherit;color:inherit}
 <div id="hub" class="screen">
   <div class="topline"><button class="prof" id="profBtn"></button><div class="coinpill"><i>🪙</i><span id="coinT">0</span></div><div class="sp"></div><button class="pbtn y" id="shopBtn">🏪 상점</button><button class="pbtn p" id="heroRank">🏆 랭킹</button></div>
   <div class="officeRow">
-    <div class="officeL"><div class="hero"><canvas id="heroC" width="980" height="700"></canvas><div class="tapnote">👆 바닥을 누르면 걸어가요</div></div>
-      <div class="emorow"><button class="emo">👋</button><button class="emo">😆</button><button class="emo">🎉</button><button class="emo">👍</button><button class="emo">❤️</button><button class="emo">😢</button></div></div>
+    <div class="officeL"><div class="hero"><canvas id="heroC" width="980" height="700"></canvas><div class="tapnote">👆 바닥 클릭 · ⌨️ 방향키/WASD 이동 · Space 🔨 · F 👊</div></div>
+      <div class="emorow"><button class="emo atk" data-atk="hammer" title="뿅망치 (Space)">🔨</button><button class="emo atk" data-atk="punch" title="주먹 (F)">👊</button><span class="esep"></span><button class="emo">👋</button><button class="emo">😆</button><button class="emo">🎉</button><button class="emo">👍</button><button class="emo">❤️</button><button class="emo">😢</button></div></div>
     <div class="chatP"><div class="chatH">💬 사무실 대화 <span id="chatCnt"></span></div><div class="chatL" id="chatL"></div><button class="chatNew hidden" id="chatNew">⬇ 새 대화</button>
       <div class="chatbar"><input id="chatIn" maxlength="40" placeholder="메시지 입력 (Enter)" autocomplete="off" enterkeyhint="send"><button id="chatGo" class="pbtn y">보내기</button></div></div>
   </div>
@@ -320,8 +348,8 @@ button{font:inherit;color:inherit}
   <div class="rnote">랭킹에 보일 이름을 정해 주세요 (최대 12자)</div>
   <input id="nickIn" maxlength="12" placeholder="예: 오산달리기왕" autocomplete="off">
   <div class="row"><button class="big" id="nickSave">저장</button><button class="big alt" id="nickSkip">나중에</button></div></div></div>
-<div id="shopOv" class="modal hidden"><div class="rpanel" style="max-width:640px;height:min(640px,100%)"><div class="rhead"><b>🏪 까산이 상점</b><div style="display:flex;gap:6px;align-items:center"><div class="coinpill" style="font-size:15px;padding:4px 12px 4px 6px;box-shadow:none;background:#fff4c2"><i>🪙</i><span id="shopCoin">0</span></div><button class="ibtn" id="shopClose">닫기 ✕</button></div></div>
-  <div class="shopwrap"><div class="prev"><canvas id="prevC" width="300" height="300"></canvas><div class="pn" id="prevN"></div></div><div class="slist" id="shopList"></div></div></div></div>
+<div id="shopOv" class="modal hidden"><div class="rpanel" style="max-width:720px;height:min(680px,100%);position:relative;overflow:hidden"><div class="rhead"><b>🏪 까산이 상점</b><div style="display:flex;gap:6px;align-items:center"><div class="coinpill" style="font-size:15px;padding:4px 12px 4px 6px;box-shadow:none;background:#fff4c2"><i>🪙</i><span id="shopCoin">0</span></div><button class="ibtn" id="shopClose">닫기 ✕</button></div></div>
+  <div class="shopwrap"><div class="prev"><canvas id="prevC" width="300" height="300"></canvas><div class="pn" id="prevN"></div></div><div class="slist" id="shopList"></div></div><div id="boxOv" class="boxov hidden"></div></div></div>
 <div id="onbOv" class="modal hidden"><div class="rpanel onb"><div class="rhead" style="width:100%;justify-content:flex-end;min-height:0"><button class="ibtn hidden" id="onbClose">닫기 ✕</button></div>
   <h3 id="onbTitle"></h3><div class="rnote" id="onbSub"></div><div class="ochs" id="onbChars"></div>
   <div class="rnote" style="margin-top:4px">랭킹에 보일 닉네임 (최대 12자)</div><input id="onbNick" maxlength="12" placeholder="예: 오산달리기왕" autocomplete="off">
@@ -771,7 +799,7 @@ const Snd = {
 /* ===== save ===== */
 const SKEY = 'osanSportsDay';
 const Save = (() => { let d = {}; try { const v = JSON.parse(localStorage.getItem(SKEY)); if (v) d = v; } catch (e) {} return d; })();
-Save.b2 = Save.b2 || {}; Save.coins = Save.coins || 0; Save.inv = Object.assign({ time: 0, shield: 0, x2: 0 }, Save.inv); Save.own = Object.assign({ colors: [''], hat: [''], face: [''], body: [''], chars: [] }, Save.own); if (Save.own.hats) { Save.own.hat = Array.from(new Set(Save.own.hat.concat(Save.own.hats))); delete Save.own.hats; } Save.eq = Object.assign({ color: '', hat: '', face: '', body: '' }, Save.eq);
+Save.b2 = Save.b2 || {}; Save.coins = Save.coins || 0; Save.inv = Object.assign({ time: 0, shield: 0, x2: 0 }, Save.inv); Save.own = Object.assign({ colors: [''], hat: [''], face: [''], body: [''], aura: [''], chars: [] }, Save.own); if (Save.own.hats) { Save.own.hat = Array.from(new Set(Save.own.hat.concat(Save.own.hats))); delete Save.own.hats; } Save.eq = Object.assign({ color: '', hat: '', face: '', body: '', aura: '' }, Save.eq);
 delete Save.lv; delete Save.rec; delete Save.best; delete Save.medal;
 function persist() { try { localStorage.setItem(SKEY, JSON.stringify(Save)); } catch (e) {} }
 persist();
@@ -784,12 +812,50 @@ const CHARS = {
   kao: { name: '까오', intro: '오산시 귀염둥이', perk: '🍀 행운 · 코인 +30%', price: 500, col: '#ff5a9c' },
   sam: { name: '삼족오', intro: '오산의 전설 (못생김 주의)', perk: '☀️ 태양의 힘 · 시작 +3초, 코인 +15%', price: 1000, col: '#e53935' },
 };
-const COLORS = { '': ['기본색', null, 0], blue: ['하늘 파랑', [47, 123, 255], 80], red: ['딸기 빨강', [235, 64, 64], 80], green: ['풀잎 초록', [34, 170, 90], 80], purple: ['포도 보라', [140, 80, 230], 120], pink: ['벚꽃 분홍', [255, 100, 170], 120], orange: ['귤 주황', [255, 140, 20], 120], gold: ['황금색', [230, 175, 20], 250] };
-const DECO = {
-  hat: { '': ['모자 없음', '🚫', 0], cap: ['야구 모자', '🧢', 60], ribbon: ['리본', '🎀', 60], flower: ['꽃 핀', '🌸', 80], tophat: ['신사 모자', '🎩', 120], grad: ['학사모', '🎓', 120], crown: ['왕관', '👑', 300] },
-  face: { '': ['없음', '🚫', 0], blush: ['볼터치', '😊', 50], sun: ['선글라스', '🕶️', 100], heart: ['하트 안경', '💗', 120] },
-  body: { '': ['없음', '🚫', 0], medal: ['메달 목걸이', '🏅', 80], cape: ['빨간 망토', '🦸', 150], wings: ['천사 날개', '🪽', 250] },
+const RAR = { c: ['일반', '#8a95b5'], r: ['레어', '#2f7bff'], e: ['에픽', '#a24bff'], l: ['전설', '#ff8a00'] };
+const hsl = (h, s, l) => { s /= 100; l /= 100; const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)); return [f(0) * 255, f(8) * 255, f(4) * 255]; };
+const mixC = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const hash2 = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+/* [이름, 스와치CSS, 가격, 등급, 박스전용, 무늬함수(u,v)->rgb] */
+const solid = c => () => c;
+const COLORS = {
+  '': ['기본색', 'conic-gradient(#222 0 25%,#a0683e 0 50%,#ff80b8 0 75%,#2a2440 0)', 0, 'c'],
+  blue: ['하늘 파랑', '#2f7bff', 80, 'c', 0, solid([47, 123, 255])], red: ['딸기 빨강', '#eb4040', 80, 'c', 0, solid([235, 64, 64])],
+  green: ['풀잎 초록', '#22aa5a', 80, 'c', 0, solid([34, 170, 90])], orange: ['귤 주황', '#ff8c14', 80, 'c', 0, solid([255, 140, 20])],
+  pink: ['벚꽃 분홍', '#ff64aa', 100, 'c', 0, solid([255, 100, 170])], purple: ['포도 보라', '#8c50e6', 100, 'c', 0, solid([140, 80, 230])],
+  mint: ['민트 초코', '#3cdcb4', 100, 'c', 0, solid([60, 220, 180])], lemon: ['레몬 노랑', '#fadc28', 100, 'c', 0, solid([250, 220, 40])],
+  coral: ['코랄 산호', '#ff7864', 100, 'c', 0, solid([255, 120, 100])], lavender: ['라벤더', '#b496f0', 100, 'c', 0, solid([180, 150, 240])],
+  choco: ['초코 브라운', '#6e4628', 100, 'c', 0, solid([110, 70, 40])], navy: ['한밤 남색', '#1e3278', 100, 'c', 0, solid([30, 50, 120])],
+  snow: ['눈꽃 하양', '#eef2fa', 150, 'r', 0, solid([236, 240, 250])], lime: ['형광 라임', '#a6ff1a', 150, 'r', 0, solid([166, 255, 26])],
+  gold: ['황금색', '#e6af14', 250, 'r', 0, solid([230, 175, 20])],
+  candy: ['솜사탕 줄무늬', 'repeating-linear-gradient(45deg,#ff8cc8 0 8px,#8cd2ff 8px 16px)', 300, 'r', 0, (u, v) => Math.sin((u + v) * 26) > 0 ? [255, 140, 200] : [140, 210, 255]],
+  sunset: ['노을빛', 'linear-gradient(#ffaa3c,#ff5a8c,#7846c8)', 300, 'r', 0, (u, v) => v < .5 ? mixC([255, 170, 60], [255, 90, 140], v * 2) : mixC([255, 90, 140], [120, 70, 200], v * 2 - 1)],
+  ocean: ['바다 물결', 'linear-gradient(135deg,#28c8c8,#1e6edc)', 300, 'r', 0, (u, v) => mixC([40, 210, 200], [30, 100, 220], .5 + .5 * Math.sin(u * 22 + v * 9))],
+  zebra: ['얼룩말', 'repeating-linear-gradient(100deg,#222 0 6px,#f5f5f5 6px 12px)', 350, 'e', 0, (u, v) => Math.sin(u * 34 + Math.sin(v * 12) * 2.2) > 0 ? [250, 250, 250] : [35, 35, 40]],
+  leopard: ['표범 무늬', 'radial-gradient(circle at 30% 30%,#5a3a1a 0 18%,transparent 20%),radial-gradient(circle at 70% 65%,#5a3a1a 0 16%,transparent 18%),#f0be5a', 350, 'e', 0, (u, v) => { const gx = Math.floor(u * 9), gy = Math.floor(v * 9), cx = (gx + .3 + hash2(gx, gy) * .4) / 9, cy = (gy + .3 + hash2(gy, gx) * .4) / 9, d = Math.hypot(u - cx, v - cy) * 9; return d < .22 ? [70, 45, 20] : d < .32 ? [150, 95, 40] : [240, 190, 90]; }],
+  fire: ['활활 불꽃', 'linear-gradient(#ffdc3c,#ff7814,#c81e14)', 400, 'e', 0, (u, v) => { const w = v + Math.sin(u * 18) * .06; return w < .45 ? mixC([255, 225, 70], [255, 120, 20], w / .45) : mixC([255, 120, 20], [190, 25, 20], (w - .45) / .55); }],
+  ice: ['얼음 결정', 'linear-gradient(135deg,#d2f0ff,#5aaaf0)', 400, 'e', 0, (u, v) => { const b = mixC([190, 235, 255], [80, 160, 235], v); return Math.sin((u - v) * 40) > .85 || hash2(Math.floor(u * 60), Math.floor(v * 60)) > .97 ? [255, 255, 255] : b; }],
+  rainbow: ['무지개', 'linear-gradient(90deg,#ff4d4d,#ffb020,#ffe14d,#4cd964,#2f7bff,#a24bff)', 600, 'l', 1, (u, v) => hsl(((u * 1.3 + v * .7) * 360) % 360, 90, 58)],
+  galaxy: ['은하수', 'radial-gradient(circle at 30% 30%,#fff 0 2%,transparent 3%),radial-gradient(circle at 70% 60%,#fff 0 2%,transparent 3%),linear-gradient(135deg,#3c1e78,#141e5a)', 600, 'l', 1, (u, v) => { const h = hash2(Math.floor(u * 90), Math.floor(v * 90)); if (h > .975) return [255, 255, 255]; if (h > .955) return [255, 220, 140]; return mixC(mixC([70, 30, 140], [20, 30, 90], v), [200, 60, 180], Math.max(0, Math.sin(u * 6 + v * 4)) * .35); }],
+  chrome: ['반짝 크롬', 'linear-gradient(#f4f4f8,#8a8f9e,#e8eaf0,#6a6f7e)', 500, 'l', 1, (u, v) => { const l = 165 + 85 * Math.sin(v * 16 + u * 4); return [l, l + 4, l + 14]; }],
+  royal: ['로열 골드', 'linear-gradient(135deg,#fff3a0,#e6a814,#fff3a0,#b07800)', 700, 'l', 1, (u, v) => hash2(Math.floor(u * 70), Math.floor(v * 70)) > .975 ? [255, 255, 230] : mixC([255, 215, 80], [200, 140, 0], .5 + .5 * Math.sin(v * 12 + u * 6))],
 };
+/* [이름, 아이콘, 가격, 등급, 박스전용] — 그리는 함수가 HATDRAW 등에 있으면 그걸로, 없으면 아이콘 이모지로 */
+const DECO = {
+  hat: { '': ['모자 없음', '🚫', 0, 'c'], cap: ['야구 모자', '🧢', 60, 'c'], ribbon: ['리본', '🎀', 60, 'c'], flower: ['꽃 핀', '🌸', 80, 'c'], straw: ['밀짚모자', '👒', 80, 'c'],
+    bunny: ['토끼 귀', '🐰', 120, 'c'], cat: ['고양이 귀', '🐱', 120, 'c'], party: ['파티 고깔', '🥳', 120, 'c'], tophat: ['신사 모자', '🎩', 150, 'r'], grad: ['학사모', '🎓', 150, 'r'],
+    devil: ['악마 뿔', '😈', 200, 'r'], halo: ['천사 고리', '😇', 250, 'r'], tiara: ['보석 티아라', '💎', 300, 'e'], crown: ['왕관', '👑', 300, 'e'],
+    fcrown: ['깃털 왕관', '🪶', 450, 'e'], peacock: ['공작 깃털 장식', '🦚', 0, 'l', 1], phoenix: ['불사조 볏', '🔥', 0, 'l', 1] },
+  face: { '': ['없음', '🚫', 0, 'c'], blush: ['볼터치', '😊', 50, 'c'], mustache: ['멋진 콧수염', '🥸', 80, 'c'], sun: ['선글라스', '🕶️', 100, 'c'],
+    heart: ['하트 안경', '💗', 120, 'r'], star: ['별 안경', '⭐', 150, 'r'], g3d: ['3D 안경', '🎬', 150, 'r'], monocle: ['외알 안경', '🧐', 250, 'e'], mask: ['깃털 가면', '🎭', 0, 'l', 1] },
+  body: { '': ['없음', '🚫', 0, 'c'], bowtie: ['나비넥타이', '🎀', 60, 'c'], scarf: ['빨간 목도리', '🧣', 80, 'c'], medal: ['메달 목걸이', '🏅', 80, 'c'],
+    cape: ['빨간 망토', '🦸', 150, 'r'], boa: ['깃털 목도리', '🪶', 200, 'r'], bat: ['박쥐 날개', '🦇', 250, 'r'], wings: ['천사 날개', '🪽', 250, 'r'], jet: ['제트팩', '🚀', 300, 'e'],
+    butterfly: ['나비 날개', '🦋', 350, 'e'], fairy: ['요정 날개', '🧚', 400, 'e'], ptail: ['공작 꼬리', '🦚', 0, 'l', 1], pwings: ['불사조 날개', '🐦‍🔥', 0, 'l', 1] },
+  aura: { '': ['없음', '🚫', 0, 'c'], sparkle: ['반짝반짝', '✨', 150, 'r'], hearts: ['하트 뿅뿅', '💕', 150, 'r'], bubbles: ['비눗방울', '🫧', 150, 'r'], notes: ['음표 둥실', '🎵', 150, 'r'],
+    confetti: ['꽃가루', '🎊', 250, 'e'], flame: ['불꽃 오라', '🔥', 300, 'e'], rainbow: ['무지개 후광', '🌈', 0, 'l', 1], galaxy: ['은하수 오라', '🌌', 0, 'l', 1], gold: ['황금빛 오라', '🌟', 0, 'l', 1] },
+};
+const SLOTS = ['hat', 'face', 'body', 'aura'];
+const BOX_PRICE = 150;
 const KASAN_MAP = { fly: 'dance', plain: 'dance', soccer_play: 'dance', badminton: 'dance' };
 const curChar = () => (Save && Save.ch) || 'kasan';
 const mkC = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
@@ -841,7 +907,7 @@ function drawOtter(x, key, col) { const F = col || [160, 104, 62], D = mulC(F, -
   if (key !== 'baseball' && key !== 'baseball_nb') { x.strokeStyle = '#2f8fe0'; x.lineWidth = 12; x.beginPath(); x.ellipse(240, 150, 130, 70, 0, Math.PI * 1.08, Math.PI * 1.92); x.stroke();
     for (const ex of [204, 276]) { x.fillStyle = 'rgba(190,235,255,.95)'; rr(x, ex - 32, 82, 64, 42, 16); x.fill(); x.strokeStyle = '#2f8fe0'; x.lineWidth = 8; x.stroke(); x.fillStyle = 'rgba(255,255,255,.8)'; ell(x, ex - 12, 94, 8, 5); } }
   drawProp(x, key, [hl, hr], [240, 140]);
-  return { eyes: [[176, 146, 40, 48], [264, 146, 40, 48]] }; }
+  return { eyes: [[176, 146, 40, 48], [264, 146, 40, 48]], top: 70 }; }
 function drawKao(x, key, col) { const B = [139, 125, 155], Bs = rgbS(B), O = col || [255, 128, 184], P = POSE[key] || POSE.plain;
   x.strokeStyle = '#555'; x.lineWidth = 12; x.lineCap = 'round'; x.beginPath(); x.moveTo(205, 420); x.lineTo(200, 450); x.moveTo(275, 420); x.lineTo(280, 450); x.stroke();
   x.fillStyle = '#ffcc33'; ell(x, 196, 458, 38, 16); ell(x, 284, 458, 38, 16); x.fillStyle = '#fff'; x.fillRect(166, 454, 60, 6); x.fillRect(254, 454, 60, 6);
@@ -862,7 +928,7 @@ function drawKao(x, key, col) { const B = [139, 125, 155], Bs = rgbS(B), O = col
   x.fillStyle = '#f2ad10'; x.beginPath(); x.moveTo(214, 222); x.quadraticCurveTo(240, 236, 266, 222); x.quadraticCurveTo(240, 270, 214, 222); x.globalAlpha = .0; x.fill(); x.globalAlpha = 1;
   if (key === 'swim') { for (const ex of [198, 282]) { x.strokeStyle = '#2f8fe0'; x.lineWidth = 9; x.beginPath(); x.ellipse(ex, 165, 42, 46, 0, 0, 7); x.stroke(); } }
   drawProp(x, key, [hl, hr], [240, 140]);
-  return { eyes: [[162, 123, 72, 84], [246, 123, 72, 84]] }; }
+  return { eyes: [[162, 123, 72, 84], [246, 123, 72, 84]], top: 58 }; }
 function drawSam(x, key, col) { const B = col || [34, 30, 44], Bs = rgbS(B), Bd = rgbS(mulC(B, -.4)), P = POSE[key] || POSE.plain;
   const sun = x.createRadialGradient(240, 190, 20, 240, 200, 170); sun.addColorStop(0, '#ff6a2a'); sun.addColorStop(.6, '#e8231f'); sun.addColorStop(1, '#a50d22'); x.fillStyle = sun; ell(x, 240, 205, 160, 160);
   const blade = (bx, by, a, len, wid, tip) => { const ux = Math.cos(a), uy = Math.sin(a), nx = -uy, ny = ux; x.fillStyle = Bs; x.beginPath(); x.moveTo(bx + nx * wid, by + ny * wid);
@@ -895,42 +961,102 @@ function drawSam(x, key, col) { const B = col || [34, 30, 44], Bs = rgbS(B), Bd 
   x.fillStyle = '#fffbe6'; x.strokeStyle = '#bdb08a'; x.lineWidth = 2; rr(x, -8, 20, 13, 18, 3); x.fill(); x.stroke();
   x.fillStyle = 'rgba(170,220,255,.9)'; x.beginPath(); x.moveTo(-26, 16); x.quadraticCurveTo(-34, 40, -26, 48); x.quadraticCurveTo(-18, 40, -26, 16); x.fill(); x.restore();
   drawProp(x, key, [hl, hr], [240, 140]);
-  return { eyes: [[152, 122, 80, 88], [268, 167, 40, 18]] }; }
+  return { eyes: [[152, 122, 80, 88], [268, 167, 40, 18]], top: 66, ex: .5 }; }
 const sprCache = {};
 function sprite(key, ch, color) { ch = ch || curChar(); color = color === undefined ? (Save && Save.eq && Save.eq.color) || '' : color;
-  const ck = ch + ':' + key + ':' + color; if (sprCache[ck]) return sprCache[ck];
+  const ck = ch + ':' + key + ':' + color; if (sprCache[ck]) return sprCache[ck]; const pf = color && COLORS[color] && COLORS[color][5];
   if (ch === 'kasan') { const k2 = IM[key] ? key : KASAN_MAP[key] || 'dance', im = IM[k2]; if (!im || !im.naturalWidth) return null; const meta = IMG_DATA[k2];
-    let out = im; if (color && COLORS[color]) { const w = im.naturalWidth, h = im.naturalHeight, [cv, x] = mkC(w, h); x.drawImage(im, 0, 0);
-      try { const d = x.getImageData(0, 0, w, h), p = d.data, [R, G, B] = COLORS[color][1]; for (let i = 0; i < p.length; i += 4) { if (p[i + 3] < 10) continue; const r = p[i], gg = p[i + 1], b = p[i + 2], mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), l = (r + gg + b) / 3;
-          if (mx - mn < 34 && l < 120) { const k = .42 + l / 120 * .75; p[i] = Math.min(255, R * k); p[i + 1] = Math.min(255, G * k); p[i + 2] = Math.min(255, B * k); } } x.putImageData(d, 0, 0); out = cv; } catch (e) {} }
-    out = puff(out.width ? out : (() => { const [c2, x2] = mkC(im.naturalWidth, im.naturalHeight); x2.drawImage(im, 0, 0); return c2; })(), im.naturalWidth / 480);
-    return sprCache[ck] = { im: out, w: im.naturalWidth, h: im.naturalHeight, eyes: meta.eyes || [] }; }
-  const [c, x] = mkC(480, 480); const col = color && COLORS[color] ? COLORS[color][1] : null;
-  const m = ch === 'otter' ? drawOtter(x, key, col) : ch === 'sam' ? drawSam(x, key, col) : drawKao(x, key, col); const st = stickerize(puff(c), 9);
-  return sprCache[ck] = { im: st, w: 480, h: 480, eyes: m.eyes.map(([a, b, w, h]) => [a / 480, b / 480, w / 480, h / 480]) }; }
+    const w = im.naturalWidth, h = im.naturalHeight, [cv, x] = mkC(w, h); x.drawImage(im, 0, 0);
+    if (pf) try { const d = x.getImageData(0, 0, w, h), p = d.data; for (let i = 0; i < p.length; i += 4) { if (p[i + 3] < 10) continue; const r = p[i], gg = p[i + 1], b = p[i + 2], mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), l = (r + gg + b) / 3;
+        if (mx - mn < 34 && l < 120) { const px = (i >> 2) % w, py = (i >> 2) / w | 0, [R, G, B] = pf(px / w, py / h), k = .42 + l / 120 * .75; p[i] = Math.min(255, R * k); p[i + 1] = Math.min(255, G * k); p[i + 2] = Math.min(255, B * k); } } x.putImageData(d, 0, 0); } catch (e) {}
+    return sprCache[ck] = { im: puff(cv, w / 480), w, h, eyes: meta.eyes || [] }; }
+  const [c, x] = mkC(480, 480); const col = pf ? [255, 0, 255] : null;
+  const m = ch === 'otter' ? drawOtter(x, key, col) : ch === 'sam' ? drawSam(x, key, col) : drawKao(x, key, col);
+  if (pf) try { const d = x.getImageData(0, 0, 480, 480), p = d.data; for (let i = 0; i < p.length; i += 4) { if (p[i + 3] < 10) continue; const r = p[i], gg = p[i + 1], b = p[i + 2];
+      if (r > gg + 60 && b > gg + 60 && Math.abs(r - b) < 50) { const px = (i >> 2) % 480, py = (i >> 2) / 480 | 0, base = pf(px / 480, py / 480), L = (r + b) / 2 / 235, wt = gg / 255 * .8;
+        for (let k = 0; k < 3; k++) p[i + k] = Math.min(255, base[k] * L * (1 - wt) + 255 * wt); } } x.putImageData(d, 0, 0); } catch (e) {}
+  const st = stickerize(puff(c), 9);
+  return sprCache[ck] = { im: st, w: 480, h: 480, eyes: m.eyes.map(([a, b, w, h]) => [a / 480, b / 480, w / 480, h / 480]), top: m.top / 480, ex: m.ex }; }
 function anchorOf(S) { if (S.anc) return S.anc; const eyes = S.eyes.slice().sort((a, b) => a[1] - b[1]).slice(0, 2);
-  const ex = eyes.length ? eyes.reduce((a, e) => a + e[0] + e[2] / 2, 0) / eyes.length : .5, w = S.w, h = S.h; let top = .05;
-  try { const [cv, x] = mkC(w, h); x.drawImage(S.im, 0, 0); const d = x.getImageData(0, 0, w, h).data, cx0 = Math.round(ex * w);
+  const ex = S.ex != null ? S.ex : eyes.length ? eyes.reduce((a, e) => a + e[0] + e[2] / 2, 0) / eyes.length : .5, w = S.w, h = S.h; let top = .05;
+  if (S.top != null) top = S.top; else try { const [cv, x] = mkC(w, h); x.drawImage(S.im, 0, 0); const d = x.getImageData(0, 0, w, h).data, cx0 = Math.round(ex * w);
     outer: for (let y = 0; y < h; y++) for (let dx = -w * .12; dx <= w * .12; dx += 3) { const xx = Math.round(cx0 + dx); if (xx < 0 || xx >= w) continue; if (d[(y * w + xx) * 4 + 3] > 160) { top = y / h; break outer; } } } catch (e) {}
   const span = eyes.length > 1 ? Math.abs(eyes[0][0] - eyes[1][0]) + eyes[0][2] : .4, eb = eyes.length ? Math.max(...eyes.map(e => e[1] + e[3])) : .45, eh = eyes.length ? eyes[0][3] : .15;
   return S.anc = { x: ex, y: top, s: Math.max(.3, span * 1.05), eyes, neck: Math.min(.9, eb + eh * 1.2) }; }
 function heart(x, cx, cy, s) { x.beginPath(); x.moveTo(cx, cy + s * .9); x.bezierCurveTo(cx - s * 1.6, cy - s * .2, cx - s * .6, cy - s * 1.3, cx, cy - s * .4); x.bezierCurveTo(cx + s * .6, cy - s * 1.3, cx + s * 1.6, cy - s * .2, cx, cy + s * .9); x.fill(); }
-function drawDeco(g, S, x0, y0, W, H, eq, layer) { if (!eq) return; const a = anchorOf(S), cx = x0 + a.x * W, ny = y0 + a.neck * H, span = a.s * W;
+const EMO = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+function feather(g, x, y, ang, len, wid, c1, c2, eye) { g.save(); g.translate(x, y); g.rotate(ang); g.strokeStyle = c2; g.lineWidth = Math.max(1, wid * .12); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -len); g.stroke();
+  const gr = g.createLinearGradient(0, 0, 0, -len); gr.addColorStop(0, c2); gr.addColorStop(1, c1); g.fillStyle = gr; g.beginPath(); g.moveTo(0, -len * .15); g.quadraticCurveTo(wid, -len * .55, 0, -len * 1.02); g.quadraticCurveTo(-wid, -len * .55, 0, -len * .15); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = Math.max(.5, wid * .05); for (let i = 1; i < 6; i++) { const yy = -len * (.2 + i * .13); g.beginPath(); g.moveTo(0, yy); g.lineTo(wid * .55, yy - wid * .4); g.moveTo(0, yy); g.lineTo(-wid * .55, yy - wid * .4); g.stroke(); }
+  if (eye) { const ey = -len * .8; g.fillStyle = '#ffd23f'; ell(g, 0, ey, wid * .62, wid * .75); g.fillStyle = '#1aa39a'; ell(g, 0, ey, wid * .46, wid * .56); g.fillStyle = '#1b3fa0'; ell(g, 0, ey + wid * .05, wid * .28, wid * .34); }
+  g.restore(); }
+function flameShape(g, x, y, s, t, ph) { const f = 1 + Math.sin(t * 14 + ph) * .12; g.beginPath(); g.moveTo(x - s * .5, y); g.quadraticCurveTo(x - s * .7, y - s * f, x, y - s * 1.6 * f); g.quadraticCurveTo(x + s * .7, y - s * f, x + s * .5, y); g.closePath(); }
+function wingShape(g, s, span, col, line, n = 3, flap = 0) { g.save(); g.rotate(s * (-.45 + flap)); g.fillStyle = col; g.strokeStyle = line; g.lineWidth = Math.max(1.5, span * .03);
+  for (let i = 0; i < n; i++) { g.beginPath(); g.ellipse(s * span * (.38 + i * .12), -span * (.28 - i * .13), span * (.58 - i * .1), span * .2, s * -.4, 0, 7); g.fill(); g.stroke(); } g.restore(); }
+function drawDeco(g, S, x0, y0, W, H, eq, layer) { if (!eq) return; const a = anchorOf(S), cx = x0 + a.x * W, ny = y0 + a.neck * H, span = a.s * W, ty = y0 + a.y * H, t = performance.now() / 1000, bc = x0 + W / 2, by = y0 + H * .55;
+  const eyes = a.eyes.map(([ex, ey, ew, eh]) => [x0 + (ex + ew / 2) * W, y0 + (ey + eh / 2) * H, ew * W / 2, eh * H / 2]).sort((p, q) => p[0] - q[0]);
   if (layer === 'back') {
-    if (eq.body === 'cape') { const gr = g.createLinearGradient(0, ny, 0, y0 + H); gr.addColorStop(0, '#ff4d4d'); gr.addColorStop(1, '#b81d2a'); g.fillStyle = gr; g.strokeStyle = '#fff'; g.lineWidth = Math.max(2, W * .012);
-      g.beginPath(); g.moveTo(cx - span * .45, ny); g.lineTo(cx + span * .45, ny); g.quadraticCurveTo(cx + span * 1.1, y0 + H * .8, cx + span * 1.05, y0 + H * .97); g.lineTo(cx - span * 1.05, y0 + H * .97); g.quadraticCurveTo(cx - span * 1.1, y0 + H * .8, cx - span * .45, ny); g.fill(); g.stroke(); }
-    if (eq.body === 'wings') for (const s of [-1, 1]) { g.save(); g.translate(cx + s * span * .55, ny); g.rotate(s * -.5); g.fillStyle = '#ffffff'; g.strokeStyle = '#9fd3ff'; g.lineWidth = Math.max(2, W * .01);
-      for (let i = 0; i < 3; i++) { g.beginPath(); g.ellipse(s * span * (.35 + i * .12), -span * (.25 - i * .12), span * (.55 - i * .1), span * .2, s * -.4, 0, 7); g.fill(); g.stroke(); } g.restore(); }
+    const au = eq.aura;
+    if (au === 'rainbow') { g.save(); g.lineWidth = span * .12; ['#ff4d4d', '#ffb020', '#ffe14d', '#4cd964', '#2f7bff', '#a24bff'].forEach((c, i) => { g.strokeStyle = c; g.globalAlpha = .75; g.beginPath(); g.arc(bc, by, span * (1.25 - i * .11), Math.PI * 1.05, Math.PI * 1.95); g.stroke(); }); g.restore(); }
+    if (au === 'galaxy' || au === 'gold') { const rg2 = g.createRadialGradient(bc, by, 0, bc, by, span * 1.3); if (au === 'galaxy') { rg2.addColorStop(0, 'rgba(120,60,220,.55)'); rg2.addColorStop(.6, 'rgba(40,30,120,.35)'); } else { rg2.addColorStop(0, 'rgba(255,230,120,.75)'); rg2.addColorStop(.6, 'rgba(255,190,40,.3)'); } rg2.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg2; ell(g, bc, by, span * 1.3, span * 1.3);
+      for (let i = 0; i < 10; i++) { const an = t * (au === 'gold' ? -.8 : .6) + i * .63, r = span * (.8 + (i % 3) * .18); g.fillStyle = au === 'gold' ? '#fff3a0' : '#ffffff'; g.globalAlpha = .5 + .5 * Math.sin(t * 3 + i); g.font = `${span * .16}px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(au === 'gold' ? '✦' : '✧', bc + Math.cos(an) * r, by + Math.sin(an) * r * .8); } g.globalAlpha = 1; }
+    if (au === 'flame') { for (let i = 0; i < 7; i++) { const fx = x0 + W * (.15 + i * .117), fs = span * (.32 + (i % 3) * .08); const gr = g.createLinearGradient(0, y0 + H, 0, y0 + H - fs * 1.6); gr.addColorStop(0, 'rgba(255,60,0,.85)'); gr.addColorStop(1, 'rgba(255,220,60,.2)'); g.fillStyle = gr; flameShape(g, fx, y0 + H * .98, fs, t, i); g.fill(); } }
+    if (eq.body === 'cape') { const gr = g.createLinearGradient(0, ny, 0, y0 + H); gr.addColorStop(0, '#ff4d4d'); gr.addColorStop(1, '#b81d2a'); g.fillStyle = gr; g.strokeStyle = '#fff'; g.lineWidth = Math.max(2, W * .012); const sw = Math.sin(t * 3) * span * .06;
+      g.beginPath(); g.moveTo(cx - span * .45, ny); g.lineTo(cx + span * .45, ny); g.quadraticCurveTo(cx + span * 1.1, y0 + H * .8, cx + span * 1.05 + sw, y0 + H * .97); g.lineTo(cx - span * 1.05 + sw, y0 + H * .97); g.quadraticCurveTo(cx - span * 1.1, y0 + H * .8, cx - span * .45, ny); g.fill(); g.stroke(); }
+    if (eq.body === 'ptail') { const n = 13; for (let i = 0; i < n; i++) { const an = (i - (n - 1) / 2) * .24 + Math.sin(t * 2) * .02; feather(g, bc, y0 + H * .8, an, span * 2.5, span * .26, i % 2 ? '#1fbf8f' : '#2fa0d8', '#0d6b4a', 1); } }
+    const flap = Math.sin(t * 7) * .12;
+    for (const s of [-1, 1]) { const wx = cx + s * span * .5;
+      if (eq.body === 'wings') { g.save(); g.translate(wx, ny); wingShape(g, s, span, '#ffffff', '#9fd3ff', 3, flap * .5); g.restore(); }
+      if (eq.body === 'bat') { g.save(); g.translate(wx, ny); g.rotate(s * (-.5 + flap * .6)); g.fillStyle = '#3a2a4a'; g.strokeStyle = '#1a1022'; g.lineWidth = Math.max(1.5, span * .025); g.beginPath(); g.moveTo(0, 0); g.lineTo(s * span * 1.05, -span * .5);
+        for (let k = 0; k < 3; k++) g.quadraticCurveTo(s * span * (.9 - k * .3), -span * (.05 - k * .02), s * span * (.75 - k * .3), span * .05); g.closePath(); g.fill(); g.stroke(); g.restore(); }
+      if (eq.body === 'butterfly') { g.save(); g.translate(wx, ny + span * .1); g.rotate(s * flap); for (const [dy, r, c] of [[-span * .3, span * .55, '#ff7a1a'], [span * .25, span * .38, '#ffb020']]) { g.fillStyle = c; g.strokeStyle = '#2a1a10'; g.lineWidth = Math.max(1.5, span * .03); ell(g, s * r * .85, dy, r, r * .78); g.stroke();
+          g.fillStyle = '#2a1a10'; ell(g, s * r * 1.1, dy - r * .2, r * .18, r * .18); g.fillStyle = '#fff'; ell(g, s * r * 1.3, dy + r * .25, r * .09, r * .09); } g.restore(); }
+      if (eq.body === 'fairy') { g.save(); g.translate(wx, ny); g.rotate(s * (flap * 1.4)); g.globalAlpha = .55; for (const [dy, r, h2] of [[-span * .35, span * .62, 190], [span * .2, span * .42, 300]]) { const gr = g.createLinearGradient(0, dy - r, s * r * 2, dy + r); gr.addColorStop(0, `hsl(${h2},90%,80%)`); gr.addColorStop(1, `hsl(${h2 + 60},90%,75%)`); g.fillStyle = gr; g.beginPath(); g.ellipse(s * r * .9, dy, r, r * .45, s * -.5, 0, 7); g.fill(); } g.globalAlpha = 1; g.restore(); }
+      if (eq.body === 'pwings') { g.save(); g.translate(wx, ny); g.rotate(s * (-.6 + flap)); for (let i = 0; i < 6; i++) { const an = s * (-.3 - i * .22); g.save(); g.rotate(an); const len = span * (2 - i * .14), gr = g.createLinearGradient(0, 0, 0, -len); gr.addColorStop(0, '#c81e14'); gr.addColorStop(.6, '#ff7a14'); gr.addColorStop(1, '#ffe14d'); g.fillStyle = gr; g.beginPath(); g.moveTo(-span * .1, 0); g.quadraticCurveTo(-span * .16, -len * .6, 0, -len * (1 + Math.sin(t * 10 + i) * .05)); g.quadraticCurveTo(span * .16, -len * .6, span * .1, 0); g.fill(); g.restore(); } g.restore(); }
+    }
+    if (eq.body === 'jet') { for (const s of [-1, 1]) { const jx = cx + s * span * .32; const gr = g.createLinearGradient(jx - span * .14, 0, jx + span * .14, 0); gr.addColorStop(0, '#9aa6b8'); gr.addColorStop(.5, '#f0f4fa'); gr.addColorStop(1, '#7a8698'); g.fillStyle = gr; rr(g, jx - span * .14, ny, span * .28, span * .7, span * .1); g.fill(); g.strokeStyle = '#555'; g.lineWidth = Math.max(1, span * .02); g.stroke();
+        const fg = g.createLinearGradient(0, ny + span * .7, 0, ny + span * 1.3); fg.addColorStop(0, '#ffe14d'); fg.addColorStop(1, 'rgba(255,80,0,0)'); g.fillStyle = fg; g.beginPath(); g.moveTo(jx - span * .1, ny + span * .7); g.lineTo(jx, ny + span * (1.2 + Math.sin(t * 30 + s) * .1)); g.lineTo(jx + span * .1, ny + span * .7); g.fill(); } }
     return; }
+  /* front */
   if (eq.body === 'medal') { const r = span * .2; g.strokeStyle = '#2f7bff'; g.lineWidth = Math.max(2, r * .35); g.beginPath(); g.moveTo(cx - span * .35, ny - span * .2); g.lineTo(cx, ny + span * .1); g.lineTo(cx + span * .35, ny - span * .2); g.stroke();
     const gr = g.createRadialGradient(cx - r * .3, ny + span * .1 + r * .7, 1, cx, ny + span * .1 + r, r); gr.addColorStop(0, '#fff6b8'); gr.addColorStop(1, '#e0a400'); g.fillStyle = gr; ell(g, cx, ny + span * .1 + r, r, r); g.fillStyle = '#b07400'; g.font = `900 ${r}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('1', cx, ny + span * .1 + r + 1); }
-  const eyes = a.eyes.map(([ex, ey, ew, eh]) => [x0 + (ex + ew / 2) * W, y0 + (ey + eh / 2) * H, ew * W / 2, eh * H / 2]);
-  if (eq.face && eyes.length === 2) { const [[ax, ay, arx, ary], [bx, by, brx, bry]] = eyes.sort((p, q) => p[0] - q[0]);
-    if (eq.face === 'blush') { g.fillStyle = 'rgba(255,110,150,.55)'; ell(g, ax - arx * .6, ay + ary * 1.5, arx * .75, ary * .4); ell(g, bx + brx * .6, by + bry * 1.5, brx * .75, bry * .4); }
-    if (eq.face === 'sun') { g.fillStyle = 'rgba(20,20,30,.92)'; g.strokeStyle = '#111'; g.lineWidth = Math.max(2, arx * .25); for (const [ex, ey, rx, ry] of [[ax, ay, arx, ary], [bx, by, brx, bry]]) { rr(g, ex - rx * 1.35, ey - ry * .85, rx * 2.7, ry * 1.8, rx * .7); g.fill(); }
-      g.beginPath(); g.moveTo(ax + arx * 1.3, ay - ary * .3); g.lineTo(bx - brx * 1.3, by - bry * .3); g.stroke(); g.fillStyle = 'rgba(255,255,255,.55)'; ell(g, ax - arx * .5, ay - ary * .4, arx * .35, ary * .18, -.3); ell(g, bx - brx * .5, by - bry * .4, brx * .35, bry * .18, -.3); }
-    if (eq.face === 'heart') { g.fillStyle = 'rgba(255,70,140,.85)'; heart(g, ax, ay, arx * 1.25); heart(g, bx, by, brx * 1.25); g.strokeStyle = '#ff3d8b'; g.lineWidth = Math.max(2, arx * .2); g.beginPath(); g.moveTo(ax + arx * 1.1, ay - ary * .2); g.lineTo(bx - brx * 1.1, by - bry * .2); g.stroke(); } }
-  if (eq.hat && DECO.hat[eq.hat] && eq.hat) { const sz = span * 1.05, hx = cx, hy = y0 + a.y * H + sz * .22; g.save(); g.font = `${sz}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.translate(hx, hy); g.rotate(-.12); g.fillText(DECO.hat[eq.hat][1], 0, 0); g.restore(); }
+  if (eq.body === 'bowtie') { const s2 = span * .2; g.fillStyle = '#e53935'; g.beginPath(); g.moveTo(cx, ny); g.lineTo(cx - s2 * 1.4, ny - s2 * .8); g.lineTo(cx - s2 * 1.4, ny + s2 * .8); g.closePath(); g.moveTo(cx, ny); g.lineTo(cx + s2 * 1.4, ny - s2 * .8); g.lineTo(cx + s2 * 1.4, ny + s2 * .8); g.closePath(); g.fill(); g.fillStyle = '#b71c1c'; ell(g, cx, ny, s2 * .35, s2 * .4); }
+  if (eq.body === 'scarf') { g.strokeStyle = '#e53935'; g.lineWidth = span * .2; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx - span * .55, ny - span * .08); g.quadraticCurveTo(cx, ny + span * .14, cx + span * .55, ny - span * .08); g.stroke(); g.lineWidth = span * .16; g.beginPath(); g.moveTo(cx + span * .3, ny); g.lineTo(cx + span * .4 + Math.sin(t * 3) * span * .05, ny + span * .55); g.stroke(); g.strokeStyle = '#fff'; g.lineWidth = span * .04; g.beginPath(); g.moveTo(cx - span * .4, ny); g.lineTo(cx - span * .3, ny + span * .03); g.stroke(); }
+  if (eq.body === 'boa') { for (let i = 0; i <= 14; i++) { const k = i / 14, bx2 = cx + (k - .5) * span * 1.4, by2 = ny - span * .05 + Math.sin(k * Math.PI) * span * .2; for (let j = 0; j < 3; j++) { g.fillStyle = ['#ff7ab6', '#ffc2de', '#ff4f9a'][(i + j) % 3]; ell(g, bx2 + Math.cos(i * 2 + j * 2 + t) * span * .05, by2 + Math.sin(i * 3 + j) * span * .05, span * .09, span * .09); } }
+    for (const s of [-1, 1]) for (let i = 0; i < 4; i++) feather(g, cx + s * span * .62, ny + span * (-.02 + i * .03), s * (2.3 + i * .25), span * .35, span * .08, '#ffc2de', '#ff4f9a'); }
+  if (eyes.length === 2 && eq.face) { const [[ax, ay, arx, ary], [bx, by2, brx, bry]] = eyes;
+    if (eq.face === 'blush') { g.fillStyle = 'rgba(255,110,150,.55)'; ell(g, ax - arx * .6, ay + ary * 1.5, arx * .75, ary * .4); ell(g, bx + brx * .6, by2 + bry * 1.5, brx * .75, bry * .4); }
+    if (eq.face === 'sun') { g.fillStyle = 'rgba(20,20,30,.92)'; g.strokeStyle = '#111'; g.lineWidth = Math.max(2, arx * .25); for (const [ex, ey, rx, ry] of [[ax, ay, arx, ary], [bx, by2, brx, bry]]) { rr(g, ex - rx * 1.35, ey - ry * .85, rx * 2.7, ry * 1.8, rx * .7); g.fill(); }
+      g.beginPath(); g.moveTo(ax + arx * 1.3, ay - ary * .3); g.lineTo(bx - brx * 1.3, by2 - bry * .3); g.stroke(); g.fillStyle = 'rgba(255,255,255,.55)'; ell(g, ax - arx * .5, ay - ary * .4, arx * .35, ary * .18, -.3); ell(g, bx - brx * .5, by2 - bry * .4, brx * .35, bry * .18, -.3); }
+    if (eq.face === 'heart') { g.fillStyle = 'rgba(255,70,140,.85)'; heart(g, ax, ay, arx * 1.25); heart(g, bx, by2, brx * 1.25); g.strokeStyle = '#ff3d8b'; g.lineWidth = Math.max(2, arx * .2); g.beginPath(); g.moveTo(ax + arx * 1.1, ay - ary * .2); g.lineTo(bx - brx * 1.1, by2 - bry * .2); g.stroke(); }
+    if (eq.face === 'star') { for (const [ex, ey, rx] of [[ax, ay, arx], [bx, by2, brx]]) { g.fillStyle = 'rgba(255,215,40,.88)'; g.strokeStyle = '#ff9800'; g.lineWidth = Math.max(1.5, rx * .15); g.beginPath(); for (let k = 0; k < 10; k++) { const an = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? rx * .6 : rx * 1.45; g.lineTo(ex + Math.cos(an) * r, ey + Math.sin(an) * r); } g.closePath(); g.fill(); g.stroke(); }
+      g.beginPath(); g.moveTo(ax + arx * 1.2, ay); g.lineTo(bx - brx * 1.2, by2); g.stroke(); }
+    if (eq.face === 'g3d') { g.fillStyle = '#fff'; rr(g, ax - arx * 1.5, Math.min(ay, by2) - ary * .9, bx - ax + arx * 3, ary * 1.8, arx * .3); g.fill(); g.fillStyle = 'rgba(255,40,40,.75)'; rr(g, ax - arx * 1.2, ay - ary * .65, arx * 2.4, ary * 1.3, arx * .2); g.fill(); g.fillStyle = 'rgba(40,140,255,.75)'; rr(g, bx - brx * 1.2, by2 - bry * .65, brx * 2.4, bry * 1.3, brx * .2); g.fill(); }
+    if (eq.face === 'monocle') { g.strokeStyle = '#d4a017'; g.lineWidth = Math.max(2, brx * .25); g.beginPath(); g.arc(bx, by2, brx * 1.3, 0, 7); g.stroke(); g.fillStyle = 'rgba(200,230,255,.3)'; ell(g, bx, by2, brx * 1.25, brx * 1.25); g.lineWidth = Math.max(1, brx * .1); g.beginPath(); g.moveTo(bx + brx * 1.1, by2 + brx * .8); g.quadraticCurveTo(bx + brx * 2, by2 + brx * 3, bx + brx * .8, by2 + brx * 4.5); g.stroke(); }
+    if (eq.face === 'mustache') { const mx = (ax + bx) / 2, my = Math.max(ay, by2) + Math.max(ary, bry) * 2.1, mw = (bx - ax) * .55; g.fillStyle = '#2a1a10'; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(mx, my); g.quadraticCurveTo(mx + s * mw * .5, my - mw * .35, mx + s * mw, my - mw * .05); g.quadraticCurveTo(mx + s * mw * 1.15, my - mw * .3, mx + s * mw * 1.05, my - mw * .35); g.quadraticCurveTo(mx + s * mw * 1.2, my + mw * .05, mx + s * mw * .8, my + mw * .15); g.quadraticCurveTo(mx + s * mw * .4, my + mw * .25, mx, my + mw * .1); g.fill(); } }
+    if (eq.face === 'mask') { g.fillStyle = '#6a1b9a'; g.strokeStyle = '#ffd23f'; g.lineWidth = Math.max(1.5, arx * .15); g.beginPath(); g.moveTo(ax - arx * 1.8, ay - ary * .2); g.quadraticCurveTo(ax, ay - ary * 1.6, (ax + bx) / 2, ay - ary * .5); g.quadraticCurveTo(bx, by2 - bry * 1.6, bx + brx * 1.8, by2 - bry * .2); g.quadraticCurveTo(bx, by2 + bry * 1.5, (ax + bx) / 2, ay + ary * .3); g.quadraticCurveTo(ax, ay + ary * 1.5, ax - arx * 1.8, ay - ary * .2); g.fill(); g.stroke();
+      g.fillStyle = 'rgba(0,0,0,.55)'; ell(g, ax, ay, arx * .8, ary * .55); ell(g, bx, by2, brx * .8, bry * .55); for (let i = 0; i < 4; i++) feather(g, bx + brx * 1.7, by2 - bry * .3, .4 + i * .28, span * (.45 - i * .05), span * .09, ['#ff4f9a', '#ffd23f', '#2fbf71', '#2f7bff'][i], '#6a1b9a'); } }
+  const hk = eq.hat; if (hk && DECO.hat[hk]) { const sz = span * 1.05, hx = cx, hy = ty + sz * .22;
+    if (hk === 'peacock') { for (let i = 0; i < 7; i++) feather(g, hx, ty + span * .2, (i - 3) * .22 + Math.sin(t * 2 + i) * .03, span * (1.05 - Math.abs(i - 3) * .08), span * .17, '#1fbf8f', '#0d6b4a', 1); }
+    else if (hk === 'phoenix') { for (let i = 0; i < 5; i++) { g.save(); g.translate(hx + (i - 2) * span * .12, ty + span * .15); g.rotate((i - 2) * .25); const gr = g.createLinearGradient(0, 0, 0, -span); gr.addColorStop(0, '#c81e14'); gr.addColorStop(.5, '#ff7a14'); gr.addColorStop(1, '#ffe14d'); g.fillStyle = gr; flameShape(g, 0, 0, span * (.28 - Math.abs(i - 2) * .03), t, i); g.fill(); g.restore(); } }
+    else if (hk === 'fcrown') { for (let i = 0; i < 3; i++) feather(g, hx + (i - 1) * span * .22, ty + span * .05, (i - 1) * .35, span * .75, span * .14, ['#ff4f9a', '#2f7bff', '#ffd23f'][i], '#fff'); g.save(); g.font = `${sz * .85}px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.translate(hx, hy); g.rotate(-.08); g.fillText('👑', 0, 0); g.restore(); }
+    else if (hk === 'halo') { g.save(); g.strokeStyle = '#ffd23f'; g.shadowColor = '#fff3a0'; g.shadowBlur = span * .25; g.lineWidth = span * .08; g.beginPath(); g.ellipse(hx, ty - span * .22 + Math.sin(t * 3) * span * .04, span * .42, span * .12, 0, 0, 7); g.stroke(); g.restore(); }
+    else if (hk === 'devil') { for (const s of [-1, 1]) { const gr = g.createLinearGradient(0, ty + span * .2, 0, ty - span * .4); gr.addColorStop(0, '#b71c1c'); gr.addColorStop(1, '#ff5252'); g.fillStyle = gr; g.beginPath(); g.moveTo(hx + s * span * .2, ty + span * .2); g.quadraticCurveTo(hx + s * span * .55, ty, hx + s * span * .5, ty - span * .38); g.quadraticCurveTo(hx + s * span * .32, ty - span * .05, hx + s * span * .42, ty + span * .25); g.fill(); } }
+    else if (hk === 'bunny' || hk === 'cat') { for (const s of [-1, 1]) { g.save(); g.translate(hx + s * span * .3, ty + span * .2); g.rotate(s * (.25 + Math.sin(t * 2 + s) * .05)); g.fillStyle = hk === 'bunny' ? '#ffffff' : '#ffb35a'; g.strokeStyle = '#3b3550'; g.lineWidth = Math.max(1.5, span * .03);
+        if (hk === 'bunny') { ell(g, 0, -span * .4, span * .13, span * .4); g.stroke(); g.fillStyle = '#ffb3d1'; ell(g, 0, -span * .4, span * .06, span * .28); } else { g.beginPath(); g.moveTo(-span * .18, 0); g.lineTo(0, -span * .38); g.lineTo(span * .18, 0); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#ffd0e0'; g.beginPath(); g.moveTo(-span * .08, -span * .04); g.lineTo(0, -span * .24); g.lineTo(span * .08, -span * .04); g.fill(); } g.restore(); } }
+    else if (hk === 'party') { g.save(); g.translate(hx, ty + span * .15); g.rotate(-.15); g.beginPath(); g.moveTo(-span * .25, 0); g.lineTo(span * .25, 0); g.lineTo(0, -span * .75); g.closePath(); g.fillStyle = '#4fc3f7'; g.fill(); g.clip(); g.fillStyle = '#ffe14d'; for (let i = 0; i < 5; i++) g.fillRect(-span, -span * (.1 + i * .16), span * 2, span * .06); g.restore(); g.fillStyle = '#ff5c8a'; ell(g, hx - span * .11, ty + span * .15 - span * .73, span * .07, span * .07); }
+    else if (hk === 'tiara') { g.save(); g.translate(hx, ty + span * .12); g.strokeStyle = '#d8dde8'; g.fillStyle = '#eef2f8'; g.lineWidth = span * .04; g.beginPath(); g.moveTo(-span * .4, 0); for (let i = 0; i <= 6; i++) { const xx = -span * .4 + i * span * .133; g.lineTo(xx, i % 2 ? -span * .12 : -span * (i === 3 ? .38 : .25)); } g.lineTo(span * .4, 0); g.closePath(); g.fill(); g.stroke();
+      [['#ff4f9a', 0, -span * .27], ['#2f7bff', -span * .26, -span * .14], ['#2fbf71', span * .26, -span * .14]].forEach(([c, xx, yy]) => { g.fillStyle = c; ell(g, xx, yy, span * .06, span * .06); g.fillStyle = 'rgba(255,255,255,.8)'; ell(g, xx - span * .02, yy - span * .02, span * .02, span * .02); }); g.restore(); }
+    else { g.save(); g.font = `${sz}px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.translate(hx, hy); g.rotate(-.12); g.fillText(hk === 'straw' ? '👒' : DECO.hat[hk][1], 0, 0); g.restore(); } }
+  const au = eq.aura;
+  if (au === 'sparkle' || au === 'hearts' || au === 'notes' || au === 'bubbles' || au === 'confetti') { const n = au === 'confetti' ? 14 : 6;
+    for (let i = 0; i < n; i++) { const ph = (t * (au === 'confetti' ? .5 : .35) + i / n) % 1, px = x0 + W * (.12 + ((i * .37) % 1) * .76), py = au === 'confetti' ? y0 + H * (-.05 + ph * 1.05) : y0 + H * (.95 - ph * .95), al = Math.sin(ph * Math.PI);
+      g.globalAlpha = al; if (au === 'sparkle') { g.fillStyle = '#fff9c4'; const r = span * (.06 + .05 * Math.sin(t * 6 + i)); g.beginPath(); for (let k = 0; k < 8; k++) { const an = k * Math.PI / 4, rr2 = k % 2 ? r * .3 : r; g.lineTo(px + Math.cos(an) * rr2, py + Math.sin(an) * rr2); } g.fill(); }
+      else if (au === 'hearts') { g.fillStyle = ['#ff4f9a', '#ff7ab6', '#ff2d6f'][i % 3]; heart(g, px + Math.sin(t * 2 + i) * span * .08, py, span * .09); }
+      else if (au === 'notes') { g.fillStyle = ['#2f7bff', '#a24bff', '#ff4f9a'][i % 3]; g.font = `${span * .25}px ${EMO}`; g.textAlign = 'center'; g.fillText(i % 2 ? '♪' : '♫', px + Math.sin(t * 2 + i) * span * .1, py); }
+      else if (au === 'bubbles') { g.strokeStyle = 'rgba(120,200,255,.9)'; g.lineWidth = Math.max(1, span * .015); g.fillStyle = 'rgba(200,240,255,.25)'; const r = span * (.06 + (i % 3) * .03); ell(g, px + Math.sin(t * 2 + i) * span * .1, py, r, r); g.stroke(); g.fillStyle = 'rgba(255,255,255,.8)'; ell(g, px - r * .35 + Math.sin(t * 2 + i) * span * .1, py - r * .35, r * .25, r * .2); }
+      else { g.fillStyle = ['#ff4d4d', '#ffe14d', '#4cd964', '#2f7bff', '#a24bff', '#ff8a00'][i % 6]; g.save(); g.translate(px + Math.sin(t * 3 + i) * span * .15, py); g.rotate(t * 4 + i); g.fillRect(-span * .04, -span * .02, span * .08, span * .04); g.restore(); } }
+    g.globalAlpha = 1; }
 }
 function drawChar(g, key, x0, y0, W, H, o = {}) { const S = o.S || sprite(key, o.ch, o.color); if (!S) return; const eq = o.eq === undefined ? Save.eq : o.eq;
   drawDeco(g, S, x0, y0, W, H, eq, 'back'); g.drawImage(S.im, x0, y0, W, H); drawDeco(g, S, x0, y0, W, H, eq, 'front'); }
@@ -941,7 +1067,7 @@ function img(g, key, cx, by, h, o = {}) {
 }
 const urlCache = {};
 function charURL(key, ch, eq, color) { ch = ch || curChar(); eq = eq === undefined ? Save.eq : eq; color = color === undefined ? Save.eq.color : color; const S = sprite(key, ch, color); if (!S) return IMG_DATA.track.src;
-  const ck = [key, ch, color, eq ? eq.hat + eq.face + eq.body : ''].join(':'); if (urlCache[ck]) return urlCache[ck];
+  const ck = [key, ch, color, eq ? [eq.hat, eq.face, eq.body, eq.aura].join('|') : ''].join(':'); if (urlCache[ck]) return urlCache[ck];
   const pad = Math.round(S.h * .14), [c, x] = mkC(Math.round(S.w * 1.2), S.h + pad); drawChar(x, key, S.w * .1, pad, S.w, S.h, { S, eq });
   try { return urlCache[ck] = c.toDataURL(); } catch (e) { return IMG_DATA.track.src; } }
 
@@ -1609,8 +1735,8 @@ const Office = (() => {
   const OW = 760, OH = 540, FY0 = 205, FY1 = 515;
   const DESKS = [[70, 250, 170], [520, 250, 170], [55, 445, 150], [555, 445, 150]];
   const O = { onLog: null, logged: {}, me: null, others: {}, db: null, ref: null, on: false, online: 1, toasts: [], off: 0, lastSay: 0, err: '' };
-  const encEq = () => [Save.eq.color || '', Save.eq.hat || '', Save.eq.face || '', Save.eq.body || ''].join('|');
-  const decEq = s => { const [color, hat, face, body] = String(s || '').split('|'); return { color: color || '', hat: hat || '', face: face || '', body: body || '' }; };
+  const encEq = () => [Save.eq.color || '', Save.eq.hat || '', Save.eq.face || '', Save.eq.body || '', Save.eq.aura || ''].join('|');
+  const decEq = s => { const [color, hat, face, body, aura] = String(s || '').split('|'); const ok = (sl, v) => v && DECO[sl][v] ? v : ''; return { color: color && COLORS[color] ? color : '', hat: ok('hat', hat), face: ok('face', face), body: ok('body', body), aura: ok('aura', aura) }; };
   const now = () => Date.now() + O.off;
   const inDesk = (x, y) => DESKS.some(([dx, dy, w]) => x > dx - 20 && x < dx + w + 20 && y > dy - 20 && y < dy + 70);
   function fixTarget(x, y) { x = clamp(x, 45, OW - 45); y = clamp(y, FY0 + 20, FY1 - 5); let k = 0; while (inDesk(x, y) && k++ < 20) y += 12; return [x, clamp(y, FY0 + 20, FY1 - 5)]; }
@@ -1630,6 +1756,8 @@ const Office = (() => {
         if (!p) { if (O.ready) log({ sys: `${String(d.n || '친구').slice(0, 12)}님이 사무실에 들어왔어요 👋` }); p = O.others[id] = { x: +d.x || 380, y: +d.y || 480, walk: 0, dir: 1, msg: '', msgT: 0, em: '', emT: 0, pop: .6 }; }
         p.n = String(d.n || '친구').slice(0, 12); p.c = CHARS[d.c] ? d.c : 'kasan'; p.eq = decEq(d.e); [p.tx, p.ty] = [clamp(+d.x || p.x, 30, OW - 30), clamp(+d.y || p.y, FY0, FY1)];
         if (d.m && d.mt && d.mt !== p.mt) { p.mt = d.mt; if (now() - d.mt < 6000) { p.msg = String(d.m).slice(0, 40); p.msgT = 5; } }
+        if (d.att && d.att !== p.att) { const fresh = !p.att0 || now() - d.att < 3000; p.att = d.att; if (fresh && p.att0) { p.swing = { kind: d.at === 'punch' ? 'punch' : 'hammer', t: 0 }; const tg = d.tg; setTimeout(() => { if (tg === uid) boing(O.me, p, p.swing ? p.swing.kind : 'hammer', true); else if (O.others[tg]) boing(O.others[tg], p, 'hammer', false); }, 140); } }
+        p.att0 = 1;
         if (d.em && d.et && d.et !== p.et) { p.et = d.et; if (now() - d.et < 4000) { p.em = String(d.em).slice(0, 4); p.emT = 2.5; } }
         O.online = 1 + Object.keys(O.others).length; };
       room.on('child_added', upd); room.on('child_changed', upd); setTimeout(() => { O.ready = true; }, 2500);
@@ -1652,10 +1780,26 @@ const Office = (() => {
   function brag(txt) { toast(txt); log({ sys: txt, medal: 1 }); if (!O.db || !O.uid) return; try { O.db.ref('news/' + O.uid).set({ txt: txt.slice(0, 40), t: firebase.database.ServerValue.TIMESTAMP }); } catch (e) {} }
   function tap(x, y) { const [tx, ty] = fixTarget(x, y); O.me.tx = tx; O.me.ty = ty; push(); Snd.tone(660, .04, 'sine', .05); }
   function refreshMe() { push(); }
-  function step(p, dt) { const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), sp = 240 * dt;
+  const KEYS = { ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0], ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1] };
+  O.held = {}; O.cool = 0; O.lastPush = 0;
+  function key(code, down) { if (KEYS[code]) { O.held[code] = down; return true; } if (down && (code === 'Space' || code === 'KeyJ')) { attack('hammer'); return true; } if (down && (code === 'KeyF' || code === 'KeyK')) { attack('punch'); return true; } return false; }
+  function clearKeys() { O.held = {}; }
+  function attack(kind) { if (O.cool > 0) return; O.cool = .55; const me = O.me; me.swing = { kind, t: 0 }; let best = null, bd = 1e9;
+    for (const id in O.others) { const p = O.others[id], dx = p.x - me.x, dy = p.y - me.y, d = Math.hypot(dx, dy * 1.4); if (d < 92 && (Math.sign(dx) === me.dir || Math.abs(dx) < 25) && d < bd) { bd = d; best = id; } }
+    if (kind === 'hammer') { Snd.tone(900, .08, 'square', .06, 1600); } else Snd.noise(.08, .3, 1200);
+    if (best) { setTimeout(() => { const p = O.others[best]; if (p) boing(p, me, kind, false); }, 140); }
+    push({ at: kind, att: typeof firebase !== 'undefined' && firebase.database ? firebase.database.ServerValue.TIMESTAMP : Date.now(), tg: best || '' }); }
+  function boing(p, from, kind, isMe) { p.boing = 1.6; p.hitTxt = pick(kind === 'hammer' ? ['띠용~', '뿅!', '뿅망치!'] : ['퍽!', '띠용~', '아야!']); p.hitT = 1;
+    Snd.tone(kind === 'hammer' ? 1500 : 500, .06, 'square', .08); Snd.tone(180, .45, 'sine', .12, 900, .05);
+    if (isMe) { const dx = p.x - from.x || from.dir || 1, dy = p.y - from.y, d = Math.hypot(dx, dy) || 1; const [tx, ty] = fixTarget(p.x + dx / d * 70, p.y + dy / d * 30); p.tx = tx; p.ty = ty; push(); } }
+  function step(p, dt) { if (p.swing) { p.swing.t += dt; if (p.swing.t > .45) p.swing = null; } p.boing = Math.max(0, (p.boing || 0) - dt); p.hitT = Math.max(0, (p.hitT || 0) - dt); const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), sp = (p.boing > 1.2 ? 420 : 240) * dt;
     if (d > 1) { const k = Math.min(1, sp / d); p.x += dx * k; p.y += dy * k; p.walk += dt * 12; if (Math.abs(dx) > 2) p.dir = dx > 0 ? 1 : -1; } else p.walk = 0;
     p.msgT = Math.max(0, p.msgT - dt); p.emT = Math.max(0, p.emT - dt); p.pop = Math.max(0, p.pop - dt); }
-  function update(dt) { step(O.me, dt); for (const id in O.others) step(O.others[id], dt); for (const t of O.toasts) t.t += dt; O.toasts = O.toasts.filter(t => t.t < 4.5); }
+  function update(dt) { O.cool = Math.max(0, O.cool - dt); let mx = 0, my = 0; for (const c in O.held) if (O.held[c]) { mx += KEYS[c][0]; my += KEYS[c][1]; }
+    if ((mx || my) && !(O.me.boing > 1.2)) { const me = O.me, l = Math.hypot(mx, my), sp = 230 * dt; let nx = clamp(me.x + mx / l * sp, 45, OW - 45), ny = clamp(me.y + my / l * sp, FY0 + 20, FY1 - 5);
+      if (inDesk(nx, me.y)) nx = me.x; if (inDesk(nx, ny)) ny = me.y; me.x = me.tx = nx; me.y = me.ty = ny; me.walk += dt * 12; if (mx) me.dir = mx > 0 ? 1 : -1;
+      O.lastPush -= dt; if (O.lastPush <= 0) { O.lastPush = .15; push(); } O.moving = true; } else if (O.moving) { O.moving = false; push(); }
+    step(O.me, dt); for (const id in O.others) step(O.others[id], dt); for (const t of O.toasts) t.t += dt; O.toasts = O.toasts.filter(t => t.t < 4.5); }
   /* ---- drawing ---- */
   function desk(g, x, y, w) { const h = 34, fh = 46;
     g.fillStyle = 'rgba(60,40,20,.18)'; g.beginPath(); g.ellipse(x + w / 2, y + h + fh + 6, w * .55, 12, 0, 0, 7); g.fill();
@@ -1680,10 +1824,17 @@ const Office = (() => {
     const H = 74, W = H * S.w / S.h, bob = p.walk ? Math.abs(Math.sin(p.walk)) * 5 : Math.sin(t * 2 + p.x) * 1.5, sc = p.pop > 0 ? 1 + Math.sin((1 - p.pop / .6) * Math.PI) * .2 : 1;
     g.fillStyle = 'rgba(40,20,60,.2)'; g.beginPath(); g.ellipse(p.x, p.y + 2, 21, 6, 0, 0, 7); g.fill();
     if (isMe) { g.strokeStyle = 'rgba(255,204,31,.9)'; g.lineWidth = 4; g.beginPath(); g.ellipse(p.x, p.y + 2, 26, 8, 0, 0, 7); g.stroke(); }
-    g.save(); g.translate(p.x, p.y - bob); g.rotate(p.walk ? Math.sin(p.walk) * .06 : 0); g.scale(p.dir * sc, sc); drawChar(g, 'plain', -W / 2, -H, W, H, { S, eq: isMe ? undefined : p.eq || null }); g.restore();
+    const bo = p.boing || 0, sq = bo > 0 ? 1 + Math.sin(bo * 22) * .28 * (bo / 1.6) : 1; g.save(); g.translate(p.x, p.y - bob); g.rotate(p.walk ? Math.sin(p.walk) * .06 : bo > 0 ? Math.sin(bo * 9) * .18 * (bo / 1.6) : 0); g.scale(p.dir * sc / Math.sqrt(sq), sc * sq); drawChar(g, 'plain', -W / 2, -H, W, H, { S, eq: isMe ? undefined : p.eq || null }); g.restore();
     const nm = isMe ? (Rank.nick || CHARS[ch].name) : p.n; g.font = `13px ${FONT}`; const nw = g.measureText(nm).width + 14;
     g.fillStyle = isMe ? 'rgba(255,170,0,.92)' : 'rgba(29,42,92,.7)'; rr(g, p.x - nw / 2, p.y + 8, nw, 19, 9.5); g.fill(); txt2(g, nm, p.x, p.y + 18, 13, '#fff');
     if (p.emT > 0) { const k = p.emT > 2.2 ? (2.5 - p.emT) / .3 : 1; g.save(); g.translate(p.x + 22, p.y - H - 6 - (1 - k) * 10); g.scale(k, k); g.font = `30px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.em, 0, 0); g.restore(); }
+    if (p.boing > 0) { for (let i = 0; i < 3; i++) { const an = t * 7 + i * 2.1, rx = 26, ry = 8; g.fillStyle = i % 2 ? '#ffe14d' : '#fff'; g.font = `18px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('★', p.x + Math.cos(an) * rx, p.y - H - 4 + Math.sin(an) * ry); } }
+    if (p.hitT > 0) { const k = 1 - p.hitT; g.globalAlpha = Math.min(1, p.hitT * 2); g.save(); g.translate(p.x, p.y - H - 22 - k * 24); g.rotate(-.15); g.font = `900 ${22 + (1 - p.hitT) * 6}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 5; g.strokeStyle = '#fff'; g.strokeText(p.hitTxt, 0, 0); g.fillStyle = '#ff3b5c'; g.fillText(p.hitTxt, 0, 0); g.restore(); g.globalAlpha = 1; }
+    if (p.swing) { const k = p.swing.t / .45, d = p.dir; g.save(); g.translate(p.x + d * 14, p.y - H * .55); g.scale(d, 1);
+      if (p.swing.kind === 'hammer') { const an = k < .3 ? -2.2 + k / .3 * .4 : k < .55 ? -1.8 + (k - .3) / .25 * 2.6 : .8; g.rotate(an); g.fillStyle = '#ffcc33'; g.strokeStyle = '#3b3550'; g.lineWidth = 2.5; rr(g, -3, -46, 6, 46, 3); g.fill(); g.stroke();
+        g.fillStyle = '#ff4d4d'; rr(g, -18, -62, 36, 20, 8); g.fill(); g.stroke(); g.fillStyle = '#ffe14d'; rr(g, -18, -62, 8, 20, 4); g.fill(); rr(g, 10, -62, 8, 20, 4); g.fill(); }
+      else { const ext = k < .4 ? k / .4 : 1 - (k - .4) / .6; g.font = `30px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🥊', 18 + ext * 38, 4); }
+      g.restore(); if (k > .28 && k < .5) { g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 3; for (let i = 0; i < 5; i++) { const an = i * 1.256 + k * 4, cx2 = p.x + d * 62, cy2 = p.y - H * .45; g.beginPath(); g.moveTo(cx2 + Math.cos(an) * 8, cy2 + Math.sin(an) * 8); g.lineTo(cx2 + Math.cos(an) * 18, cy2 + Math.sin(an) * 18); g.stroke(); } } }
     if (p.msgT > 0) { g.globalAlpha = Math.min(1, p.msgT * 2); bubble(g, p.x, p.y - H, p.msg); g.globalAlpha = 1; } }
   function draw(g, t) {
     const wg = g.createLinearGradient(0, 0, 0, FY0); wg.addColorStop(0, '#fff6e2'); wg.addColorStop(1, '#ffe7bf'); g.fillStyle = wg; g.fillRect(0, 0, OW, FY0);
@@ -1711,7 +1862,7 @@ const Office = (() => {
     if (O.toasts.length) { const tt = O.toasts[0], k = Math.min(1, tt.t * 4, (4.5 - tt.t) * 3); g.globalAlpha = clamp(k, 0, 1); g.font = `19px ${FONT}`; const w = g.measureText(tt.txt).width + 40;
       g.save(); g.shadowColor = 'rgba(0,0,0,.2)'; g.shadowBlur = 10; const tg2 = g.createLinearGradient(0, 100, 0, 140); tg2.addColorStop(0, '#fff3a8'); tg2.addColorStop(1, '#ffbf1f'); g.fillStyle = tg2; rr(g, 380 - w / 2, 98 + (1 - k) * -20, w, 40, 20); g.fill(); g.restore();
       txt2(g, tt.txt, 380, 118 + (1 - k) * -20, 19, '#4a2a00'); g.globalAlpha = 1; } }
-  return { O, log, connect, update, draw, tap, say, emote, brag, refreshMe, OW, OH, initMe };
+  return { O, key, clearKeys, attack, log, connect, update, draw, tap, say, emote, brag, refreshMe, OW, OH, initMe };
 })();
 
 /* ===== records & coins ===== */
@@ -1789,40 +1940,64 @@ function drawHero() {
 }
 
 /* ===== shop ===== */
-let shopSel = null;
-function openShop() { $('shopOv').classList.remove('hidden'); shopSel = null; renderShop(); }
-function closeShop() { $('shopOv').classList.add('hidden'); Office.refreshMe(); if (state === 'hub') renderHub(); }
+let shopSel = null, shopTab = 'box', prevRAF = 0, boxBusy = false;
+function openShop() { $('shopOv').classList.remove('hidden'); shopSel = null; renderShop(); cancelAnimationFrame(prevRAF); const loop = () => { if ($('shopOv').classList.contains('hidden')) return; drawPrevNow(); prevRAF = requestAnimationFrame(loop); }; loop(); }
+function closeShop() { if (boxBusy) return; $('shopOv').classList.add('hidden'); $('boxOv').classList.add('hidden'); Office.refreshMe(); if (state === 'hub') renderHub(); }
 $('shopClose').onclick = closeShop; $('shopOv').addEventListener('click', e => { if (e.target.id === 'shopOv') closeShop(); });
 $('shopBtn').onclick = () => { Snd.init(); openShop(); };
 function buyFx() { Snd.tone(1320, .08, 'square', .08); Snd.tone(1760, .12, 'square', .08, null, .08); }
+const TABS = [['box', '🎁 랜덤박스'], ['color', '🎨 색깔'], ['hat', '🎩 모자'], ['face', '😎 얼굴'], ['body', '🦸 옷·날개'], ['aura', '✨ 오라'], ['item', '🎒 도우미']];
+const catOf = t => t === 'color' ? COLORS : DECO[t];
+const ownList = t => t === 'color' ? Save.own.colors : Save.own[t];
+const allCos = () => { const out = []; for (const t of ['color', ...SLOTS]) for (const k in catOf(t)) if (k) out.push([t, k]); return out; };
+function swatchEl(css) { const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = css; return sw; }
 function renderShop() {
   setCoins(); const L = $('shopList'); L.innerHTML = '';
-  const sec = title => { const h = document.createElement('div'); h.className = 'sh3'; h.textContent = title; L.appendChild(h); const gr = document.createElement('div'); gr.className = 'sgrid'; L.appendChild(gr); return gr; };
-  const mk = (gr, icon, name, pr, desc, cls, fn) => { const b = document.createElement('button'); b.className = 'sit ' + cls; b.innerHTML = `<span class="ic"></span><span class="nm"></span><span class="pr"></span>` + (desc ? '<span class="ds"></span>' : '');
-    if (icon instanceof HTMLElement) b.querySelector('.ic').replaceWith(icon); else b.querySelector('.ic').textContent = icon; b.querySelector('.nm').textContent = name; b.querySelector('.pr').textContent = pr; if (desc) b.querySelector('.ds').textContent = desc; b.onclick = fn; gr.appendChild(b); };
-  const isSel = (t, k) => shopSel && shopSel[0] === t && shopSel[1] === k;
-  const perm = (gr, t, k, icon, nm, pr, own, eq, onEquip, onBuy, desc) => mk(gr, icon, nm, eq ? '사용 중' : own ? '보유 · 사용' : `🪙 ${pr}`, desc || '', (own ? 'own' : Save.coins < pr ? 'poor' : '') + (eq ? ' eq' : '') + (isSel(t, k) ? ' sel' : ''), () => {
-    if (own) { onEquip(); persist(); Snd.click(); shopSel = null; }
-    else if (isSel(t, k)) { if (Save.coins < pr) { Snd.bad(); return; } Save.coins -= pr; onBuy(); onEquip(); persist(); buyFx(); shopSel = null; }
-    else { shopSel = [t, k]; Snd.click(); } renderShop(); });
-  const g1 = sec('🎒 게임 도우미 (한 번 쓰면 사라져요 · 게임 시작 화면에서 골라요)');
-  for (const k in ITEMS) { const [ic, nm, ds, pr] = ITEMS[k]; mk(g1, ic, nm, `🪙 ${pr} · 보유 ${Save.inv[k]}`, ds, Save.coins < pr ? 'poor' : '', () => {
-    if (Save.coins < pr) { Snd.bad(); return; } Save.coins -= pr; Save.inv[k]++; persist(); buyFx(); renderShop(); }); }
-  const g2 = sec('🎨 색깔 (' + ({ kasan: '까산이 몸', otter: '수달이 털', kao: '까오 옷', sam: '삼족오 몸' })[curChar()] + ' 색이 바뀌어요)');
-  for (const k in COLORS) { const [nm, rgb, pr] = COLORS[k]; const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = rgb ? `rgb(${rgb})` : 'conic-gradient(#222 0 33%,#a0683e 0 66%,#ff80b8 0)';
-    perm(g2, 'color', k, sw, nm, pr, Save.own.colors.includes(k), Save.eq.color === k, () => { Save.eq.color = k; }, () => Save.own.colors.push(k)); }
-  const names = { hat: '🎩 모자', face: '😎 얼굴', body: '🦸 옷·장식' };
-  for (const slot of ['hat', 'face', 'body']) { const gr = sec(names[slot] + ' (세 친구 모두 쓸 수 있어요)');
-    for (const k in DECO[slot]) { const [nm, ic, pr] = DECO[slot][k]; perm(gr, slot, k, ic, nm, pr, Save.own[slot].includes(k), Save.eq[slot] === k, () => { Save.eq[slot] = k; }, () => Save.own[slot].push(k)); } }
-  let pch = curChar(), peq = Object.assign({}, Save.eq), pcol = Save.eq.color;
-  if (shopSel) { const [t, k] = shopSel; if (t === 'ch') pch = k; else if (t === 'color') pcol = k; else peq[t] = k; }
-  const price = shopSel ? (shopSel[0] === 'color' ? COLORS[shopSel[1]][2] : DECO[shopSel[0]][shopSel[1]][2]) : 0;
-  $('prevN').textContent = shopSel ? `미리보기 · 한 번 더 누르면 구매 (🪙 ${price})` : `지금 내 ${CHARS[curChar()].name}`;
-  drawPrev(pch, pcol, peq);
+  const tb = document.createElement('div'); tb.className = 'stabs'; TABS.forEach(([k, l]) => { const b = document.createElement('button'); b.className = 'stab' + (shopTab === k ? ' on' : ''); b.textContent = l; b.onclick = () => { shopTab = k; shopSel = null; Snd.click(); renderShop(); }; tb.appendChild(b); }); L.appendChild(tb);
+  const gr = document.createElement('div'); gr.className = 'sgrid'; L.appendChild(gr);
+  if (shopTab === 'box') { gr.className = 'boxpane'; const own = allCos().filter(([t, k]) => ownList(t).includes(k)).length, tot = allCos().length;
+    gr.innerHTML = `<div class="bigbox">🎁</div><div class="bt">랜덤박스</div><div class="bd2">무엇이 나올지 몰라요! 🎲<br><b>랜덤박스에서만 나오는 전설 아이템</b>도 있어요</div>
+      <div class="odds">${['c', 'r', 'e', 'l'].map(r => `<span style="--rc:${RAR[r][1]}">${RAR[r][0]} ${({ c: 50, r: 32, e: 14, l: 4 })[r]}%</span>`).join('')}</div>
+      <button class="big" id="boxGo">🪙 ${BOX_PRICE} 열기!</button><div class="bd2" style="margin-top:8px">이미 가진 게 나오면 코인으로 돌려드려요 · 모은 꾸미기 <b>${own} / ${tot}</b></div>`;
+    gr.querySelector('#boxGo').onclick = openBox; if (Save.coins < BOX_PRICE) gr.querySelector('#boxGo').classList.add('alt');
+    $('prevN').textContent = `지금 내 ${CHARS[curChar()].name}`; return; }
+  if (shopTab === 'item') { for (const k in ITEMS) { const [ic, nm, ds, pr] = ITEMS[k], b = document.createElement('button'); b.className = 'sit' + (Save.coins < pr ? ' poor' : ''); b.innerHTML = '<span class="ic"></span><span class="nm"></span><span class="pr"></span><span class="ds"></span>';
+      b.querySelector('.ic').textContent = ic; b.querySelector('.nm').textContent = nm; b.querySelector('.pr').textContent = `🪙 ${pr} · 보유 ${Save.inv[k]}`; b.querySelector('.ds').textContent = ds;
+      b.onclick = () => { if (Save.coins < pr) { Snd.bad(); return; } Save.coins -= pr; Save.inv[k]++; persist(); buyFx(); renderShop(); }; gr.appendChild(b); } return; }
+  const cat = catOf(shopTab), own = ownList(shopTab);
+  for (const k in cat) { const it = cat[k], [nm, ic, pr, rar, boxOnly] = it, has = own.includes(k), eqd = (shopTab === 'color' ? Save.eq.color : Save.eq[shopTab]) === k, sel = shopSel && shopSel[0] === shopTab && shopSel[1] === k;
+    const b = document.createElement('button'); b.className = 'sit rar-' + (rar || 'c') + (has ? ' own' : (!boxOnly && Save.coins < pr) ? ' poor' : '') + (eqd ? ' eq' : '') + (sel ? ' sel' : '') + (boxOnly && !has ? ' boxonly' : '');
+    b.innerHTML = '<span class="rb"></span><span class="ic"></span><span class="nm"></span><span class="pr"></span>';
+    if (shopTab === 'color') b.querySelector('.ic').replaceWith(swatchEl(ic)); else b.querySelector('.ic').textContent = ic;
+    b.querySelector('.rb').textContent = k ? RAR[rar || 'c'][0] : ''; b.querySelector('.nm').textContent = nm;
+    b.querySelector('.pr').textContent = eqd ? '사용 중' : has ? '보유 · 사용' : boxOnly ? '🎁 박스 전용' : `🪙 ${pr}`;
+    b.onclick = () => { if (has) { if (shopTab === 'color') Save.eq.color = k; else Save.eq[shopTab] = k; persist(); Snd.click(); shopSel = null; }
+      else if (sel && !boxOnly) { if (Save.coins < pr) { Snd.bad(); return; } Save.coins -= pr; own.push(k); if (shopTab === 'color') Save.eq.color = k; else Save.eq[shopTab] = k; persist(); buyFx(); shopSel = null; }
+      else { shopSel = [shopTab, k]; Snd.click(); } renderShop(); };
+    gr.appendChild(b); }
+  const s0 = shopSel && catOf(shopSel[0])[shopSel[1]];
+  $('prevN').textContent = s0 ? (s0[4] ? `미리보기 · 🎁 랜덤박스에서만 나와요` : `미리보기 · 한 번 더 누르면 구매 (🪙 ${s0[2]})`) : `지금 내 ${CHARS[curChar()].name}`;
 }
-function drawPrev(ch, col, eq) { const c = $('prevC'), x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 300, 300); const S = sprite('plain', ch, col); if (!S) return;
-  const H = 220, W = H * S.w / S.h; drawChar(x, 'plain', 150 - W / 2, 290 - H, W, H, { S, eq }); }
-
+function prevState() { let peq = Object.assign({}, Save.eq), pcol = Save.eq.color; if (shopSel) { const [t, k] = shopSel; if (t === 'color') pcol = k; else peq[t] = k; } return [peq, pcol]; }
+function drawPrevNow() { const [peq, pcol] = prevState(); drawPrevOn($('prevC'), curChar(), pcol, peq); }
+function drawPrevOn(c, ch, col, eq) { const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); const S = sprite('plain', ch, col); if (!S) return;
+  const H = c.height * .68, W = H * S.w / S.h; drawChar(x, 'plain', c.width / 2 - W / 2, c.height * .92 - H, W, H, { S, eq }); }
+function drawPrev() { drawPrevNow(); }
+function rollBox() { const r = Math.random() * 100, rar = r < 4 ? 'l' : r < 18 ? 'e' : r < 50 ? 'r' : 'c';
+  let pool = allCos().filter(([t, k]) => (catOf(t)[k][3] || 'c') === rar); if (!pool.length) pool = allCos(); return pick(pool); }
+function openBox() { if (boxBusy) return; if (Save.coins < BOX_PRICE) { Snd.bad(); return; } Save.coins -= BOX_PRICE; persist(); setCoins(); boxBusy = true;
+  const [t, k] = rollBox(), it = catOf(t)[k], rar = it[3] || 'c', has = ownList(t).includes(k), refund = { c: 30, r: 60, e: 120, l: 250 }[rar];
+  if (has) Save.coins += refund; else ownList(t).push(k); persist();
+  const ov = $('boxOv'); ov.classList.remove('hidden'); ov.className = 'boxov stage1'; ov.style.setProperty('--rc', RAR[rar][1]);
+  ov.innerHTML = `<div class="bxbig">🎁</div><div class="bxtxt">두근두근…</div>`; let n = 0; const tick = setInterval(() => { Snd.tone(300 + n * 40, .05, 'square', .05); n++; }, 110);
+  setTimeout(() => { clearInterval(tick); ov.className = 'boxov stage2 rar-' + rar; ({ l: () => { Snd.fanfare(); Snd.cheer(); }, e: () => Snd.fanfare(), r: () => Snd.good(), c: () => buyFx() })[rar]();
+    ov.innerHTML = `<div class="rays"></div><div class="bxcard"><div class="bxr">${RAR[rar][0]}${rar === 'l' ? ' ✨' : ''}</div><canvas id="boxPrev" width="260" height="260"></canvas><div class="bxn"></div><div class="bxs"></div><div class="row"><button class="big" id="bxWear">바로 쓰기</button><button class="big alt" id="bxOk">확인</button></div></div>`;
+    ov.querySelector('.bxn').textContent = it[0] + (t === 'color' ? ' (색깔)' : ''); ov.querySelector('.bxs').textContent = has ? `이미 가지고 있어서 🪙 ${refund} 코인으로 돌려드렸어요` : '새로 얻었어요! 🎉';
+    const peq = Object.assign({}, Save.eq); let pcol = Save.eq.color; if (t === 'color') pcol = k; else peq[t] = k;
+    let alive = true; const loop = () => { if (!alive || ov.classList.contains('hidden')) return; drawPrevOn(ov.querySelector('#boxPrev'), curChar(), pcol, peq); requestAnimationFrame(loop); }; loop();
+    const done = () => { alive = false; ov.classList.add('hidden'); boxBusy = false; renderShop(); };
+    ov.querySelector('#bxWear').onclick = () => { if (t === 'color') Save.eq.color = k; else Save.eq[t] = k; persist(); Snd.click(); done(); };
+    ov.querySelector('#bxOk').onclick = done; setCoins(); }, 1500); }
 /* ===== onboarding / profile ===== */
 let obSel = null, obMode = 'first';
 function openOnb(mode) { obMode = mode; obSel = mode === 'first' ? null : curChar(); $('onbOv').classList.remove('hidden');
@@ -1926,8 +2101,11 @@ $('backBtn').onclick = goHub;
 $('muteBtn').onclick = () => { Snd.init(); Snd.setMuted(!Snd.muted); $('muteBtn').textContent = Snd.muted ? '🔇' : '🔊'; };
 const KEYMAP = { Space: 'A', Enter: 'A', KeyZ: 'A', ArrowLeft: 'L', KeyA: 'L', ArrowRight: 'R', ArrowUp: 'U', KeyW: 'U', ArrowDown: 'D', KeyS: 'D' };
 const mapKey = e => { if (cur && cur.id === 'dance') { if (e.code.startsWith('Key')) return 'K' + e.code.slice(3); if (e.code === 'Space') return state === 'play' ? 'KSP' : 'A'; if (e.code === 'Enter') return 'A'; return null; } return KEYMAP[e.code]; };
+const officeFree = () => state === 'hub' && $('onbOv').classList.contains('hidden') && $('shopOv').classList.contains('hidden') && $('rankOv').classList.contains('hidden') && $('nickOv').classList.contains('hidden');
 addEventListener('keydown', e => {
-  if (state === 'hub' || e.target.tagName === 'INPUT') return;
+  if (e.target.tagName === 'INPUT') return;
+  if (officeFree()) { if (!e.repeat || /Arrow|Key[WASD]/.test(e.code)) { Snd.init(); if (Office.key(e.code, true)) e.preventDefault(); } else if (/Space/.test(e.code)) e.preventDefault(); return; }
+  if (state === 'hub') return;
   if (e.code === 'Escape') { goHub(); return; }
   const b = mapKey(e); if (!b) return; e.preventDefault(); Snd.init();
   if (!$('onbOv').classList.contains('hidden') || !$('shopOv').classList.contains('hidden')) return;
@@ -1937,7 +2115,8 @@ addEventListener('keydown', e => {
   const btn = ctrl.querySelector(`[data-btn="${b}"]`); if (btn) { btn.classList.add('on'); setTimeout(() => btn.classList.remove('on'), 90); }
   if (state === 'play') inst.press(b);
 });
-addEventListener('keyup', e => { if (!inst || !inst.release) return; const b = mapKey(e); if (b) inst.release(b); });
+addEventListener('blur', () => Office.clearKeys());
+addEventListener('keyup', e => { Office.key(e.code, false); if (!inst || !inst.release) return; const b = mapKey(e); if (b) inst.release(b); });
 const toXY = e => { const r = gc.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * CW, (e.clientY - r.top) / r.height * CH]; };
 gc.addEventListener('pointerdown', e => { e.preventDefault(); Snd.init(); if (state !== 'play' || !inst) return; const [x, y] = toXY(e); if (inst.pointer) inst.pointer('down', x, y); else if (cur.tapA !== false && cur.ctrl.some(c => c.id === 'A')) inst.press('A'); });
 gc.addEventListener('pointermove', e => { if (state !== 'play' || !inst || !inst.pointer) return; const [x, y] = toXY(e); inst.pointer('move', x, y); });
@@ -2067,7 +2246,7 @@ $('chatNew').onclick = () => { chatL.scrollTop = chatL.scrollHeight; $('chatNew'
 Office.log({ sys: '사무실에 오신 걸 환영해요! 바닥을 누르면 걸어가요 🙂' });
 const chatSend = () => { if (Office.say($('chatIn').value)) $('chatIn').value = ''; };
 $('chatGo').onclick = () => { Snd.init(); chatSend(); }; $('chatIn').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter' && !e.isComposing) chatSend(); });
-document.querySelectorAll('.emo').forEach(b => b.onclick = () => { Snd.init(); Office.emote(b.textContent); });
+document.querySelectorAll('.emo').forEach(b => b.onclick = () => { Snd.init(); if (b.dataset.atk) Office.attack(b.dataset.atk); else Office.emote(b.textContent); });
 if (!Save.ch) Save.ch = 'kasan';
 initRank();
 renderHub(); sizeHero(); requestAnimationFrame(frame);
