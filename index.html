@@ -778,7 +778,7 @@ const CHARS = {
   kasan: { name: '까산이', intro: '오산시 대표 마스코트', perk: '⏱ 체력왕 · 시작 시간 +5초', price: 500, col: '#2f7bff' },
   otter: { name: '수달이', intro: '오산천 수영왕', perk: '💪 튼튼이 · 부딪혀도 덜 깎여요 (−10초 → −7초)', price: 500, col: '#ff8a3d' },
   kao: { name: '까오', intro: '오산시 귀염둥이', perk: '🍀 행운 · 코인 +30%', price: 500, col: '#ff5a9c' },
-  sam: { name: '삼족오', intro: '오산의 전설 (성격 나쁨)', perk: '☀️ 태양의 힘 · 시작 +3초, 코인 +15%', price: 1000, col: '#e53935', legend: true },
+  sam: { name: '삼족오', intro: '오산의 전설 (못생김 주의)', perk: '☀️ 태양의 힘 · 시작 +3초, 코인 +15%', price: 1000, col: '#e53935' },
 };
 const COLORS = { '': ['기본색', null, 0], blue: ['하늘 파랑', [47, 123, 255], 80], red: ['딸기 빨강', [235, 64, 64], 80], green: ['풀잎 초록', [34, 170, 90], 80], purple: ['포도 보라', [140, 80, 230], 120], pink: ['벚꽃 분홍', [255, 100, 170], 120], orange: ['귤 주황', [255, 140, 20], 120], gold: ['황금색', [230, 175, 20], 250] };
 const DECO = {
@@ -876,15 +876,22 @@ function drawSam(x, key, col) { const B = col || [34, 30, 44], Bs = rgbS(B), Bd 
   x.strokeStyle = '#d81b2a'; x.lineWidth = 9; x.beginPath(); x.moveTo(330, 54); x.bezierCurveTo(335, 76, 372, 68, 362, 40); x.stroke();
   x.fillStyle = Bs; for (const [dx, dy, a, l] of [[-40, 78, -.9, 40], [-18, 66, -.4, 46], [8, 64, .1, 40], [-70, 110, -1.3, 34], [70, 106, 1.2, 30]]) { x.save(); x.translate(240 + dx, dy); x.rotate(a); x.beginPath(); x.moveTo(-12, 10); x.lineTo(0, -l); x.lineTo(12, 10); x.fill(); x.restore(); }
   x.fillStyle = rg(x, 240, 178, 122, B); ell(x, 240, 178, 122, 114);
-  for (const [ex, s] of [[198, 1], [282, -1]]) { x.fillStyle = '#f4ecd0'; ell(x, ex, 170, 30, 26); x.fillStyle = '#c8102e'; ell(x, ex + s * 4, 174, 13, 15); x.fillStyle = '#111'; ell(x, ex + s * 4, 174, 6, 8); x.fillStyle = '#fff'; ell(x, ex + s * 7, 169, 3, 3);
-    x.fillStyle = Bs; x.beginPath(); x.moveTo(ex - 36, 140); x.lineTo(ex + 36, 140); x.lineTo(ex + 36, 166 - s * 10); x.lineTo(ex - 36, 166 + s * 10); x.fill(); }
-  x.strokeStyle = '#0c0a10'; x.lineWidth = 12; x.lineCap = 'round'; x.beginPath(); x.moveTo(158, 128); x.lineTo(228, 160); x.moveTo(322, 128); x.lineTo(252, 160); x.stroke();
-  x.strokeStyle = 'rgba(255,255,255,.15)'; x.lineWidth = 4; for (const [x1, y1, x2, y2] of [[150, 210, 172, 222], [330, 210, 308, 222], [200, 250, 214, 262]]) { x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke(); }
-  { const bg = x.createLinearGradient(0, 190, 0, 270); bg.addColorStop(0, '#f0a020'); bg.addColorStop(1, '#a85a00'); x.fillStyle = bg; }
-  x.beginPath(); x.moveTo(204, 200); x.quadraticCurveTo(240, 182, 276, 200); x.quadraticCurveTo(286, 232, 262, 266); x.quadraticCurveTo(256, 248, 244, 240); x.quadraticCurveTo(224, 232, 204, 200); x.fill();
-  x.strokeStyle = '#6a3a00'; x.lineWidth = 3; x.beginPath(); x.moveTo(210, 214); x.quadraticCurveTo(238, 236, 262, 240); x.stroke(); x.fillStyle = '#6a3a00'; ell(x, 252, 206, 4, 3);
+  x.fillStyle = 'rgba(120,110,100,.55)'; ell(x, 240, 372, 56, 60); x.strokeStyle = 'rgba(20,15,25,.6)'; x.lineWidth = 2; for (let i = 0; i < 9; i++) { const hx = 205 + i * 9; x.beginPath(); x.moveTo(hx, 340 + (i % 3) * 8); x.quadraticCurveTo(hx + 6, 352, hx + 2, 362 + (i % 2) * 6); x.stroke(); }
+  x.fillStyle = '#7a6a8a'; ell(x, 236, 82, 26, 12);
+  x.fillStyle = '#f2e6a0'; ell(x, 192, 166, 40, 44); x.strokeStyle = '#d33'; x.lineWidth = 2; for (const [dx, dy] of [[-30, -10], [-28, 14], [30, 20], [-10, 34]]) { x.beginPath(); x.moveTo(192 + dx, 166 + dy); x.lineTo(192 + dx * .55, 166 + dy * .55); x.stroke(); }
+  x.fillStyle = '#111'; ell(x, 176, 152, 7, 7); x.fillStyle = '#fff'; ell(x, 174, 150, 2.4, 2.4);
+  x.fillStyle = '#f2e6a0'; ell(x, 288, 176, 20, 9); x.fillStyle = '#c8102e'; ell(x, 290, 177, 7, 5); x.fillStyle = Bs; x.fillRect(266, 162, 46, 12);
+  x.strokeStyle = '#0c0a10'; x.lineWidth = 14; x.lineCap = 'round'; x.beginPath(); x.moveTo(150, 116); x.quadraticCurveTo(200, 96, 238, 132); x.quadraticCurveTo(266, 150, 318, 150); x.stroke();
+  x.strokeStyle = '#0c0a10'; x.lineWidth = 3; for (let i = 0; i < 12; i++) { const hx = 156 + i * 14; x.beginPath(); x.moveTo(hx, 110 + Math.abs(6 - i) * 3); x.lineTo(hx + (i % 2 ? 6 : -5), 96 + Math.abs(6 - i) * 3); x.stroke(); }
+  x.fillStyle = '#8a5a3a'; for (const [wx, wy, r] of [[150, 205, 7], [322, 120, 6], [300, 228, 5], [212, 118, 4]]) { ell(x, wx, wy, r, r); x.fillStyle = 'rgba(255,255,255,.35)'; ell(x, wx - 2, wy - 2, r * .35, r * .35); x.fillStyle = '#8a5a3a'; }
+  x.save(); x.translate(244, 214); x.rotate(.28);
+  { const bg = x.createLinearGradient(0, -24, 0, 60); bg.addColorStop(0, '#e8a43a'); bg.addColorStop(1, '#8a4a00'); x.fillStyle = bg; }
+  x.beginPath(); x.moveTo(-40, -12); x.quadraticCurveTo(0, -34, 38, -10); x.quadraticCurveTo(48, 26, 24, 62); x.quadraticCurveTo(18, 40, 6, 32); x.lineTo(2, 22); x.lineTo(-6, 30); x.quadraticCurveTo(-26, 20, -40, -12); x.fill();
+  x.strokeStyle = '#5a3000'; x.lineWidth = 3; x.beginPath(); x.moveTo(-34, 2); x.quadraticCurveTo(-4, 24, 26, 22); x.stroke(); x.fillStyle = '#4a2600'; ell(x, 14, -8, 4, 3); ell(x, 24, -6, 3, 2.5);
+  x.fillStyle = '#fffbe6'; x.strokeStyle = '#bdb08a'; x.lineWidth = 2; rr(x, -8, 20, 13, 18, 3); x.fill(); x.stroke();
+  x.fillStyle = 'rgba(170,220,255,.9)'; x.beginPath(); x.moveTo(-26, 16); x.quadraticCurveTo(-34, 40, -26, 48); x.quadraticCurveTo(-18, 40, -26, 16); x.fill(); x.restore();
   drawProp(x, key, [hl, hr], [240, 140]);
-  return { eyes: [[168, 144, 60, 52], [252, 144, 60, 52]] }; }
+  return { eyes: [[152, 122, 80, 88], [268, 167, 40, 18]] }; }
 const sprCache = {};
 function sprite(key, ch, color) { ch = ch || curChar(); color = color === undefined ? (Save && Save.eq && Save.eq.color) || '' : color;
   const ck = ch + ':' + key + ':' + color; if (sprCache[ck]) return sprCache[ck];
@@ -1706,7 +1713,7 @@ function renderShop() {
     else { shopSel = [t, k]; Snd.click(); } renderShop(); });
   const g0 = sec('🧑‍🤝‍🧑 친구 (사면 프로필에서 바꿔 쓸 수 있어요)');
   for (const k in CHARS) { const c = CHARS[k], im = document.createElement('img'); im.className = 'cimg'; im.src = charURL('plain', k, null, '');
-    perm(g0, 'ch', k, im, (c.legend ? '✨ ' : '') + c.name, c.price, Save.own.chars.includes(k), curChar() === k, () => { Save.ch = k; Rank.lastSent = ''; Rank.push(); }, () => Save.own.chars.push(k), c.perk); }
+    perm(g0, 'ch', k, im, c.name, c.price, Save.own.chars.includes(k), curChar() === k, () => { Save.ch = k; Rank.lastSent = ''; Rank.push(); }, () => Save.own.chars.push(k), c.perk); }
   const g1 = sec('🎒 게임 도우미 (한 번 쓰면 사라져요 · 게임 시작 화면에서 골라요)');
   for (const k in ITEMS) { const [ic, nm, ds, pr] = ITEMS[k]; mk(g1, ic, nm, `🪙 ${pr} · 보유 ${Save.inv[k]}`, ds, Save.coins < pr ? 'poor' : '', () => {
     if (Save.coins < pr) { Snd.bad(); return; } Save.coins -= pr; Save.inv[k]++; persist(); buyFx(); renderShop(); }); }
