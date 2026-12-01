@@ -2197,7 +2197,7 @@ const PX = (() => {
     label(m, 16 * TS, 1.5 * TS, '언론홍보팀', '#2f7bff', 13); label(m, 25 * TS, 1.5 * TS, '뉴미디어', '#ff5a9c', 13); label(m, 34 * TS, 1.5 * TS, '기획홍보팀', '#e0902a', 13); label(m, 4 * TS, 4.6 * TS, '방송실', '#d93a3a', 13);
     label(m, 34.5 * TS, 14.5 * TS, '☕ 탕비실 · 간식', '#8a5a30', 12); label(m, 23 * TS, 14.5 * TS, '📢 오산시 홍보담당관', '#2f5aa8', 15); label(m, 23 * TS, 18.3 * TS, '▼ 복도로 나가기', '#ff7a3d', 12);
     /* 과장석 */ obj(m, 8, 3, 4, 1, 1, PROP.bigdesk); obj(m, 8, 5, 1, 1, 1, PROP.plant);
-    npc(m, 9, 2, { name: '과장님', look: { hair: '#2a2a2a', shirt: '#3d4256', tie: '#2f7bff', glasses: true }, lines: ['다들 체육대회 준비 잘 되고 있죠? 😊', '홍보 영상 반응 좋던데요? 👍', '오늘도 수고 많아요~ 무리하지 말고!'] });
+    npc(m, 9, 2, { name: '과장님', look: { hair: '#2a2a2a', shirt: '#3d4256', tie: '#2f7bff', glasses: true }, lines: ['땡큐야~', '이렇게 한번 해보지?', '더 좋은 아이디어가 있을거같은데. 디벨롭 해봐~'] });
     /* 언론홍보팀 */ obj(m, 15, 3, 2, 2, 0, deskOne('#8fd3ff')); obj(m, 14, 6, 4, 4, 1, cubicleV(2, '#3a6fc8', '#8fd3ff'), { box: [0, 0, 4, 4] }); obj(m, 13, 3, 1, 1, 1, PROP.cabinet);
     npc(m, 18, 9, { name: '유인동 주무관', look: { hair: '#1a1a22', shirt: '#2f7bff', tie: '#ff4d4d' }, lines: ['보도자료 마감 30분 전… 📰', '오늘 기사 스크랩 다 했어요!', '기자님 전화 왔어요~ ☎️'] });
     /* 뉴미디어 */ obj(m, 24, 3, 2, 2, 0, deskOne('#ff9ac0')); obj(m, 22, 6, 4, 6, 1, cubicleV(3, '#d0508a', '#ff9ac0'), { box: [0, 0, 4, 6] }); obj(m, 28, 3, 1, 1, 1, PROP.tripod); obj(m, 29, 3, 1, 1, 1, PROP.lamp);
@@ -2393,7 +2393,7 @@ const Office = (() => {
   function attack(kind) { if (O.cool > 0) return; O.cool = .55; const me = O.me; me.swing = { kind, t: 0 }; let best = null, bd = 1e9;
     for (const id in O.others) { const p = O.others[id]; if (p.m !== O.map) continue; const dx = p.x - me.x, dy = p.y - me.y, d = Math.hypot(dx, dy * 1.4); if (d < 92 && (Math.sign(dx) === me.dir || Math.abs(dx) < 25) && d < bd) { bd = d; best = id; } }
     if (kind === 'hammer') Snd.tone(900, .08, 'square', .06, 1600); else Snd.noise(.08, .3, 1200);
-    if (best) setTimeout(() => { const p = O.others[best]; if (p) boing(p, me, kind, false); }, 140);
+    if (best) setTimeout(() => { const p = O.others[best]; if (p) { boing(p, me, kind, false); me.coinT = 1; if (O.onCoin) O.onCoin(1); Snd.tone(1568, .06, 'square', .05, null, .08); } }, 140);
     push({ at: kind, att: TS(), tg: best || '' }); }
   function boing(p, from, kind, isMe) { p.boing = 1.6; p.hitTxt = pick(kind === 'hammer' ? ['띠용~', '뿅!', '뿅망치!'] : ['퍽!', '띠용~', '아야!']); p.hitT = 1;
     Snd.tone(kind === 'hammer' ? 1500 : 500, .06, 'square', .08); Snd.tone(180, .45, 'sine', .12, 900, .05);
@@ -2523,6 +2523,7 @@ const Office = (() => {
         g.fillStyle = '#ff4d4d'; rr(g, -18, -62, 36, 20, 8); g.fill(); g.stroke(); g.fillStyle = '#ffe14d'; rr(g, -18, -62, 8, 20, 4); g.fill(); rr(g, 10, -62, 8, 20, 4); g.fill(); }
       else { const ext = k < .4 ? k / .4 : 1 - (k - .4) / .6; g.fillStyle = '#000'; g.font = `30px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🥊', 18 + ext * 38, 4); }
       g.restore(); if (k > .28 && k < .5) { g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 3; for (let i = 0; i < 5; i++) { const an = i * 1.256 + k * 4, cx2 = p.x + d * 62, cy2 = p.y - H * .45; g.beginPath(); g.moveTo(cx2 + Math.cos(an) * 8, cy2 + Math.sin(an) * 8); g.lineTo(cx2 + Math.cos(an) * 18, cy2 + Math.sin(an) * 18); g.stroke(); } } }
+    if (p.coinT > 0) { p.coinT = Math.max(0, p.coinT - 1 / 60); const k = 1 - p.coinT; g.globalAlpha = Math.min(1, p.coinT * 2.5); World.T2(g, '+1 🪙', p.x + 26, p.y - H - 10 - k * 26, 16, '#f2c94c', 'center', '700 '); g.globalAlpha = 1; }
     if (p.msgT > 0) { g.globalAlpha = Math.min(1, p.msgT * 2); bubble(g, p.x, p.y - H, p.msg); g.globalAlpha = 1; } }
   function pxSign(g, x, y, text, col, size = 14) { size = Math.min(size, 15); g.font = `600 ${size}px ${FONT}`; const w = Math.round(g.measureText(text).width + 18), h = size + 10, x0 = Math.round(x - w / 2), y0 = Math.round(y - h / 2);
     g.fillStyle = 'rgba(27,32,48,.9)'; g.fillRect(x0, y0, w, h); g.fillStyle = col; g.fillRect(x0, y0 + h - 2, w, 2); World.T2(g, text, x, y, size, '#f2f4f8', 'center', '600 '); }
@@ -2941,6 +2942,7 @@ $('rankOv').addEventListener('click', e => { if (e.target.id === 'rankOv') $('ra
 $('heroRank').onclick = () => openRank('total');
 Office.bind(heroC);
 Office.O.onGame = gid => { const gd = GAMES.find(x => x.id === gid); if (gd) { Snd.tone(880, .06, 'square', .06); setTimeout(() => openGame(gd), 120); } };
+Office.O.onCoin = n => { Save.coins += n; persist(); setCoins(); };
 Office.O.onShop = () => openShop(); Office.O.onRank = gid => openRank(gid || 'total');
 $('travelBtn').onclick = () => { Snd.init(); Office.openTravel(); };
 try { document.fonts.ready.then(() => World.reset()); } catch (e) {} setTimeout(() => World.reset(), 1500);
