@@ -207,7 +207,7 @@ button{font:inherit;color:inherit}
 #emb .rkbtn{margin-top:0}
 @media (max-width:640px){#map{aspect-ratio:760/2550}.node.nbig{width:29%}.node .bst{font-size:10.5px}.node .lbl{margin-top:9px;padding:3px 11px}}
 .hero canvas{touch-action:manipulation;cursor:pointer}
-.tapnote{position:absolute;right:10px;bottom:10px;font-size:12px;background:rgba(255,255,255,.85);border-radius:999px;padding:3px 10px;pointer-events:none}
+.tapnote{position:absolute;left:10px;bottom:10px;font-size:12px;background:rgba(255,255,255,.85);border-radius:999px;padding:3px 10px;pointer-events:none}
 .officeRow{width:100%;max-width:1300px;gap:12px;align-items:stretch;flex:none}
 .officeL{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
 .officeL .hero{max-width:none}
@@ -360,9 +360,9 @@ button{font:inherit;color:inherit}
 </head>
 <body oncontextmenu="return false">
 <div id="hub" class="screen">
-  <div class="topline"><button class="prof" id="profBtn"></button><div class="coinpill"><i>🪙</i><span id="coinT">0</span></div><div class="sp"></div><button class="pbtn" id="travelBtn">🗺️<span class="lb"> 바로가기</span></button><button class="pbtn y" id="shopBtn">🏪 상점</button><button class="pbtn p" id="heroRank">🏆 랭킹</button></div>
+  <div class="topline"><button class="prof" id="profBtn"></button><div class="coinpill"><i>🪙</i><span id="coinT">0</span></div><div class="sp"></div><button class="pbtn" id="travelBtn">🗺️<span class="lb"> 전체 지도</span></button><button class="pbtn y" id="shopBtn">🏪 상점</button><button class="pbtn p" id="heroRank">🏆 랭킹</button></div>
   <div class="officeRow">
-    <div class="officeL"><div class="hero"><canvas id="heroC" width="980" height="700"></canvas><div class="tapnote">👆 클릭 이동 · ⌨️ 방향키/WASD · Space 시작/🔨 · F 👊 · M 바로가기</div></div>
+    <div class="officeL"><div class="hero"><canvas id="heroC" width="980" height="700"></canvas><div class="tapnote">👆 클릭 이동 · ⌨️ 방향키/WASD · Space 시작/🔨 · F 👊 · M 전체 지도</div></div>
       <div class="qbar" id="qbar"></div>
       <div class="emorow"><button class="emo atk" data-atk="hammer" title="뿅망치 (Space)">🔨</button><button class="emo atk" data-atk="punch" title="주먹 (F)">👊</button><span class="esep"></span><button class="emo">👋</button><button class="emo">😆</button><button class="emo">🎉</button><button class="emo">👍</button><button class="emo">❤️</button><button class="emo">😢</button></div></div>
     <div class="chatP"><div class="chatH">💬 시청 대화 <span id="chatCnt"></span></div><div class="chatL" id="chatL"></div><button class="chatNew hidden" id="chatNew">⬇ 새 대화</button>
@@ -1937,6 +1937,13 @@ const PX = (() => {
     counter: (g, w, h) => { R(g, 0, 8, w, h - 9, '#ff9a3c'); R(g, 0, 8, w, 2, '#ffb870'); for (let i = 2; i < w; i += 8) R(g, i, 12, 4, h - 15, '#ffb870'); R(g, 0, 6, w, 3, '#fff'); for (let i = 0; i < w / 5; i++) R(g, 2 + i * 5, 1, 3, 5, ['#ff7ab6', '#ffcc33', '#4cd964', '#2f7bff', '#b98cff'][i % 5]); },
     bigdesk: (g, w, h) => { R(g, 0, 6, w, h - 7, '#7a4f26'); R(g, 0, 6, w, 2, '#a8743f'); R(g, 2, 9, w - 4, 2, '#8a5a30'); R(g, w / 2 - 6, 0, 12, 8, '#2b2f3a'); R(g, w / 2 - 5, 1, 10, 5, '#6ec3ff'); R(g, 4, 8, 6, 3, '#fff'); R(g, w - 10, 7, 5, 4, '#ffcc33'); },
     sign: col => (g, w, h) => { R(g, 7, 8, 2, h - 9, '#8a5a30'); R(g, 1, 1, w - 2, 9, '#2a2233'); R(g, 2, 2, w - 4, 7, col); },
+    sofaV: (col, side) => (g, w, h) => { const bx = side < 0 ? 0 : w - 6; R(g, 1, 1, w - 2, h - 2, shade(col, -.1)); R(g, bx, 0, 6, h, shade(col, -.25)); R(g, side < 0 ? 6 : 2, 3, w - 8, h - 6, col); R(g, 1, 0, w - 2, 3, shade(col, -.35)); R(g, 1, h - 3, w - 2, 3, shade(col, -.35)); R(g, side < 0 ? 7 : 3, 4, 1, h - 8, shade(col, .3)); for (let y = h / 3; y < h - 4; y += h / 3) R(g, side < 0 ? 6 : 2, Math.round(y), w - 8, 1, shade(col, -.3)); },
+    snack: (g, w, h) => { R(g, 0, 8, w, h - 9, '#c9a978'); R(g, 0, 8, w, 2, '#e9d3a8'); R(g, 2, h - 3, 2, 3, '#7a5a3a'); R(g, w - 4, h - 3, 2, 3, '#7a5a3a');
+      const it = [['#ff5a5a', 5, 8], ['#ffcc33', 5, 7], ['#4fb3ec', 4, 6], ['#ff8fb3', 6, 5], ['#7ee08a', 4, 7], ['#b98cff', 5, 6], ['#ff9a3c', 6, 8]]; let x = 2; for (const [c, w2, h2] of it) { if (x + w2 > w - 2) break; R(g, x, 9 - h2, w2, h2, c); R(g, x + 1, 10 - h2, w2 - 2, 1, 'rgba(255,255,255,.5)'); x += w2 + 2; }
+      R(g, w - 16, 3, 12, 6, '#f4f1e8'); R(g, w - 15, 2, 3, 2, '#ff5a5a'); R(g, w - 11, 2, 3, 2, '#ffcc33'); R(g, w - 7, 2, 3, 2, '#7ee08a'); for (let i = 0; i < 3; i++) R(g, 4 + i * 5, h - 7, 3, 4, '#fff'); },
+    chairT: (g, w, h) => { R(g, 3, 4, 10, 8, '#3d4b6b'); R(g, 4, 4, 8, 2, '#4f5f84'); R(g, 7, 12, 2, 3, '#555'); },
+    fridge: (g, w, h) => { R(g, 2, 1, w - 4, h - 2, '#dfe6ef'); R(g, 2, 1, w - 4, 2, '#f4f8fc'); R(g, 2, 18, w - 4, 1, '#aab3c2'); R(g, w - 7, 6, 2, 8, '#8a94a6'); R(g, w - 7, 22, 2, 8, '#8a94a6'); R(g, 5, 4, 6, 4, '#ffd27a'); R(g, 13, 5, 4, 3, '#ff8fb3'); },
+    coffee: (g, w, h) => { R(g, 0, 8, w, h - 9, '#c9a978'); R(g, 0, 8, w, 2, '#e9d3a8'); R(g, 3, 0, 10, 10, '#2a2d36'); R(g, 4, 1, 8, 3, '#55596a'); R(g, 6, 6, 4, 3, '#fff'); R(g, 18, 2, 11, 7, '#e3e8ef'); R(g, 19, 3, 7, 5, '#2a2d36'); R(g, 27, 4, 1, 3, '#6fe08a'); },
     lifebuoy: (g, w, h) => { disc(g, 8, 8, 6, '#ff4d4d'); R(g, 6, 2, 4, 3, '#fff'); R(g, 6, 11, 4, 3, '#fff'); R(g, 2, 6, 3, 4, '#fff'); R(g, 11, 6, 3, 4, '#fff'); disc(g, 8, 8, 2, 'rgba(0,0,0,0)'); g.clearRect(6, 6, 4, 4); }
   });
   /* 칸막이 책상 묶음: n자리 × 2줄 (마주보기) */
@@ -1950,6 +1957,18 @@ const PX = (() => {
         R(g, x + 10, top + 4, 12, 8, '#2b2f3a'); R(g, x + 11, top + 5, 10, 5, scr); R(g, x + 12, top + 6, 4, 1, '#e8f6ff');
         R(g, x + 10, top + 26, 12, 8, '#2b2f3a'); R(g, x + 11, top + 27, 10, 5, scr); R(g, x + 12, top + 28, 4, 1, '#e8f6ff');
         R(g, x + 3, top + 9, 5, 3, '#fff'); R(g, x + 25, top + 31, 4, 3, ['#ff7a5a', '#ffcc33', '#7ee08a'][i % 3]); R(g, x + 13, top + 18, 6, 2, '#fff'); } }; }
+  /* 양옆으로 마주보는 책상: 왼쪽 줄은 오른쪽을, 오른쪽 줄은 왼쪽을 봄 */
+  function cubicleV(n, part = '#5b9a6b', scr = '#6ec3ff') { return (g, w, h) => { const top = 16, dh = 32;
+      for (let i = 0; i < n; i++) { const y = top + i * dh;
+        R(g, 0, y + 9, 7, 12, '#3d4b6b'); R(g, 0, y + 10, 2, 10, '#4f5f84');
+        R(g, w - 7, y + 9, 7, 12, '#3d4b6b'); R(g, w - 2, y + 10, 2, 10, '#4f5f84');
+        R(g, 7, y + 2, 21, 28, '#e9d3a8'); R(g, 7, y + 2, 21, 1, '#f6e6c4'); R(g, 7, y + 29, 21, 2, '#c9a978');
+        R(g, 36, y + 2, 21, 28, '#e9d3a8'); R(g, 36, y + 2, 21, 1, '#f6e6c4'); R(g, 36, y + 29, 21, 2, '#c9a978');
+        R(g, 22, y + 8, 4, 14, '#2b2f3a'); R(g, 21, y + 9, 1, 12, scr); R(g, 24, y + 13, 3, 4, '#55596a');
+        R(g, 38, y + 8, 4, 14, '#2b2f3a'); R(g, 42, y + 9, 1, 12, scr); R(g, 37, y + 13, 3, 4, '#55596a');
+        R(g, 11, y + 10, 4, 10, '#f4f6fa'); R(g, 49, y + 10, 4, 10, '#f4f6fa');
+        R(g, 15, y + 4, 4, 3, ['#ff7a5a', '#ffcc33', '#7ee08a'][i % 3]); R(g, 45, y + 23, 4, 3, ['#7fd3ff', '#ff8fb3', '#ffcc33'][i % 3]); R(g, 10, y + 24, 6, 4, '#fff'); }
+      R(g, 28, top - 4, 8, n * dh + 2, part); R(g, 28, top - 4, 8, 2, shade(part, .3)); R(g, 28, top - 4, 2, n * dh + 2, shade(part, .15)); R(g, 34, top - 4, 2, n * dh + 2, shade(part, -.3)); for (let i = 1; i < n; i++) R(g, 28, top + i * dh - 1, 8, 2, shade(part, -.2)); }; }
   function deskOne(scr = '#6ec3ff', big = false) { return (g, w, h) => { R(g, w / 2 - 5, 0, 10, 7, '#3d4b6b'); R(g, w / 2 - 4, 0, 8, 2, '#4f5f84');
       R(g, 0, 7, w, h - 9, big ? '#a8743f' : '#e9d3a8'); R(g, 0, 7, w, 1, big ? '#c48c52' : '#f6e6c4'); R(g, 0, h - 3, w, 2, big ? '#7a4f26' : '#c9a978');
       R(g, w / 2 - 6, 9, 12, 8, '#2b2f3a'); R(g, w / 2 - 5, 10, 10, 5, scr); R(g, 4, 12, 5, 3, '#fff'); R(g, w - 9, 11, 4, 4, '#ff7a5a'); }; }
@@ -2029,33 +2048,36 @@ const PX = (() => {
     obj(m, 38, 25, 1, 1, 1, PROP.target); obj(m, 40, 25, 1, 1, 1, PROP.target); obj(m, 38, 30, 2, 1, 1, PROP.board); obj(m, 25, 31, 1, 1, 1, PROP.plant);
     npc(m, 33, 30, { name: '기업일자리 주무관', gid: 'shooting', look: { hair: '#3a2a20', shirt: '#8a5ac0', tie: '#ffcc33' }, say: '목표는 취업률 100%! 과녁도 정조준해 볼까요? 🎯' });
     npc(m, 20, 15, { name: '복도 지나가던 주무관', look: { hair: '#5a3a2a', shirt: '#6a7a99' }, lines: ['홍보담당관은 오른쪽 파란 문이에요 👉', '엘리베이터는 홀 왼쪽에 있어요 🛗', '오늘 점심 뭐 먹지… 🍚'] });
-    portal(m, 37, 10, 4, 4, 'f2', 31 * TS, 12 * TS); portal(m, 24, 18, 1, 2, 'hongbo', 12 * TS, 13.4 * TS);
+    portal(m, 37, 10, 4, 4, 'f2', 31 * TS, 12 * TS); portal(m, 24, 18, 1, 2, 'hongbo', 23 * TS, 15.8 * TS);
     m.spots.push({ kind: 'elev', x: 4 * TS, y: 10.5 * TS, map: 'f3' });
     m.elevAt = [4 * TS, 11.4 * TS]; m.stairsAt = [36 * TS, 12 * TS]; m.spawn = m.elevAt; }
 
   /* ===================== 홍보담당관 ===================== */
-  { const m = mk('hongbo', '3층 홍보담당관', '3층 홍보담당관', 33, 16); m.wallCol = '#eef4ff';
-    box(m, 1, 2, 31, 12, 'g');
-    fill(m, 1, 2, 7, 12, 'w'); fill(m, 8, 2, 7, 12, 'g'); fill(m, 15, 2, 7, 12, 'w');            // 기획홍보팀 · 뉴미디어 · 언론홍보팀
-    fill(m, 22, 2, 1, 12, 'q'); fill(m, 22, 2, 1, 2, '#'); fill(m, 23, 2, 9, 12, 'K'); fill(m, 22, 9, 1, 2, '.');   // 방송실 (유리벽)
-    fill(m, 9, 12, 6, 2, '.'); fill(m, 11, 14, 2, 1, 'D');
+  { const m = mk('hongbo', '3층 홍보담당관', '3층 홍보담당관', 40, 19); m.wallCol = '#eef4ff';
+    box(m, 1, 6, 6, 6, 'K');                                   // 방송실 (왼쪽에 붙은 방)
+    box(m, 8, 2, 31, 15, 'g');                                 // 홍보담당관 사무실
+    fill(m, 7, 9, 1, 2, '.');                                  // 방송실 문
+    fill(m, 20, 15, 6, 2, '.'); fill(m, 22, 17, 2, 1, 'D');
     build(m);
-    room(m, '기획홍보팀', 1, 2, 7, 12); room(m, '뉴미디어', 8, 2, 7, 12); room(m, '언론홍보팀', 15, 2, 7, 12); room(m, '방송실', 23, 2, 9, 12);
-    m.decals.push(DEC.sign(2, 1, 5, '#e0902a'), DEC.sign(9, 1, 5, '#ff5a9c'), DEC.sign(16, 1, 5, '#2f7bff'), DEC.sign(25, 1, 5, '#d93a3a'), DEC.clock(14, 1), DEC.rug(10, 12, 4, 2, '#2f7bff'));
-    label(m, 4.5 * TS, 1.5 * TS, '기획홍보팀', '#e0902a', 13); label(m, 11.5 * TS, 1.5 * TS, '뉴미디어', '#ff5a9c', 13); label(m, 18.5 * TS, 1.5 * TS, '언론홍보팀', '#2f7bff', 13); label(m, 27.5 * TS, 1.5 * TS, '방송실', '#d93a3a', 13);
-    label(m, 12 * TS, 11.5 * TS, '📢 오산시 홍보담당관', '#2f5aa8', 15); label(m, 12 * TS, 15.3 * TS, '▼ 복도로 나가기', '#ff7a3d', 12);
-    /* 기획홍보팀 */ obj(m, 1, 3, 6, 3, 1, cubicle(3, '#c98a3a', '#ffd27a'), { box: [0, 0, 6, 3] }); obj(m, 1, 7, 6, 3, 1, cubicle(3, '#c98a3a', '#ffd27a'), { box: [0, 0, 6, 3] }); obj(m, 1, 12, 2, 1, 1, PROP.shelf); obj(m, 7, 13, 1, 1, 1, PROP.plant);
-    npc(m, 5, 11, { name: '기획홍보팀 주무관', look: { hair: '#3a2a20', shirt: '#e0902a', glasses: true }, lines: ['체육대회 홍보 기획안 검토 중이에요 📋', '포스터 시안 어때요? 까산이가 주인공이에요!', '보고서는 한 장으로! 핵심만! ✍️'] });
-    /* 뉴미디어 */ obj(m, 8, 3, 6, 3, 1, cubicle(3, '#d0508a', '#ff9ac0'), { box: [0, 0, 6, 3] }); obj(m, 8, 7, 1, 1, 1, PROP.tripod); obj(m, 9, 7, 1, 1, 1, PROP.lamp); obj(m, 13, 7, 2, 1, 1, PROP.board);
-    npc(m, 11, 9, { name: '뉴미디어팀 주무관', gid: 'soccer', look: { hair: '#c0602a', shirt: '#ff5a9c' }, say: '숏폼 찍을 건데… 축구 리프팅 좀 보여줄래요? ⚽📱' });
-    /* 언론홍보팀 */ obj(m, 15, 3, 6, 3, 1, cubicle(3, '#3a6fc8', '#8fd3ff'), { box: [0, 0, 6, 3] }); obj(m, 15, 7, 6, 3, 1, cubicle(3, '#3a6fc8', '#8fd3ff'), { box: [0, 0, 6, 3] }); obj(m, 19, 12, 3, 1, 1, PROP.newsrack); obj(m, 15, 13, 1, 1, 1, PROP.printer);
-    npc(m, 17, 11, { name: '언론홍보팀 주무관', look: { hair: '#1a1a22', shirt: '#2f7bff', tie: '#ff4d4d' }, lines: ['보도자료 마감 30분 전… 📰', '오늘 기사 스크랩 다 했어요!', '기자님 전화 왔어요~ ☎️'] });
-    /* 방송실 */ obj(m, 24, 3, 6, 1, 2, PROP.greenscreen); obj(m, 24, 6, 5, 1, 1, PROP.console); obj(m, 25, 5, 1, 1, 1, PROP.mic); obj(m, 27, 5, 1, 1, 1, PROP.mic);
-    obj(m, 30, 7, 1, 1, 1, PROP.tripod); obj(m, 31, 9, 1, 1, 1, PROP.lamp); obj(m, 25, 12, 4, 1, 0, PROP.sofa('#5a5f80')); obj(m, 31, 13, 1, 1, 1, PROP.plant);
-    npc(m, 28, 9, { name: '방송실 PD', look: { hair: '#2a2a2a', shirt: '#3b3f4c', long: true }, lines: ['쉿! 지금 ON AIR 🔴', '오산시 유튜브 구독·좋아요 부탁해요 📺', '녹화 끝나면 같이 체육대회 나가요!'] });
-    m.anim.push((g, t) => { const on = Math.sin(t * 4) > -.3, x = 27.5 * TS, y = 1.5 * TS + 32; g.fillStyle = on ? '#ff2d3c' : '#5a1a22'; g.fillRect(x - 32, y - 9, 64, 18); g.fillStyle = '#2a1020'; g.fillRect(x - 32, y - 9, 64, 2); World.T2(g, 'ON AIR', x, y + 1, 12, on ? '#fff' : '#a05060'); });
-    portal(m, 11, 14, 2, 2, 'f3', 22 * TS, 19 * TS);
-    m.spawn = [12 * TS, 13.4 * TS]; }
+    room(m, '과장석', 8, 2, 4, 4); room(m, '언론홍보팀', 12, 2, 8, 10); room(m, '뉴미디어', 20, 2, 10, 10); room(m, '기획홍보팀', 30, 2, 9, 10); room(m, '방송실', 1, 6, 6, 6); room(m, '기자 소파석', 8, 11, 12, 6); room(m, '탕비실', 30, 14, 9, 3); room(m, '홍보담당관', 8, 2, 31, 15);
+    m.decals.push(DEC.window(9, 1, 2), DEC.sign(13, 1, 6, '#2f7bff'), DEC.sign(22, 1, 6, '#ff5a9c'), DEC.sign(31, 1, 6, '#e0902a'), DEC.window(19, 1, 2), DEC.window(28, 1, 2), DEC.window(37, 1, 2), DEC.clock(12, 1), DEC.rug(20, 15, 6, 2, '#2f7bff'), DEC.window(2, 5, 2));
+    label(m, 16 * TS, 1.5 * TS, '언론홍보팀', '#2f7bff', 13); label(m, 25 * TS, 1.5 * TS, '뉴미디어', '#ff5a9c', 13); label(m, 34 * TS, 1.5 * TS, '기획홍보팀', '#e0902a', 13); label(m, 4 * TS, 4.6 * TS, '방송실', '#d93a3a', 13);
+    label(m, 34.5 * TS, 14.5 * TS, '☕ 탕비실 · 간식', '#8a5a30', 12); label(m, 23 * TS, 14.5 * TS, '📢 오산시 홍보담당관', '#2f5aa8', 15); label(m, 23 * TS, 18.3 * TS, '▼ 복도로 나가기', '#ff7a3d', 12);
+    /* 과장석 */ obj(m, 8, 3, 4, 1, 1, PROP.bigdesk); obj(m, 8, 5, 1, 1, 1, PROP.plant);
+    npc(m, 9, 2, { name: '과장님', look: { hair: '#2a2a2a', shirt: '#3d4256', tie: '#2f7bff', glasses: true }, lines: ['다들 체육대회 준비 잘 되고 있죠? 😊', '홍보 영상 반응 좋던데요? 👍', '오늘도 수고 많아요~ 무리하지 말고!'] });
+    /* 언론홍보팀 */ obj(m, 15, 3, 2, 2, 0, deskOne('#8fd3ff')); obj(m, 14, 6, 4, 4, 1, cubicleV(2, '#3a6fc8', '#8fd3ff'), { box: [0, 0, 4, 4] }); obj(m, 13, 3, 1, 1, 1, PROP.cabinet);
+    npc(m, 18, 9, { name: '언론홍보팀 주무관', look: { hair: '#1a1a22', shirt: '#2f7bff', tie: '#ff4d4d' }, lines: ['보도자료 마감 30분 전… 📰', '오늘 기사 스크랩 다 했어요!', '기자님 전화 왔어요~ ☎️'] });
+    /* 뉴미디어 */ obj(m, 24, 3, 2, 2, 0, deskOne('#ff9ac0')); obj(m, 22, 6, 4, 6, 1, cubicleV(3, '#d0508a', '#ff9ac0'), { box: [0, 0, 4, 6] }); obj(m, 28, 3, 1, 1, 1, PROP.tripod); obj(m, 29, 3, 1, 1, 1, PROP.lamp);
+    npc(m, 27, 8, { name: '뉴미디어팀 주무관', gid: 'soccer', look: { hair: '#c0602a', shirt: '#ff5a9c' }, say: '숏폼 찍을 건데… 축구 리프팅 좀 보여줄래요? ⚽📱' });
+    /* 기획홍보팀 */ obj(m, 33, 3, 2, 2, 0, deskOne('#ffd27a')); obj(m, 32, 6, 4, 4, 1, cubicleV(2, '#c98a3a', '#ffd27a'), { box: [0, 0, 4, 4] }); obj(m, 37, 3, 2, 1, 1, PROP.board);
+    npc(m, 37, 9, { name: '기획홍보팀 주무관', look: { hair: '#3a2a20', shirt: '#e0902a', glasses: true }, lines: ['체육대회 홍보 기획안 검토 중이에요 📋', '포스터 시안 어때요? 까산이가 주인공이에요!', '보고서는 한 장으로! 핵심만! ✍️'] });
+    /* 기자 소파석 */ obj(m, 10, 12, 1, 3, 0, PROP.sofaV('#2b2b33', -1)); obj(m, 11, 12, 3, 3, 0, PROP.table('#4a3c30')); obj(m, 14, 12, 1, 3, 0, PROP.sofaV('#2b2b33', 1)); obj(m, 8, 16, 1, 1, 1, PROP.plant); obj(m, 19, 16, 1, 1, 1, PROP.plant);
+    /* 탕비실 (벽쪽 간식 테이블) */ obj(m, 31, 16, 1, 1, 1, PROP.cooler); obj(m, 32, 16, 4, 1, 1, PROP.snack); obj(m, 36, 16, 2, 1, 1, PROP.coffee); obj(m, 38, 16, 1, 1, 1, PROP.plant);
+    /* 방송실 */ obj(m, 2, 6, 4, 1, 2, PROP.greenscreen); obj(m, 1, 9, 3, 1, 1, PROP.console); obj(m, 5, 8, 1, 1, 1, PROP.tripod); obj(m, 2, 8, 1, 1, 1, PROP.mic); obj(m, 6, 11, 1, 1, 1, PROP.lamp);
+    npc(m, 4, 11, { name: '방송실 PD', look: { hair: '#2a2a2a', shirt: '#3b3f4c', long: true }, lines: ['쉿! 지금 ON AIR 🔴', '오산시 유튜브 구독·좋아요 부탁해요 📺', '녹화 끝나면 같이 체육대회 나가요!'] });
+    m.anim.push((g, t) => { const on = Math.sin(t * 4) > -.3, x = 4 * TS, y = 5.55 * TS; g.fillStyle = on ? '#ff2d3c' : '#5a1a22'; g.fillRect(x - 30, y - 8, 60, 16); g.fillStyle = '#2a1020'; g.fillRect(x - 30, y - 8, 60, 2); World.T2(g, 'ON AIR', x, y + 1, 11, on ? '#fff' : '#a05060'); });
+    portal(m, 22, 17, 2, 2, 'f3', 22 * TS, 19 * TS);
+    m.spawn = [23 * TS, 15.8 * TS]; }
 
   /* ===================== 앞마당 ===================== */
   { const m = mk('yard', '오산시청 앞마당', '앞마당', 36, 24); m.out = true;
@@ -2259,7 +2281,7 @@ const Office = (() => {
       for (const s2 of sp) { const gd = GAMES.find(x => x.id === s2.gid); if (!gd) continue; const r = m.rooms.find(r => s2.x >= r.x && s2.x <= r.x + r.w && s2.y >= r.y && s2.y <= r.y + r.h && r.name !== '복도');
         const md = MEDAL[medalOf(gd, bestOf(gd.id))] || ''; items.push({ label: `${World.GICON[gd.id] || '🏅'} ${gd.short} ${md}`, sub: (r ? r.name : m.short) + (s2.npc ? ' · ' + s2.npc.name : ''), fn: () => go(id, ...(s2.npc ? standAt(m, s2) : [s2.x, s2.y + 46])) }); }
       items.push(...extra); }
-    openPanel('🗺️ 전체 지도', items, '누르면 그 장소로 순간이동해요 (M 키)'); }
+    openPanel('🗺️ 전체 지도', items, '어디에 어떤 종목이 있는지 한눈에! 누르면 그 장소로 순간이동해요 (M 키)'); }
   function interact(s) { if (!s) return; O.me.path = []; O.me.pend = null; Snd.tone(880, .06, 'square', .06);
     if (s.kind === 'game') { if (O.onGame) O.onGame(s.gid); } else if (s.kind === 'shop') { if (O.onShop) O.onShop(); } else if (s.kind === 'rank') { if (O.onRank) O.onRank(); } else if (s.kind === 'elev') openElev(); else if (s.kind === 'npc') openDlg(s.npc); }
   function spotAt(m, x, y) { let best = null, bd = 1e9; for (const s of m.spots) { if (s.kind === 'npc') { if (Math.abs(x - s.x) < 26 && y > s.y - 66 && y < s.y + 10) return s; continue; } const d = Math.hypot(x - s.x, (y - s.y) * 1.3), r = s.kind === 'game' ? 62 : 50; if (d < r && d < bd) { bd = d; best = s; } if (s.kind === 'game' && Math.abs(x - s.x) < 60 && y > s.y - 120 && y < s.y) { if (bd > 1) { best = s; bd = 1; } } } return best; }
@@ -2298,8 +2320,7 @@ const Office = (() => {
   function bind(cv) { mkDlg(cv.parentNode); const toV = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * OW, (e.clientY - r.top) / r.height * OH]; };
     cv.addEventListener('pointerdown', e => { e.preventDefault(); Snd.init(); if (e.pointerType === 'touch') O.touch = true; const [vx, vy] = toV(e);
       if (O.touch && Math.hypot(vx - JX, vy - JY) < JR + 26) { O.joy = { id: e.pointerId, v: [0, 0] }; try { cv.setPointerCapture(e.pointerId); } catch (er) {} joyMove(vx, vy); return; }
-      if (O.dlg) { closeDlg(); return; } const mr = O.miniR; if (mr && vx > mr[0] && vx < mr[0] + mr[2] && vy > mr[1] && vy < mr[1] + mr[3]) { openTravel(); return; }
-      tap(vx / Z + O.cam.x, vy / Z + O.cam.y); });
+      if (O.dlg) { closeDlg(); return; }       tap(vx / Z + O.cam.x, vy / Z + O.cam.y); });
     cv.addEventListener('pointermove', e => { if (O.joy && e.pointerId === O.joy.id) { const [vx, vy] = toV(e); joyMove(vx, vy); } });
     const up = e => { if (O.joy && e.pointerId === O.joy.id) O.joy = null; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); }
   function joyMove(vx, vy) { const dx = vx - JX, dy = vy - JY, d = Math.hypot(dx, dy), k = Math.min(1, d / JR); O.joy.v = d > 6 ? [dx / d * k, dy / d * k] : [0, 0]; if (d > 6) { O.me.path = []; O.me.pend = null; } }
@@ -2377,8 +2398,10 @@ const Office = (() => {
     if (m.pixel) { const A = PX.A, c = document.createElement('canvas'); c.width = bgc.width; c.height = bgc.height; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(bgc, 0, 0); for (const ob of m.objs) x.drawImage(PX.objCanvas(ob), ob.tx * A, (ob.ty - ob.up) * A); src = c; }
     let cur = src; while (cur.width > TW * 2.2) { const c = document.createElement('canvas'); c.width = Math.ceil(cur.width / 2); c.height = Math.ceil(cur.height / 2); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(cur, 0, 0, c.width, c.height); cur = c; }
     const c = document.createElement('canvas'); c.width = TW * 2; c.height = TH * 2; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(cur, 0, 0, c.width, c.height); return miniC[key] = c; }
-  function drawMini(g, m, t, sc) { const MW = 186, MH = 124, s = Math.min(MW / m.w, MH / m.h), w = Math.round(m.w * s), h = Math.round(m.h * s), x0 = OW - w - 14, y0 = 52 + 22;
-    const tc = thumb(m, sc, w, h); O.miniR = [x0 - 3, y0 - 25, w + 6, h + 28];
+  function drawMini(g, m, t, sc) { const MW = 186, MH = 124, s = Math.min(MW / m.w, MH / m.h), w = Math.round(m.w * s), h = Math.round(m.h * s), x0 = OW - w - 14, y0 = OH - h - 14;
+    const tc = thumb(m, sc, w, h); O.miniR = [x0 - 3, y0 - 25, w + 6, h + 28]; const R2 = O.miniR, hit = (x, y, ww, hh) => x < R2[0] + R2[2] + 20 && x + ww > R2[0] - 20 && y < R2[1] + R2[3] + 20 && y + hh > R2[1] - 20;
+    let fade = hit((O.me.x - O.cam.x) * Z - 30, (O.me.y - O.cam.y) * Z - 70, 60, 80); for (const p of m.portals) if (hit((p.x - O.cam.x) * Z, (p.y - O.cam.y) * Z, p.w * Z, p.h * Z)) fade = true; for (const n of m.npcs) if (hit((n.x - O.cam.x) * Z - 20, (n.y - O.cam.y) * Z - 60, 40, 60)) fade = true;
+    O.miniA = (O.miniA == null ? 1 : O.miniA) + ((fade ? .28 : 1) - (O.miniA == null ? 1 : O.miniA)) * .15; g.save(); g.globalAlpha = O.miniA;
     g.fillStyle = '#2a2233'; g.fillRect(x0 - 3, y0 - 25, w + 6, h + 28); g.fillStyle = '#3a4266'; g.fillRect(x0, y0 - 22, w, 20); World.T2(g, '🗺️ ' + m.short, x0 + 6, y0 - 12, 12, '#fff', 'left'); World.T2(g, 'M 전체지도', x0 + w - 6, y0 - 12, 10, '#ffd23f', 'right');
     g.drawImage(tc, x0, y0, w, h); g.fillStyle = 'rgba(20,24,48,.12)'; g.fillRect(x0, y0, w, h);
     g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 1.5; g.setLineDash([4, 3]); g.strokeRect(x0 + clamp(O.cam.x * s, 0, w), y0 + clamp(O.cam.y * s, 0, h), Math.min(w, VW * s), Math.min(h, VH * s)); g.setLineDash([]);
@@ -2388,7 +2411,7 @@ const Office = (() => {
       else { g.fillStyle = '#2a2233'; g.fillRect(px - 5, py - 5, 10, 10); g.fillStyle = sp.kind === 'shop' ? '#ffb020' : sp.kind === 'rank' ? '#ff5a9c' : '#5a8ad8'; g.fillRect(px - 4, py - 4, 8, 8); } }
     for (const id in O.others) { const p = O.others[id]; if (p.m !== m.id) continue; const px = x0 + p.x * s, py = y0 + p.y * s; g.fillStyle = '#2a2233'; g.beginPath(); g.arc(px, py, 4, 0, 7); g.fill(); g.fillStyle = '#7fd3ff'; g.beginPath(); g.arc(px, py, 3, 0, 7); g.fill(); }
     const mx = x0 + O.me.x * s, my = y0 + O.me.y * s, pu = (t * 1.6) % 1; g.strokeStyle = `rgba(255,210,63,${1 - pu})`; g.lineWidth = 2; g.beginPath(); g.arc(mx, my, 4 + pu * 9, 0, 7); g.stroke();
-    g.fillStyle = '#2a2233'; g.beginPath(); g.arc(mx, my, 5.5, 0, 7); g.fill(); g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(mx, my, 4.2, 0, 7); g.fill(); }
+    g.fillStyle = '#2a2233'; g.beginPath(); g.arc(mx, my, 5.5, 0, 7); g.fill(); g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(mx, my, 4.2, 0, 7); g.fill(); g.restore(); }
   function draw(g, t) { const cwid = g.canvas.clientWidth; setZ(cwid && cwid < 600 ? 1.05 : .76); const m = MP(), P = PX.P, sc = g.getTransform().a > 1.25 ? 2 : 1, bgc = World.bg(m.id, sc);
     let cx, cy; if (m.pixel) { cx = Math.round(O.cam.x / P) * P; cy = Math.round(O.cam.y / P) * P; } else { cx = Math.round(O.cam.x * sc) / sc; cy = Math.round(O.cam.y * sc) / sc; }
     g.fillStyle = m.pixel ? '#262b45' : '#cfe3f7'; g.fillRect(0, 0, OW, OH);
@@ -2408,7 +2431,6 @@ const Office = (() => {
     if (m.labels) for (const L of m.labels) if (inV(L.x, L.y)) pxSign(g, L.x, L.y, L.text, L.col, L.size);
     for (const s of vis) if (s.kind !== 'npc') spotLabel(g, s, t, s === O.near);
     g.restore();
-    drawMini(g, m, t, sc);
     /* HUD */ const r = roomOf(m, O.me.x, O.me.y), place = '📍 ' + m.short + (r && r.name !== m.short && r.name !== '복도' && !m.out ? ' · ' + r.name : r && m.out && r.name !== m.short ? ' · ' + r.name : '');
     const box = (x, y, w, h, bg) => { g.fillStyle = '#2a2233'; g.fillRect(x - 2, y - 2, w + 4, h + 4); g.fillStyle = bg; g.fillRect(x, y, w, h); g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(x, y, w, 2); };
     g.font = `16px ${FONT}`; const pw = g.measureText(place).width + 24; box(12, 12, pw, 30, '#2f4a8a'); World.T2(g, place, 12 + pw / 2, 28, 16, '#fff');
