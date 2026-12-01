@@ -2019,20 +2019,20 @@ const PX = (() => {
     fill(m, 20, 8, 2, 2, 'D');                                                 // 대회의실 문
     box(m, 1, 16, 16, 7, 'G'); box(m, 1, 25, 16, 7, 'Y');                      // 체육과 · 민생예산
     box(m, 25, 25, 16, 7, 'B');                                                // 기업일자리
-    fill(m, 24, 14, 18, 11, '#'); fill(m, 25, 16, 16, 7, ' ');                 // 홍보담당관 (별도 공간)
+    box(m, 25, 16, 16, 7, 'g');                                                // 홍보담당관 (문으로 들어가면 상세 사무실)
     fill(m, 18, 10, 6, 23, '.'); fill(m, 17, 33, 8, 1, '#');                   // 복도
     fill(m, 17, 19, 1, 2, '.'); fill(m, 17, 28, 1, 2, '.'); fill(m, 24, 28, 1, 2, '.'); fill(m, 24, 18, 1, 2, 'D');
     fill(m, 37, 10, 4, 4, 'S'); fill(m, 3, 9, 2, 1, 'E');
     build(m);
+    m.solids.push([25 * TS, 16 * TS, 16 * TS, 7 * TS]);
     room(m, '대회의실', 12, 2, 18, 6); room(m, '복도', 1, 10, 40, 4); room(m, '복도', 18, 14, 6, 19); room(m, '체육과', 1, 16, 16, 7); room(m, '민생예산', 1, 25, 16, 7); room(m, '기업일자리', 25, 25, 16, 7);
     m.decals.push(DEC.window(13, 1, 2), DEC.window(27, 1, 2), DEC.sign(17, 1, 8, '#2f5aa8'), DEC.window(13, 9, 2), DEC.window(27, 9, 2), DEC.note(30, 9, 3), DEC.clock(35, 9),
       DEC.window(2, 15, 2), DEC.window(14, 15, 2), DEC.sign(6, 15, 5, '#2fbf71'), DEC.window(2, 24, 2), DEC.window(14, 24, 2), DEC.sign(6, 24, 5, '#e0902a'), DEC.window(26, 24, 2), DEC.window(38, 24, 2), DEC.sign(30, 24, 5, '#8a5ac0'));
-    m.decals.push(g => { const x = 25 * A, y = 16 * A, w = 16 * A, h = 7 * A; R(g, x, y, w, h, '#2f3550'); for (let i = 0; i < 16; i++) for (let j = 0; j < 7; j++) if ((i + j) % 2) R(g, x + i * A, y + j * A, A, A, '#333a58');
-      R(g, x + A, y + A, 14 * A, 5 * A, '#3a4266'); R(g, x + A + 2, y + A + 2, 14 * A - 4, 5 * A - 4, '#2f7bff'); R(g, x + A + 4, y + A + 4, 14 * A - 8, 2, '#5aa0ff'); });
+    m.decals.push(DEC.window(26, 15, 2), DEC.window(38, 15, 2), DEC.sign(30, 15, 6, '#2f7bff'));
     label(m, 21 * TS, 1.5 * TS, '2027 경기도체육대회 대회의실', '#2f5aa8', 14);
     label(m, 8.5 * TS, 15.5 * TS, '체육과', '#2fbf71'); label(m, 8.5 * TS, 24.5 * TS, '민생예산', '#e0902a'); label(m, 32.5 * TS, 24.5 * TS, '기업일자리', '#8a5ac0');
-    label(m, 33 * TS, 18.8 * TS, '📢 홍보담당관', '#2f7bff', 19); label(m, 33 * TS, 20.2 * TS, '◀ 문으로 들어가요', '#5a6aa8', 12);
-    label(m, 39 * TS, 9.4 * TS, '▼ 2층', '#ff7a3d', 12); label(m, 4 * TS, 8.6 * TS, '🛗 엘리베이터', '#5a6478', 11);
+    label(m, 33 * TS, 15.5 * TS, '📢 홍보담당관', '#2f7bff'); label(m, 26.6 * TS, 17.2 * TS, '◀ 문으로 들어가요', '#5a6aa8', 11);
+    label(m, 39 * TS, 9.4 * TS, '🪜 계단 · 층 이동', '#ff7a3d', 12); label(m, 4 * TS, 8.6 * TS, '🛗 엘리베이터', '#5a6478', 11);
     /* 홀 */ obj(m, 7, 10, 2, 1, 2, PROP.vending); obj(m, 9, 10, 2, 1, 2, PROP.vending); obj(m, 11, 10, 1, 1, 1, PROP.cooler); obj(m, 12, 12, 3, 1, 0, PROP.sofa('#7ec98a'));
     obj(m, 16, 10, 1, 1, 1, PROP.plant); obj(m, 25, 10, 1, 1, 1, PROP.plant); obj(m, 27, 12, 3, 1, 0, PROP.sofa('#7aa8e8')); obj(m, 35, 10, 1, 1, 1, PROP.plant); obj(m, 1, 13, 1, 1, 1, PROP.plant);
     /* 대회의실 */ obj(m, 12, 2, 1, 1, 1, PROP.speaker); obj(m, 29, 2, 1, 1, 1, PROP.speaker); obj(m, 12, 4, 2, 1, 0, PROP.table('#c9d4e2')); obj(m, 12, 6, 2, 1, 0, PROP.table('#c9d4e2')); obj(m, 28, 4, 2, 1, 0, PROP.table('#c9d4e2')); obj(m, 28, 6, 2, 1, 0, PROP.table('#c9d4e2'));
@@ -2044,11 +2044,12 @@ const PX = (() => {
     /* 민생예산 */ obj(m, 1, 26, 6, 3, 1, cubicle(3, '#b8893a', '#ffd27a'), { box: [0, 0, 6, 3] }); obj(m, 8, 26, 4, 3, 1, cubicle(2, '#b8893a', '#ffd27a'), { box: [0, 0, 4, 3] });
     obj(m, 13, 25, 1, 1, 1, PROP.cabinet); obj(m, 14, 25, 1, 1, 1, PROP.cabinet); obj(m, 15, 25, 1, 1, 1, PROP.printer); obj(m, 15, 31, 1, 1, 0, PROP.piggy); obj(m, 1, 31, 1, 1, 1, PROP.plant);
     npc(m, 8, 30, { name: '민생예산 주무관', gid: 'badminton', look: { hair: '#1a1a22', shirt: '#e0902a', long: true }, say: '예산서 보다가 머리 식히러… 배드민턴 한판 어때요? 🏸' });
+    /* 홍보담당관 (밖에서 보이는 모습) */ obj(m, 28, 17, 4, 4, 1, cubicleV(2, '#3a6fc8', '#8fd3ff'), { box: [0, 0, 4, 4] }); obj(m, 35, 17, 4, 4, 1, cubicleV(2, '#d0508a', '#ff9ac0'), { box: [0, 0, 4, 4] }); obj(m, 40, 22, 1, 1, 1, PROP.plant);
     /* 기업일자리 */ obj(m, 25, 26, 6, 3, 1, cubicle(3, '#7a5ab0', '#c9a8ff'), { box: [0, 0, 6, 3] }); obj(m, 32, 26, 4, 3, 1, cubicle(2, '#7a5ab0', '#c9a8ff'), { box: [0, 0, 4, 3] });
     obj(m, 38, 25, 1, 1, 1, PROP.target); obj(m, 40, 25, 1, 1, 1, PROP.target); obj(m, 38, 30, 2, 1, 1, PROP.board); obj(m, 25, 31, 1, 1, 1, PROP.plant);
     npc(m, 33, 30, { name: '기업일자리 주무관', gid: 'shooting', look: { hair: '#3a2a20', shirt: '#8a5ac0', tie: '#ffcc33' }, say: '목표는 취업률 100%! 과녁도 정조준해 볼까요? 🎯' });
     npc(m, 20, 15, { name: '복도 지나가던 주무관', look: { hair: '#5a3a2a', shirt: '#6a7a99' }, lines: ['홍보담당관은 오른쪽 파란 문이에요 👉', '엘리베이터는 홀 왼쪽에 있어요 🛗', '오늘 점심 뭐 먹지… 🍚'] });
-    portal(m, 37, 10, 4, 4, 'f2', 31 * TS, 12 * TS); portal(m, 24, 18, 1, 2, 'hongbo', 23 * TS, 15.8 * TS);
+    portal(m, 37, 10, 4, 4, 'floors', 0, 0); portal(m, 24, 18, 1, 2, 'hongbo', 23 * TS, 15.8 * TS);
     m.spots.push({ kind: 'elev', x: 4 * TS, y: 10.5 * TS, map: 'f3' });
     m.elevAt = [4 * TS, 11.4 * TS]; m.stairsAt = [36 * TS, 12 * TS]; m.spawn = m.elevAt; }
 
@@ -2074,7 +2075,7 @@ const PX = (() => {
     /* 기자 소파석 */ obj(m, 10, 12, 1, 3, 0, PROP.sofaV('#2b2b33', -1)); obj(m, 11, 12, 3, 3, 0, PROP.table('#4a3c30')); obj(m, 14, 12, 1, 3, 0, PROP.sofaV('#2b2b33', 1)); obj(m, 8, 16, 1, 1, 1, PROP.plant); obj(m, 19, 16, 1, 1, 1, PROP.plant);
     /* 탕비실 (벽쪽 간식 테이블) */ obj(m, 31, 16, 1, 1, 1, PROP.cooler); obj(m, 32, 16, 4, 1, 1, PROP.snack); obj(m, 36, 16, 2, 1, 1, PROP.coffee); obj(m, 38, 16, 1, 1, 1, PROP.plant);
     /* 방송실 */ obj(m, 2, 6, 4, 1, 2, PROP.greenscreen); obj(m, 1, 9, 3, 1, 1, PROP.console); obj(m, 5, 8, 1, 1, 1, PROP.tripod); obj(m, 2, 8, 1, 1, 1, PROP.mic); obj(m, 6, 11, 1, 1, 1, PROP.lamp);
-    npc(m, 4, 11, { name: '방송실 PD', look: { hair: '#2a2a2a', shirt: '#3b3f4c', long: true }, lines: ['쉿! 지금 ON AIR 🔴', '오산시 유튜브 구독·좋아요 부탁해요 📺', '녹화 끝나면 같이 체육대회 나가요!'] });
+    npc(m, 4, 11, { name: '안승민 주무관', look: { hair: '#2a2a2a', shirt: '#3b3f4c', long: true }, lines: ['쉿! 지금 ON AIR 🔴', '오산시 유튜브 구독·좋아요 부탁해요 📺', '녹화 끝나면 같이 체육대회 나가요!'] });
     m.anim.push((g, t) => { const on = Math.sin(t * 4) > -.3, x = 4 * TS, y = 5.55 * TS; g.fillStyle = on ? '#ff2d3c' : '#5a1a22'; g.fillRect(x - 30, y - 8, 60, 16); g.fillStyle = '#2a1020'; g.fillRect(x - 30, y - 8, 60, 2); World.T2(g, 'ON AIR', x, y + 1, 11, on ? '#fff' : '#a05060'); });
     portal(m, 22, 17, 2, 2, 'f3', 22 * TS, 19 * TS);
     m.spawn = [23 * TS, 15.8 * TS]; }
@@ -2105,7 +2106,7 @@ const PX = (() => {
     box(m, 1, 2, 28, 15, '.'); fill(m, 14, 9, 2, 8, 'R'); fill(m, 14, 17, 2, 1, 'D'); fill(m, 24, 2, 4, 3, 'U'); fill(m, 7, 1, 2, 1, 'E');
     build(m); room(m, '로비', 1, 2, 28, 15);
     m.decals.push(DEC.window(21, 1, 2), g => { const x = 10 * A, y = 1 * A; R(g, x, y - 12, 10 * A, A + 10, '#2a2233'); R(g, x + 3, y - 9, 10 * A - 6, A + 4, '#0d1424'); }, DEC.rug(11, 7, 8, 2, '#8fb8f0'));
-    label(m, 15 * TS, 2.9 * TS, '🏆 전광판 (랭킹)', '#ff5a9c', 12); label(m, 8 * TS, 0.6 * TS, '🛗 엘리베이터', '#5a6478', 11); label(m, 26 * TS, 5.4 * TS, '▲ 2층', '#2fbf71', 12); label(m, 4 * TS, 6.8 * TS, '🏪 매점', '#ff7a3d', 15); label(m, 15 * TS, 17.4 * TS, '▼ 앞마당', '#ff7a3d', 12);
+    label(m, 15 * TS, 2.9 * TS, '🏆 전광판 (랭킹)', '#ff5a9c', 12); label(m, 8 * TS, 0.6 * TS, '🛗 엘리베이터', '#5a6478', 11); label(m, 26 * TS, 5.4 * TS, '🪜 계단 · 층 이동', '#2fbf71', 12); label(m, 4 * TS, 6.8 * TS, '🏪 매점', '#ff7a3d', 15); label(m, 15 * TS, 17.4 * TS, '▼ 앞마당', '#ff7a3d', 12);
     let rkT = -9, rkMsg = ''; m.anim.push((g, t) => { if (t - rkT > 3) { rkT = t; let tl = []; try { tl = Rank.totalList().slice(0, 3); } catch (e) {} rkMsg = tl.length ? '🏆 ' + tl.map((r, i) => `${i + 1}위 ${Rank.name(r.id)} ${r.pts}점`).join('   ') + '     ' : '🏆 명예의 전당 · 눌러서 랭킹 보기     '; }
       const x0 = 10 * TS + 6, y0 = TS - 18, w0 = 10 * TS - 12; g.save(); g.beginPath(); g.rect(x0, y0, w0, 40); g.clip(); g.font = `20px ${FONT}`; const w = g.measureText(rkMsg).width, off = (t * 60) % w; g.fillStyle = '#ffcc33'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(rkMsg, x0 - off, y0 + 20); g.fillText(rkMsg, x0 - off + w, y0 + 20); g.restore(); });
     obj(m, 1, 2, 3, 1, 1, PROP.shelf); obj(m, 5, 2, 2, 1, 1, PROP.shelf); obj(m, 1, 5, 6, 1, 1, PROP.counter);
@@ -2115,7 +2116,7 @@ const PX = (() => {
     obj(m, 21, 9, 4, 1, 0, PROP.sofa('#5ab0ff')); obj(m, 21, 13, 4, 1, 0, PROP.sofa('#ff8fb3')); obj(m, 22, 11, 2, 1, 0, PROP.table('#fff'));
     for (const [x, y] of [[1, 15], [28, 15], [12, 15], [17, 15], [28, 7], [1, 9]]) obj(m, x, y, 1, 1, 1, PROP.plant);
     m.spots.push({ kind: 'rank', x: 15 * TS, y: 2.6 * TS, map: 'f1' }, { kind: 'elev', x: 8 * TS, y: 2.5 * TS, map: 'f1' });
-    portal(m, 14, 17, 2, 1, 'yard', 18 * TS, 7.8 * TS); portal(m, 24, 2, 4, 3, 'f2', 31 * TS, 12 * TS);
+    portal(m, 14, 17, 2, 1, 'yard', 18 * TS, 7.8 * TS); portal(m, 24, 2, 4, 3, 'floors', 0, 0);
     m.elevAt = [8 * TS, 3.4 * TS]; m.shopAt = [3.5 * TS, 6.7 * TS]; m.spawn = [15 * TS, 15.3 * TS]; }
 
   /* ===================== 2층 ===================== */
@@ -2124,14 +2125,14 @@ const PX = (() => {
     box(m, 1, 16, 16, 7, 'B'); box(m, 1, 25, 16, 7, 'G'); box(m, 25, 16, 16, 7, 'w'); box(m, 25, 25, 16, 7, 'g');
     fill(m, 18, 10, 6, 23, '.'); fill(m, 17, 33, 8, 1, '#');
     fill(m, 17, 19, 1, 2, '.'); fill(m, 17, 28, 1, 2, '.'); fill(m, 24, 19, 1, 2, '.'); fill(m, 24, 28, 1, 2, '.');
-    fill(m, 32, 10, 4, 4, 'U'); fill(m, 37, 10, 4, 4, 'S'); fill(m, 3, 9, 2, 1, 'E');
+    fill(m, 33, 10, 8, 4, 'U'); fill(m, 3, 9, 2, 1, 'E');
     build(m);
     room(m, '시장실', 12, 2, 18, 6); room(m, '복도', 1, 10, 40, 4); room(m, '복도', 18, 14, 6, 19); room(m, '부시장실', 1, 16, 16, 7); room(m, '휴게실', 1, 25, 16, 7); room(m, '자치행정과', 25, 16, 16, 7); room(m, '소회의실', 25, 25, 16, 7);
     m.decals.push(DEC.window(13, 1, 2), DEC.window(27, 1, 2), DEC.sign(16, 1, 10, '#c0504d'), DEC.window(13, 9, 2), DEC.window(26, 9, 2), DEC.note(7, 9, 3), DEC.clock(29, 9),
       DEC.window(2, 15, 2), DEC.window(14, 15, 2), DEC.sign(6, 15, 5, '#4d6fc0'), DEC.window(2, 24, 2), DEC.window(14, 24, 2), DEC.sign(6, 24, 5, '#5aa86a'), DEC.window(26, 15, 2), DEC.window(38, 15, 2), DEC.sign(30, 15, 5, '#2fbf71'), DEC.window(26, 24, 2), DEC.window(38, 24, 2), DEC.sign(30, 24, 5, '#8a7ac0'),
       g => { const x = 26 * A, y = 21 * A; R(g, x, y, 14 * A, A + 4, '#d9a066'); R(g, x, y, 14 * A, 2, '#f0c08a'); for (let i = 0; i < 14; i++) R(g, x + i * A + 15, y, 1, A + 4, '#c48c52'); for (let i = 0; i < 3; i++) R(g, x + 14 * A - 12 + (i % 2) * 4, y + 4 + i * 4, 3, 3, '#fff'); });
     label(m, 21 * TS, 1.5 * TS, '시장실 · 시민이 행복한 오산', '#c0504d', 13); label(m, 8.5 * TS, 15.5 * TS, '부시장실', '#4d6fc0'); label(m, 8.5 * TS, 24.5 * TS, '휴게실', '#5aa86a'); label(m, 32.5 * TS, 15.5 * TS, '자치행정과', '#2fbf71'); label(m, 32.5 * TS, 24.5 * TS, '소회의실', '#8a7ac0');
-    label(m, 34 * TS, 9.4 * TS, '▲ 3층', '#2fbf71', 12); label(m, 39 * TS, 9.4 * TS, '▼ 1층', '#ff7a3d', 12); label(m, 4 * TS, 8.6 * TS, '🛗 엘리베이터', '#5a6478', 11);
+    label(m, 37 * TS, 9.4 * TS, '🪜 계단 · 층 이동', '#2fbf71', 12); label(m, 4 * TS, 8.6 * TS, '🛗 엘리베이터', '#5a6478', 11);
     /* 홀 */ obj(m, 7, 10, 2, 1, 2, PROP.vending); obj(m, 9, 10, 1, 1, 1, PROP.cooler); obj(m, 11, 12, 3, 1, 0, PROP.sofa('#7ec98a')); obj(m, 16, 10, 1, 1, 1, PROP.plant); obj(m, 25, 10, 1, 1, 1, PROP.plant); obj(m, 27, 12, 3, 1, 0, PROP.sofa('#7aa8e8')); obj(m, 1, 13, 1, 1, 1, PROP.plant);
     /* 시장실 */ obj(m, 18, 3, 6, 1, 1, PROP.bigdesk); obj(m, 13, 2, 1, 1, 2, PROP.flag('#2f7bff')); obj(m, 28, 2, 1, 1, 2, PROP.flag('#ff4d4d')); obj(m, 12, 6, 3, 1, 0, PROP.sofa('#8a5a3a')); obj(m, 27, 6, 3, 1, 0, PROP.sofa('#8a5a3a')); obj(m, 29, 4, 1, 1, 1, PROP.plant); obj(m, 12, 4, 1, 1, 1, PROP.shelf);
     npc(m, 21, 5, { name: '시장실 비서관', gid: 'alkkagi', look: { hair: '#1a1a22', shirt: '#3d4256', tie: '#c0504d' }, say: '쉬는 시간엔 알까기 한판이죠! ⚫⚪ 연승 도전해 볼래요?' });
@@ -2142,7 +2143,7 @@ const PX = (() => {
     /* 휴게실 */ obj(m, 2, 26, 4, 1, 0, PROP.sofa('#ffb35a')); obj(m, 3, 28, 2, 1, 0, PROP.table('#fff')); obj(m, 9, 25, 2, 1, 2, PROP.vending); obj(m, 11, 25, 1, 1, 1, PROP.cooler); obj(m, 12, 29, 4, 1, 0, PROP.sofa('#7ec98a')); obj(m, 1, 31, 1, 1, 1, PROP.plant); obj(m, 16, 31, 1, 1, 1, PROP.plant);
     npc(m, 7, 30, { name: '쉬는 중인 주무관', look: { hair: '#3a2a20', shirt: '#ffb35a' }, lines: ['커피 한 잔의 여유~ ☕', '자판기 오른쪽 버튼이 잘 나와요', '오늘도 수고 많으셨어요! 🙌'] });
     /* 소회의실 */ obj(m, 28, 27, 8, 2, 0, PROP.table('#e8ecf2')); obj(m, 38, 25, 2, 1, 1, PROP.board); obj(m, 25, 31, 1, 1, 1, PROP.plant); obj(m, 40, 31, 1, 1, 1, PROP.plant);
-    portal(m, 32, 10, 4, 4, 'f3', 36 * TS, 12 * TS); portal(m, 37, 10, 4, 4, 'f1', 23 * TS, 3.6 * TS);
+    portal(m, 33, 10, 8, 4, 'floors', 0, 0);
     m.spots.push({ kind: 'elev', x: 4 * TS, y: 10.5 * TS, map: 'f2' });
     m.elevAt = [4 * TS, 11.4 * TS]; m.spawn = m.elevAt; }
 
@@ -2261,7 +2262,7 @@ const Office = (() => {
     if (isMe) { const m = MP(), dx = p.x - from.x || from.dir || 1, dy = p.y - from.y, d = Math.hypot(dx, dy) || 1; let k = 70; while (k > 0 && !los(m, p.x, p.y, p.x + dx / d * k, p.y + dy / d * k * .45)) k -= 10;
       p.path = k > 0 ? [[p.x + dx / d * k, p.y + dy / d * k * .45]] : []; p.knock = .35; } }
   /* ---- moving between places ---- */
-  function go(id, x, y, quiet) { const m = World.maps[id]; if (!m) return; closePanel(); closeDlg(); const [fx, fy] = free(m, x, y); O.map = id; Object.assign(O.me, { x: fx, y: fy, tx: fx, ty: fy, path: [], pend: null }); O.held = {}; O.joy && (O.joy.v = [0, 0]);
+  function go(id, x, y, quiet) { const m = World.maps[id]; if (!m) return; closePanel(); closeDlg(); const [fx, fy] = free(m, x, y); O.map = id; Object.assign(O.me, { x: fx, y: fy, tx: fx, ty: fy, path: [], pend: null }); O.held = {}; O.joy && (O.joy.v = [0, 0]); O.onStairs = true;
     O.fade = 1; O.pcool = .5; snapCam(); countHere(); push(); if (!quiet) { Snd.tone(520, .07, 'sine', .08); Snd.tone(780, .1, 'sine', .08, null, .08); } O.placeT = 2.2; }
   function elevSpawn(id) { const m = World.maps[id]; return m.elevAt ? m.elevAt.slice() : id === 'f1' ? [195, 175] : [425, 470]; }
   /* ---- panel (엘리베이터 · 바로가기) ---- */
@@ -2271,7 +2272,7 @@ const Office = (() => {
     const L = ov.querySelector('.wlist'); items.forEach((it, i) => { if (it.head) { const h = document.createElement('div'); h.className = 'whead'; h.textContent = it.label; L.appendChild(h); return; } const b = document.createElement('button'); b.className = 'witem' + (it.on ? ' on' : ''); b.innerHTML = `<b></b><span></span>`; b.querySelector('b').textContent = it.label; b.querySelector('span').textContent = it.sub || ''; b.onclick = () => { Snd.init(); it.fn(); }; L.appendChild(b); });
     ov.querySelector('.wx').onclick = closePanel; ov.addEventListener('pointerdown', e => { if (e.target === ov) closePanel(); }); document.body.appendChild(ov); O.panel = items; }
   function openElev() { Snd.tone(1046, .12, 'sine', .08);
-    openPanel('🛗 엘리베이터', [['f1', '1층', '로비 · 매점 · 전광판 · 앞마당 출입구'], ['f2', '2층', '시장실 · 부시장실 · 자치행정과'], ['f3', '3층', '체육과 · 홍보담당관 · 기업일자리 · 민생예산 · 대회의실']].map(([id, l, s]) => ({ label: l + (O.map === id ? ' (지금 여기)' : ''), sub: s, on: O.map === id, fn: () => { if (O.map === id) return closePanel(); Snd.tone(784, .1, 'sine', .08); go(id, ...elevSpawn(id)); } })), '숫자키 1 · 2 · 3 으로도 골라요'); }
+    openPanel('🛗 층 이동', [['f1', '1층', '로비 · 매점 · 전광판'], ['f2', '2층', '시장실 · 부시장실 · 자치행정과'], ['f3', '3층', '체육과 · 민생예산 · 기업일자리 · 대회의실'], ['hongbo', '3층 홍보담당관', '언론홍보팀 · 뉴미디어 · 기획홍보팀 · 방송실'], ['yard', '🌳 밖으로 (앞마당)', '오산천 · 운동장 가는 길']].map(([id, l, s]) => ({ label: l + (O.map === id ? ' (지금 여기)' : ''), sub: s, on: O.map === id, fn: () => { if (O.map === id) return closePanel(); Snd.tone(784, .1, 'sine', .08); go(id, ...(World.maps[id].elevAt || World.maps[id].spawn)); } })), '가고 싶은 곳을 누르세요 · 숫자키 1~5'); }
   function openTravel() { const items = [];
     for (const id of World.ORDER) { const m = World.maps[id]; if (!m) continue; const sp = m.spots.filter(x => x.gid); const extra = [];
       if (id === 'f1') extra.push({ label: '🏪 매점 (상점) · 📺 전광판', sub: '로비', fn: () => go('f1', ...m.shopAt) });
@@ -2345,7 +2346,8 @@ const Office = (() => {
     me.knock = Math.max(0, (me.knock || 0) - dt); me.tx = me.x; me.ty = me.y;
     if (moved) { me.walk += dt * 12; O.lastPush -= dt; if (O.lastPush <= 0) { O.lastPush = .15; push(); } O.moving = true; } else { me.walk = 0; if (O.moving) { O.moving = false; push(); } }
     timers(me, dt);
-    if (O.pcool <= 0) for (const p of m.portals) if (me.x > p.x && me.x < p.x + p.w && me.y > p.y && me.y < p.y + p.h) { go(p.to, p.tx, p.ty); return; }
+    let onSt = false; if (O.pcool <= 0) for (const p of m.portals) if (me.x > p.x && me.x < p.x + p.w && me.y > p.y && me.y < p.y + p.h) { if (p.to === 'floors') { onSt = true; if (!O.onStairs && !O.panel) { O.held = {}; me.path = []; openElev(); } continue; } go(p.to, p.tx, p.ty); return; }
+    O.onStairs = onSt;
     O.near = nearSpot();
     for (const id in O.others) stepOther(O.others[id], dt);
     const [tx, ty] = camT(m, me.x, me.y), k = Math.min(1, dt * 7); O.cam.x += (tx - O.cam.x) * k; O.cam.y += (ty - O.cam.y) * k;
