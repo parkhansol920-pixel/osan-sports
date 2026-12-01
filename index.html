@@ -40,7 +40,7 @@ button{font:inherit;color:inherit}
 #hub>.topline,#hub>#emb,#hub>.officeRow{display:flex}
 #hub>.hero,#hub>#map{display:block}
 #hub>.foot{text-align:center}
-.topline{width:100%;max-width:1120px;display:flex;align-items:center;gap:8px;margin-bottom:10px;flex:none}
+.topline{width:100%;max-width:1300px;display:flex;align-items:center;gap:8px;margin-bottom:10px;flex:none}
 .coinpill{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px 14px 6px 8px;font-weight:900;font-size:18px;box-shadow:0 4px 0 #b9d7ee;color:#a86b00}
 .coinpill i{font-style:normal;font-size:22px}
 .topline .sp{flex:1}
@@ -208,11 +208,11 @@ button{font:inherit;color:inherit}
 @media (max-width:640px){#map{aspect-ratio:760/2550}.node.nbig{width:29%}.node .bst{font-size:10.5px}.node .lbl{margin-top:9px;padding:3px 11px}}
 .hero canvas{touch-action:manipulation;cursor:pointer}
 .tapnote{position:absolute;right:10px;bottom:10px;font-size:12px;background:rgba(255,255,255,.85);border-radius:999px;padding:3px 10px;pointer-events:none}
-.officeRow{width:100%;max-width:1120px;gap:12px;align-items:stretch;flex:none}
+.officeRow{width:100%;max-width:1300px;gap:12px;align-items:stretch;flex:none}
 .officeL{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
 .officeL .hero{max-width:none}
 .emorow{display:flex;gap:6px;justify-content:center;margin-top:10px}
-.chatP{flex:0 0 330px;display:flex;flex-direction:column;background:#fff;border-radius:26px;border:5px solid #fff;box-shadow:0 8px 0 #9cc9ea,0 16px 30px rgba(30,90,160,.25);overflow:hidden;position:relative;max-height:var(--ch,520px)}
+.chatP{flex:0 0 250px;display:flex;flex-direction:column;background:#fff;border-radius:26px;border:5px solid #fff;box-shadow:0 8px 0 #9cc9ea,0 16px 30px rgba(30,90,160,.25);overflow:hidden;position:relative;max-height:var(--ch,520px)}
 .chatH{padding:10px 14px;background:linear-gradient(180deg,#5aa8ff,#2f7bff);color:#fff;font-size:17px;flex:none}
 .chatH span{font-size:13px;opacity:.85;margin-left:4px}
 .chatL{flex:1;min-height:0;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:7px;background:#f3f8ff}
@@ -328,6 +328,14 @@ button{font:inherit;color:inherit}
 .whead{font-size:14px;color:#fff;background:#2a2233;padding:4px 10px;margin-top:6px}
 .wbox{border-radius:0!important;border:4px solid #2a2233!important;box-shadow:0 6px 0 rgba(42,34,51,.5)!important}.witem{border-radius:0!important;border:3px solid #2a2233!important;box-shadow:0 3px 0 #2a2233!important}.wx{border-radius:0!important;border:3px solid #2a2233!important}
 @media (max-width:640px){.npcbox{left:3px;right:3px;bottom:3px;padding:5px 7px;gap:6px;border-width:3px}.npcbox .npf{display:none}.npcbox .nname{font-size:11px;padding:1px 6px;margin-bottom:3px}.npcbox .ntext{font-size:12px;min-height:0;line-height:1.3}.npcbox .nbtns{gap:5px;margin-top:5px;flex-wrap:nowrap}.nbtn{font-size:11px;padding:3px 7px;border-width:2px;box-shadow:0 2px 0 #2a2233}.nbtn .k{display:none}}
+.officeRow .hero{max-width:max(560px,calc((100vh - 190px) * 760 / 540))!important;margin:0 auto;border-radius:4px;border:4px solid #2a2233;box-shadow:0 6px 0 rgba(42,34,51,.35)}
+.officeRow .chatP{border-radius:4px!important;border:4px solid #2a2233!important;box-shadow:0 6px 0 rgba(42,34,51,.35)!important}
+.chatP .chatbar input,#chatIn{border-radius:4px!important}#chatGo{border-radius:4px!important}
+.qbar{display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:center;margin-top:10px}
+.qbar .qt{font-size:13px;color:#fff;background:#2a2233;padding:5px 9px;flex:none}
+.qg{font-family:inherit;font-size:12.5px;border:2px solid #2a2233;background:#fff;color:#1d2a5c;padding:3px 6px;cursor:pointer;box-shadow:0 3px 0 #2a2233;display:flex;align-items:center;gap:4px;white-space:nowrap;flex:none}
+.qg:hover{background:#fff6cf}.qg:active{transform:translateY(2px);box-shadow:0 1px 0 #2a2233}.qg i{font-style:normal}.qg .md{font-size:11px}
+@media (max-width:640px){.qbar{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:6px;-webkit-overflow-scrolling:touch}.qg{font-size:12px;padding:3px 7px}}
 /* splash */
 #splash{position:fixed;inset:0;z-index:70;overflow:hidden;cursor:pointer;transition:opacity .4s;background:linear-gradient(180deg,#5cc6ff,#c8f0ff 70%,#8fdc6a 70%,#6fc94f)}
 #splash.out{opacity:0;pointer-events:none}
@@ -355,6 +363,7 @@ button{font:inherit;color:inherit}
   <div class="topline"><button class="prof" id="profBtn"></button><div class="coinpill"><i>🪙</i><span id="coinT">0</span></div><div class="sp"></div><button class="pbtn" id="travelBtn">🗺️<span class="lb"> 바로가기</span></button><button class="pbtn y" id="shopBtn">🏪 상점</button><button class="pbtn p" id="heroRank">🏆 랭킹</button></div>
   <div class="officeRow">
     <div class="officeL"><div class="hero"><canvas id="heroC" width="980" height="700"></canvas><div class="tapnote">👆 클릭 이동 · ⌨️ 방향키/WASD · Space 시작/🔨 · F 👊 · M 바로가기</div></div>
+      <div class="qbar" id="qbar"></div>
       <div class="emorow"><button class="emo atk" data-atk="hammer" title="뿅망치 (Space)">🔨</button><button class="emo atk" data-atk="punch" title="주먹 (F)">👊</button><span class="esep"></span><button class="emo">👋</button><button class="emo">😆</button><button class="emo">🎉</button><button class="emo">👍</button><button class="emo">❤️</button><button class="emo">😢</button></div></div>
     <div class="chatP"><div class="chatH">💬 시청 대화 <span id="chatCnt"></span></div><div class="chatL" id="chatL"></div><button class="chatNew hidden" id="chatNew">⬇ 새 대화</button>
       <div class="chatbar"><input id="chatIn" maxlength="40" placeholder="메시지 입력 (Enter)" autocomplete="off" enterkeyhint="send"><button id="chatGo" class="pbtn y">보내기</button></div></div>
@@ -2175,7 +2184,7 @@ const PX = (() => {
 
 /* ===== 오산시청 메타버스 (실시간 만남) ===== */
 const Office = (() => {
-  const OW = 760, OH = 540, FW = 13;
+  const OW = 760, OH = 540, FW = 13; let Z = .76, VW = OW / Z, VH = OH / Z; const setZ = z => { Z = z; VW = OW / Z; VH = OH / Z; };
   const O = { onLog: null, logged: {}, me: null, others: {}, db: null, ref: null, on: false, online: 1, toasts: [], off: 0, lastSay: 0, err: '', map: 'yard', cam: { x: 0, y: 0 }, fade: 0, near: null, joy: null, touch: false, held: {}, cool: 0, lastPush: 0, pcool: 0, here: 1 };
   const encEq = () => [Save.eq.color || '', Save.eq.hat || '', Save.eq.face || '', Save.eq.body || '', Save.eq.aura || ''].join('|');
   const decEq = s => { const [color, hat, face, body, aura] = String(s || '').split('|'); const ok = (sl, v) => v && DECO[sl][v] ? v : ''; return { color: color && COLORS[color] ? color : '', hat: ok('hat', hat), face: ok('face', face), body: ok('body', body), aura: ok('aura', aura) }; };
@@ -2312,7 +2321,7 @@ const Office = (() => {
     cv.addEventListener('pointerdown', e => { e.preventDefault(); Snd.init(); if (e.pointerType === 'touch') O.touch = true; const [vx, vy] = toV(e);
       if (O.touch && Math.hypot(vx - JX, vy - JY) < JR + 26) { O.joy = { id: e.pointerId, v: [0, 0] }; try { cv.setPointerCapture(e.pointerId); } catch (er) {} joyMove(vx, vy); return; }
       if (O.dlg) { closeDlg(); return; } const mr = O.miniR; if (mr && vx > mr[0] && vx < mr[0] + mr[2] && vy > mr[1] && vy < mr[1] + mr[3]) { openTravel(); return; }
-      tap(vx + O.cam.x, vy + O.cam.y); });
+      tap(vx / Z + O.cam.x, vy / Z + O.cam.y); });
     cv.addEventListener('pointermove', e => { if (O.joy && e.pointerId === O.joy.id) { const [vx, vy] = toV(e); joyMove(vx, vy); } });
     const up = e => { if (O.joy && e.pointerId === O.joy.id) O.joy = null; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); }
   function joyMove(vx, vy) { const dx = vx - JX, dy = vy - JY, d = Math.hypot(dx, dy), k = Math.min(1, d / JR); O.joy.v = d > 6 ? [dx / d * k, dy / d * k] : [0, 0]; if (d > 6) { O.me.path = []; O.me.pend = null; } }
@@ -2321,7 +2330,7 @@ const Office = (() => {
     else { O.me.path = findPath(m, O.me.x, O.me.y, x, y); O.me.pend = null; if (!O.me.path.length) return; }
     O.click = { x: s ? s.x : x, y: s ? s.y : y, t: .5 }; Snd.tone(660, .04, 'sine', .05); }
   /* ---- update ---- */
-  function snapCam() { const m = MP(); O.cam.x = clamp(O.me.x - OW / 2, 0, Math.max(0, m.w - OW)); O.cam.y = clamp(O.me.y - 30 - OH / 2, 0, Math.max(0, m.h - OH)); }
+  function snapCam() { const m = MP(); O.cam.x = clamp(O.me.x - VW / 2, 0, Math.max(0, m.w - VW)); O.cam.y = clamp(O.me.y - 30 - VH / 2, 0, Math.max(0, m.h - VH)); }
   function timers(p, dt) { if (p.swing) { p.swing.t += dt; if (p.swing.t > .45) p.swing = null; } p.boing = Math.max(0, (p.boing || 0) - dt); p.hitT = Math.max(0, (p.hitT || 0) - dt); p.msgT = Math.max(0, p.msgT - dt); p.emT = Math.max(0, p.emT - dt); p.pop = Math.max(0, p.pop - dt); }
   function stepOther(p, dt) { timers(p, dt); const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy); if (d > 400) { p.x = p.tx; p.y = p.ty; p.walk = 0; return; } const sp = (p.boing > 1.2 ? 420 : 250) * dt;
     if (d > 1) { const k = Math.min(1, sp / d); p.x += dx * k; p.y += dy * k; p.walk += dt * 12; if (Math.abs(dx) > 2) p.dir = dx > 0 ? 1 : -1; } else p.walk = 0; }
@@ -2339,7 +2348,7 @@ const Office = (() => {
     if (O.pcool <= 0) for (const p of m.portals) if (me.x > p.x && me.x < p.x + p.w && me.y > p.y && me.y < p.y + p.h) { go(p.to, p.tx, p.ty); return; }
     O.near = nearSpot();
     for (const id in O.others) stepOther(O.others[id], dt);
-    const tx = clamp(me.x - OW / 2, 0, Math.max(0, m.w - OW)), ty = clamp(me.y - 30 - OH / 2, 0, Math.max(0, m.h - OH)), k = Math.min(1, dt * 7); O.cam.x += (tx - O.cam.x) * k; O.cam.y += (ty - O.cam.y) * k;
+    const tx = clamp(me.x - VW / 2, 0, Math.max(0, m.w - VW)), ty = clamp(me.y - 30 - VH / 2, 0, Math.max(0, m.h - VH)), k = Math.min(1, dt * 7); O.cam.x += (tx - O.cam.x) * k; O.cam.y += (ty - O.cam.y) * k;
     for (const t of O.toasts) t.t += dt; O.toasts = O.toasts.filter(t => t.t < 4.5); }
   /* ---- drawing ---- */
   function roomOf(m, x, y) { let r0 = null; for (const r of m.rooms) if (x >= r.x && x <= r.x + r.w && y >= r.y - 20 && y <= r.y + r.h) { if (!r0 || r.w * r.h < r0.w * r0.h) r0 = r; } return r0; }
@@ -2355,16 +2364,16 @@ const Office = (() => {
       g.font = `15px ${FONT}`; const w = g.measureText(msg).width + 22; g.save(); g.shadowColor = 'rgba(0,0,0,.25)'; g.shadowBlur = 6; g.fillStyle = '#fff'; rr(g, s.x - w / 2, y - 13, w, 26, 13); g.fill(); g.restore();
       g.fillStyle = '#fff'; g.beginPath(); g.moveTo(s.x - 6, y + 12); g.lineTo(s.x, y + 19); g.lineTo(s.x + 6, y + 12); g.fill(); World.T2(g, msg, s.x, y + 1, 15, '#ff5a1f'); } }
   function bubble(g, x, y, txt) { g.font = `18px ${FONT}`; const lines = []; let cur = ''; for (const ch of txt) { if (g.measureText(cur + ch).width > 190) { lines.push(cur); cur = ch; } else cur += ch; } if (cur) lines.push(cur); const L = lines.slice(0, 3);
-    const w = Math.max(...L.map(l => g.measureText(l).width)) + 26, h = L.length * 22 + 14, bx = clamp(x - w / 2, O.cam.x + 6, O.cam.x + OW - w - 6), by = y - h - 14;
+    const w = Math.max(...L.map(l => g.measureText(l).width)) + 26, h = L.length * 22 + 14, bx = clamp(x - w / 2, O.cam.x + 6, O.cam.x + VW - w - 6), by = y - h - 14;
     g.save(); g.shadowColor = 'rgba(0,40,90,.25)'; g.shadowBlur = 8; g.shadowOffsetY = 3; g.fillStyle = '#fff'; g.fillRect(bx, by, w, h); g.restore(); g.fillStyle = '#2a2233'; g.fillRect(bx, by + h - 2, w, 2);
     g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x - 9, by + h - 1); g.lineTo(x, by + h + 12); g.lineTo(x + 9, by + h - 1); g.fill();
     L.forEach((l, i) => txt2(g, l, bx + w / 2, by + 18 + i * 22, 18, '#1d2a5c')); }
   function txt2(g, s, x, y, size, col) { g.font = `${size}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(s, x, y); }
   function person(g, p, isMe, t) { const ch = p.c || curChar(), col = isMe ? undefined : (p.eq || {}).color || '', S = sprite('plain', ch, col); if (!S) return;
     const H = 70, W = H * S.w / S.h, bob = p.walk ? Math.abs(Math.sin(p.walk)) * 5 : Math.sin(t * 2 + p.x) * 1.5, sc = p.pop > 0 ? 1 + Math.sin((1 - p.pop / .6) * Math.PI) * .2 : 1;
-    g.fillStyle = 'rgba(40,20,60,.22)'; g.fillRect(p.x - 18, p.y - 2, 36, 6); g.fillRect(p.x - 14, p.y - 4, 28, 10);
-    if (isMe) { g.fillStyle = '#ffcc1f'; for (const [dx, dy] of [[-22, -4], [18, -4], [-22, 6], [18, 6]]) g.fillRect(p.x + dx, p.y + dy, 4, 4); }
-    const bo = p.boing || 0, sq = bo > 0 ? 1 + Math.sin(bo * 22) * .28 * (bo / 1.6) : 1; g.save(); g.translate(p.x, p.y - bob); g.rotate(p.walk ? Math.sin(p.walk) * .06 : bo > 0 ? Math.sin(bo * 9) * .18 * (bo / 1.6) : 0); g.scale(p.dir * sc / Math.sqrt(sq), sc * sq); const pc = PX.pixChar('plain', ch, isMe ? Save.eq.color || '' : col, isMe ? Save.eq : p.eq || null); if (pc) { const k2 = PX.P; g.imageSmoothingEnabled = false; g.drawImage(pc.c, -pc.ax * k2, -pc.h * k2, pc.w * k2, pc.h * k2); g.imageSmoothingEnabled = true; } else drawChar(g, 'plain', -W / 2, -H, W, H, { S, eq: isMe ? undefined : p.eq || null }); g.restore();
+    g.fillStyle = 'rgba(40,20,60,.2)'; g.beginPath(); g.ellipse(p.x, p.y + 2, 21, 6, 0, 0, 7); g.fill();
+    if (isMe) { g.strokeStyle = 'rgba(255,204,31,.9)'; g.lineWidth = 4; g.beginPath(); g.ellipse(p.x, p.y + 2, 26, 8, 0, 0, 7); g.stroke(); }
+    const bo = p.boing || 0, sq = bo > 0 ? 1 + Math.sin(bo * 22) * .28 * (bo / 1.6) : 1; g.save(); g.translate(p.x, p.y - bob); g.rotate(p.walk ? Math.sin(p.walk) * .06 : bo > 0 ? Math.sin(bo * 9) * .18 * (bo / 1.6) : 0); g.scale(p.dir * sc / Math.sqrt(sq), sc * sq); drawChar(g, 'plain', -W / 2, -H, W, H, { S, eq: isMe ? undefined : p.eq || null }); g.restore();
     const nm = isMe ? (Rank.nick || CHARS[ch].name) : p.n; g.font = `13px ${FONT}`; const nw = g.measureText(nm).width + 14;
     g.fillStyle = isMe ? 'rgba(255,170,0,.92)' : 'rgba(29,42,92,.7)'; g.fillRect(p.x - nw / 2, p.y + 8, nw, 19); txt2(g, nm, p.x, p.y + 18, 13, '#fff');
     if (p.emT > 0) { const k = p.emT > 2.2 ? (2.5 - p.emT) / .3 : 1; g.save(); g.translate(p.x + 22, p.y - H - 6 - (1 - k) * 10); g.scale(k, k); g.font = `30px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.em, 0, 0); g.restore(); }
@@ -2385,26 +2394,32 @@ const Office = (() => {
     g.font = `12px ${FONT}`; const nw = g.measureText(n.name).width + 12; g.fillStyle = 'rgba(42,34,51,.82)'; g.fillRect(n.x - nw / 2, n.y + 6, nw, 17); World.T2(g, n.name, n.x, n.y + 15, 12, '#fff');
     if (near) { const msg = O.touch ? '👆 눌러서 대화' : 'Space · 클릭 ▶ 대화'; g.font = `14px ${FONT}`; const w = g.measureText(msg).width + 18, y = hy - 34; g.fillStyle = '#2a2233'; g.fillRect(n.x - w / 2 - 2, y - 13, w + 4, 26); g.fillStyle = '#fff'; g.fillRect(n.x - w / 2, y - 11, w, 22); World.T2(g, msg, n.x, y, 14, '#ff5a1f'); } }
   const miniC = {};
-  function miniMap(m) { if (miniC[m.id]) return miniC[m.id]; const G = grid(m), c = document.createElement('canvas'); c.width = G.cols; c.height = G.rows; const x = c.getContext('2d');
-    for (let r = 0; r < G.rows; r++) for (let q = 0; q < G.cols; q++) { const b = G.b[r * G.cols + q]; x.fillStyle = b ? 'rgba(60,66,100,.85)' : '#f1f5ff'; x.fillRect(q, r, 1, 1); } return miniC[m.id] = c; }
-  function drawMini(g, m, t) { const mc = miniMap(m), MW = 150, MH = 108, s = Math.min(MW / m.w, MH / m.h), w = Math.round(m.w * s), h = Math.round(m.h * s), x0 = OW - w - 14, y0 = 54;
-    O.miniR = [x0 - 4, y0 - 4, w + 8, h + 26]; g.fillStyle = '#2a2233'; g.fillRect(x0 - 4, y0 - 4, w + 8, h + 26); g.imageSmoothingEnabled = false; g.drawImage(mc, x0, y0, w, h); g.imageSmoothingEnabled = true;
-    for (const p of m.portals) { g.fillStyle = '#2fbf71'; g.fillRect(x0 + p.x * s, y0 + p.y * s, Math.max(3, p.w * s), Math.max(3, p.h * s)); }
-    for (const sp of m.spots) { const gd = sp.gid ? GAMES.find(x => x.id === sp.gid) : null; g.fillStyle = gd ? gd.color : sp.kind === 'npc' ? '#9aa3b2' : '#5a8ad8'; g.fillRect(x0 + sp.x * s - 3, y0 + sp.y * s - 3, 6, 6); }
-    for (const id in O.others) { const p = O.others[id]; if (p.m !== m.id) continue; g.fillStyle = '#fff'; g.fillRect(x0 + p.x * s - 2, y0 + p.y * s - 2, 5, 5); }
-    const bl = Math.sin(t * 8) > 0; g.fillStyle = '#2a2233'; g.fillRect(x0 + O.me.x * s - 4, y0 + O.me.y * s - 4, 8, 8); g.fillStyle = bl ? '#ffd23f' : '#ff7a1a'; g.fillRect(x0 + O.me.x * s - 3, y0 + O.me.y * s - 3, 6, 6);
-    g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 1; g.strokeRect(x0 + O.cam.x * s, y0 + O.cam.y * s, OW * s, OH * s);
-    World.T2(g, '🗺️ ' + m.short + ' · 전체지도 (M)', x0 + w / 2, y0 + h + 11, 11, '#fff'); }
-  function draw(g, t) { const m = MP(), P = PX.P, sc = g.getTransform().a > 1.25 ? 2 : 1, bgc = World.bg(m.id, sc);
+  function thumb(m, sc, TW, TH) { const key = m.id; if (miniC[key]) return miniC[key]; const bgc = World.bg(m.id, sc); let src = bgc;
+    if (m.pixel) { const A = PX.A, c = document.createElement('canvas'); c.width = bgc.width; c.height = bgc.height; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(bgc, 0, 0); for (const ob of m.objs) x.drawImage(PX.objCanvas(ob), ob.tx * A, (ob.ty - ob.up) * A); src = c; }
+    let cur = src; while (cur.width > TW * 2.2) { const c = document.createElement('canvas'); c.width = Math.ceil(cur.width / 2); c.height = Math.ceil(cur.height / 2); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(cur, 0, 0, c.width, c.height); cur = c; }
+    const c = document.createElement('canvas'); c.width = TW * 2; c.height = TH * 2; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(cur, 0, 0, c.width, c.height); return miniC[key] = c; }
+  function drawMini(g, m, t, sc) { const MW = 186, MH = 124, s = Math.min(MW / m.w, MH / m.h), w = Math.round(m.w * s), h = Math.round(m.h * s), x0 = OW - w - 14, y0 = 52 + 22;
+    const tc = thumb(m, sc, w, h); O.miniR = [x0 - 3, y0 - 25, w + 6, h + 28];
+    g.fillStyle = '#2a2233'; g.fillRect(x0 - 3, y0 - 25, w + 6, h + 28); g.fillStyle = '#3a4266'; g.fillRect(x0, y0 - 22, w, 20); World.T2(g, '🗺️ ' + m.short, x0 + 6, y0 - 12, 12, '#fff', 'left'); World.T2(g, 'M 전체지도', x0 + w - 6, y0 - 12, 10, '#ffd23f', 'right');
+    g.drawImage(tc, x0, y0, w, h); g.fillStyle = 'rgba(20,24,48,.12)'; g.fillRect(x0, y0, w, h);
+    g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 1.5; g.setLineDash([4, 3]); g.strokeRect(x0 + clamp(O.cam.x * s, 0, w), y0 + clamp(O.cam.y * s, 0, h), Math.min(w, VW * s), Math.min(h, VH * s)); g.setLineDash([]);
+    for (const p of m.portals) { const px = x0 + (p.x + p.w / 2) * s, py = y0 + (p.y + p.h / 2) * s; g.fillStyle = '#2a2233'; g.fillRect(px - 5, py - 5, 10, 10); g.fillStyle = '#2fbf71'; g.fillRect(px - 4, py - 4, 8, 8); World.T2(g, '⇆', px, py, 8, '#fff'); }
+    for (const sp of m.spots) { const px = x0 + sp.x * s, py = y0 + sp.y * s; if (sp.gid) { g.fillStyle = '#2a2233'; g.beginPath(); g.arc(px, py, 8, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(px, py, 7, 0, 7); g.fill(); g.fillStyle = '#000'; g.font = `9px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(World.GICON[sp.gid] || '★', px, py + .5); }
+      else if (sp.kind === 'npc') { g.fillStyle = '#2a2233'; g.fillRect(px - 3, py - 3, 6, 6); g.fillStyle = '#c9d2e3'; g.fillRect(px - 2, py - 2, 4, 4); }
+      else { g.fillStyle = '#2a2233'; g.fillRect(px - 5, py - 5, 10, 10); g.fillStyle = sp.kind === 'shop' ? '#ffb020' : sp.kind === 'rank' ? '#ff5a9c' : '#5a8ad8'; g.fillRect(px - 4, py - 4, 8, 8); } }
+    for (const id in O.others) { const p = O.others[id]; if (p.m !== m.id) continue; const px = x0 + p.x * s, py = y0 + p.y * s; g.fillStyle = '#2a2233'; g.beginPath(); g.arc(px, py, 4, 0, 7); g.fill(); g.fillStyle = '#7fd3ff'; g.beginPath(); g.arc(px, py, 3, 0, 7); g.fill(); }
+    const mx = x0 + O.me.x * s, my = y0 + O.me.y * s, pu = (t * 1.6) % 1; g.strokeStyle = `rgba(255,210,63,${1 - pu})`; g.lineWidth = 2; g.beginPath(); g.arc(mx, my, 4 + pu * 9, 0, 7); g.stroke();
+    g.fillStyle = '#2a2233'; g.beginPath(); g.arc(mx, my, 5.5, 0, 7); g.fill(); g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(mx, my, 4.2, 0, 7); g.fill(); }
+  function draw(g, t) { const cwid = g.canvas.clientWidth; setZ(cwid && cwid < 600 ? 1.05 : .76); const m = MP(), P = PX.P, sc = g.getTransform().a > 1.25 ? 2 : 1, bgc = World.bg(m.id, sc);
     let cx, cy; if (m.pixel) { cx = Math.round(O.cam.x / P) * P; cy = Math.round(O.cam.y / P) * P; } else { cx = Math.round(O.cam.x * sc) / sc; cy = Math.round(O.cam.y * sc) / sc; }
     g.fillStyle = m.pixel ? '#262b45' : '#cfe3f7'; g.fillRect(0, 0, OW, OH);
-    if (m.pixel) { g.imageSmoothingEnabled = false; g.drawImage(bgc, cx / P, cy / P, OW / P, OH / P, 0, 0, OW, OH); g.imageSmoothingEnabled = true; } else g.drawImage(bgc, cx * sc, cy * sc, OW * sc, OH * sc, 0, 0, OW, OH);
-    g.save(); g.translate(-cx, -cy); const inV = (x, y, pad = 120) => x > cx - pad && x < cx + OW + pad && y > cy - pad && y < cy + OH + pad * 1.5;
+    if (m.pixel) { g.imageSmoothingEnabled = false; g.drawImage(bgc, cx / P, cy / P, VW / P, VH / P, 0, 0, OW, OH); g.imageSmoothingEnabled = true; } else g.drawImage(bgc, cx * sc, cy * sc, VW * sc, VH * sc, 0, 0, OW, OH);
+    g.save(); g.scale(Z, Z); g.translate(-cx, -cy); const inV = (x, y, pad = 120) => x > cx - pad && x < cx + VW + pad && y > cy - pad && y < cy + VH + pad * 1.5;
     for (const a of m.anim) a(g, t);
     if (O.click) { const k = O.click.t / .5; g.strokeStyle = `rgba(255,255,255,${k})`; g.lineWidth = 3; if (m.pixel) g.strokeRect(O.click.x - 14 * (1.4 - k), O.click.y - 6 * (1.4 - k), 28 * (1.4 - k), 12 * (1.4 - k)); else { g.beginPath(); g.ellipse(O.click.x, O.click.y, 22 * (1.4 - k), 8 * (1.4 - k), 0, 0, 7); g.stroke(); } }
     const vis = m.spots.filter(s => inV(s.x, s.y)); if (!m.pixel) for (const s of vis) spotPad(g, s, t, s === O.near);
     const items = [];
-    if (m.pixel) { const TS = PX.TS; g.imageSmoothingEnabled = false; for (const ob of m.objs) { const x = ob.tx * TS, y = (ob.ty - ob.up) * TS, w = ob.tw * TS, h = (ob.th + ob.up) * TS; if (x > cx + OW + 40 || x + w < cx - 40 || y > cy + OH + 40 || y + h < cy - 40) continue;
+    if (m.pixel) { const TS = PX.TS; g.imageSmoothingEnabled = false; for (const ob of m.objs) { const x = ob.tx * TS, y = (ob.ty - ob.up) * TS, w = ob.tw * TS, h = (ob.th + ob.up) * TS; if (x > cx + VW + 40 || x + w < cx - 40 || y > cy + VH + 40 || y + h < cy - 40) continue;
         const dr = () => { g.imageSmoothingEnabled = false; g.drawImage(PX.objCanvas(ob), x, y, w, h); g.imageSmoothingEnabled = true; }; if (!ob.solid) dr(); else items.push({ y: ob.sy, d: dr }); } g.imageSmoothingEnabled = true;
       for (const n of m.npcs) if (inV(n.x, n.y)) items.push({ y: n.y, d: () => drawNpc(g, n, t, O.near && O.near.npc === n) }); }
     for (const s of vis) if (s.kind === 'game') items.push({ y: s.y - 1, d: () => spotStatue(g, s, t, s === O.near) });
@@ -2414,15 +2429,15 @@ const Office = (() => {
     if (m.labels) for (const L of m.labels) if (inV(L.x, L.y)) pxSign(g, L.x, L.y, L.text, L.col, L.size);
     for (const s of vis) if (s.kind !== 'npc') spotLabel(g, s, t, s === O.near);
     g.restore();
-    drawMini(g, m, t);
+    drawMini(g, m, t, sc);
     /* HUD */ const r = roomOf(m, O.me.x, O.me.y), place = '📍 ' + m.short + (r && r.name !== m.short && r.name !== '복도' && !m.out ? ' · ' + r.name : r && m.out && r.name !== m.short ? ' · ' + r.name : '');
-    g.font = `17px ${FONT}`; const pw = g.measureText(place).width + 26; g.fillStyle = 'rgba(29,42,92,.78)'; rr(g, 12, 12, pw, 34, 17); g.fill(); World.T2(g, place, 12 + pw / 2, 30, 17, '#fff');
-    const on = (O.on ? '🟢' : '⚪') + ` 여기 ${O.here}명 · 전체 ${O.online}명`; g.font = `15px ${FONT}`; const ow2 = g.measureText(on).width + 24; g.fillStyle = 'rgba(255,255,255,.92)'; rr(g, OW - ow2 - 12, 12, ow2, 32, 16); g.fill(); World.T2(g, on, OW - ow2 / 2 - 12, 29, 15, '#1d2a5c');
+    const box = (x, y, w, h, bg) => { g.fillStyle = '#2a2233'; g.fillRect(x - 2, y - 2, w + 4, h + 4); g.fillStyle = bg; g.fillRect(x, y, w, h); g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(x, y, w, 2); };
+    g.font = `16px ${FONT}`; const pw = g.measureText(place).width + 24; box(12, 12, pw, 30, '#2f4a8a'); World.T2(g, place, 12 + pw / 2, 28, 16, '#fff');
+    const on = (O.on ? '🟢' : '⚪') + ` 여기 ${O.here}명 · 전체 ${O.online}명`; g.font = `14px ${FONT}`; const ow2 = g.measureText(on).width + 20; box(OW - ow2 - 14, 12, ow2, 28, '#fff'); World.T2(g, on, OW - ow2 / 2 - 14, 27, 14, '#1d2a5c');
     if (!O.on && Rank.mode === 'fb' && O.err) World.T2(g, '실시간 연결 준비 중이에요', OW / 2, OH - 20, 14, '#8a6a40');
-    if (O.placeT > 0) { const k = Math.min(1, O.placeT * 3, (2.2 - O.placeT) * 5); g.globalAlpha = clamp(k, 0, 1); g.font = `26px ${FONT}`; const w = g.measureText(m.name).width + 50; g.save(); g.shadowColor = 'rgba(0,0,0,.25)'; g.shadowBlur = 10; const gg = g.createLinearGradient(0, 70, 0, 116); gg.addColorStop(0, '#5aa8ff'); gg.addColorStop(1, '#2f6fe0'); g.fillStyle = gg; rr(g, OW / 2 - w / 2, 64 - (1 - k) * 16, w, 48, 24); g.fill(); g.restore(); World.T2(g, m.name, OW / 2, 89 - (1 - k) * 16, 26, '#fff'); g.globalAlpha = 1; }
-    if (O.toasts.length) { const tt = O.toasts[0], k = Math.min(1, tt.t * 4, (4.5 - tt.t) * 3); g.globalAlpha = clamp(k, 0, 1); g.font = `19px ${FONT}`; const w = g.measureText(tt.txt).width + 40, y0 = 126 + (1 - k) * -20;
-      g.save(); g.shadowColor = 'rgba(0,0,0,.2)'; g.shadowBlur = 10; const tg2 = g.createLinearGradient(0, y0, 0, y0 + 40); tg2.addColorStop(0, '#fff3a8'); tg2.addColorStop(1, '#ffbf1f'); g.fillStyle = tg2; rr(g, OW / 2 - w / 2, y0, w, 40, 20); g.fill(); g.restore();
-      World.T2(g, tt.txt, OW / 2, y0 + 20, 19, '#4a2a00'); g.globalAlpha = 1; }
+    if (O.placeT > 0) { const k = Math.min(1, O.placeT * 3, (2.2 - O.placeT) * 5); g.globalAlpha = clamp(k, 0, 1); g.font = `24px ${FONT}`; const w = g.measureText(m.name).width + 44, y0 = 62 - (1 - k) * 16; box(OW / 2 - w / 2, y0, w, 44, '#2f6fe0'); World.T2(g, m.name, OW / 2, y0 + 23, 24, '#fff'); g.globalAlpha = 1; }
+    if (O.toasts.length) { const tt = O.toasts[0], k = Math.min(1, tt.t * 4, (4.5 - tt.t) * 3); g.globalAlpha = clamp(k, 0, 1); g.font = `18px ${FONT}`; const w = g.measureText(tt.txt).width + 36, y0 = 122 + (1 - k) * -20;
+      box(OW / 2 - w / 2, y0, w, 38, '#ffd23f'); World.T2(g, tt.txt, OW / 2, y0 + 20, 18, '#4a2a00'); g.globalAlpha = 1; }
     if (O.touch) { g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.arc(JX, JY, JR, 0, 7); g.fill(); g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 3; g.stroke(); const v = O.joy ? O.joy.v : [0, 0]; g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.arc(JX + v[0] * JR * .6, JY + v[1] * JR * .6, 22, 0, 7); g.fill(); }
     if (O.fade > 0) { g.fillStyle = `rgba(255,255,255,${O.fade})`; g.fillRect(0, 0, OW, OH); } }
   initMe();
@@ -2463,8 +2478,12 @@ function drawMapSvg() { if (mapDrawn) return; mapDrawn = true; const P = NODE_PO
     <path d="${path}" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="18 22" stroke-linecap="round"/>
     ${trees}`;
   const mp = $('map'); for (let i = 0; i < 14; i++) { const s = document.createElement('div'); s.className = 'spark'; s.style.left = (Math.random() * 96) + '%'; s.style.top = (Math.random() * 98) + '%'; s.style.animationDelay = (Math.random() * 4) + 's'; mp.appendChild(s); } }
+function renderQbar() { const q = $('qbar'); if (!q) return; q.innerHTML = '<span class="qt">🎮 바로 하기</span>';
+  GAMES.forEach(gd => { const b = document.createElement('button'); b.className = 'qg'; const md = MEDAL[medalOf(gd, bestOf(gd.id))] || ''; const w = World.where(gd.id);
+    b.innerHTML = '<i></i><span></span><span class="md"></span>'; b.querySelector('i').textContent = World.GICON[gd.id] || '🏅'; b.querySelector('span').textContent = gd.short; b.querySelector('.md').textContent = md; if (w) b.title = `${gd.name} · ${w.place}`;
+    b.onclick = () => { Snd.init(); Snd.tone(880, .06, 'square', .06); setTimeout(() => openGame(gd), 100); }; q.appendChild(b); }); }
 function renderHub() {
-  setCoins(); renderProfile();
+  setCoins(); renderProfile(); renderQbar();
   const { pts, gm } = medalPts(), em = $('emb'), tr = Rank.myTotalRank();
   em.innerHTML = `<div class="tro">🏆</div><div class="col"><div class="lab">내 메달</div><div class="meds"><span>🥇 <b></b></span><span>🥈 <b></b></span><span>🥉 <b></b></span></div><div class="gl"></div></div><button class="rkbtn" id="emBtn">🏆 전체 랭킹</button>`;
   em.querySelectorAll('.meds b').forEach((el, i) => el.textContent = gm[i]);
