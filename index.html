@@ -2143,39 +2143,33 @@ const PX = (() => {
     obj(m, 53, 35, 1, 1, 1, PROP.target); obj(m, 55, 35, 1, 1, 1, PROP.target); obj(m, 52, 43, 2, 1, 1, PROP.board); obj(m, 35, 43, 1, 1, 1, PROP.plant);
     npc(m, 46, 41, { name: '기업일자리 주무관', gid: 'shooting', look: { hair: '#3a2a20', shirt: '#8a5ac0', tie: '#ffcc33' }, say: '목표는 취업률 100%! 과녁도 정조준해 볼까요? 🎯' });
     npc(m, 27, 22, { name: '복도 지나가던 주무관', look: { hair: '#5a3a2a', shirt: '#6a7a99' }, lines: ['홍보담당관은 오른쪽 파란 문이에요 👉', '엘리베이터는 홀 왼쪽에 있어요 🛗', '오늘 점심 뭐 먹지… 🍚'] });
-    portal(m, 52, 13, 4, 6, 'f2', 940, 460); portal(m, 33, 25, 1, 2, 'hongbo', C(29) + 16, 23 * TS);
+    portal(m, 52, 13, 4, 6, 'f2', 940, 460); portal(m, 33, 25, 1, 2, 'hongbo', 19 * TS, 14.8 * TS);
     m.spots.push({ kind: 'elev', x: 9 * TS, y: 13.8 * TS, map: 'f3' });
     m.elevAt = [9 * TS, 14.6 * TS]; m.stairsAt = [50 * TS, 16 * TS]; m.spawn = m.elevAt; }
 
   /* ===================== 홍보담당관 ===================== */
-  { const m = mk('hongbo', '3층 홍보담당관', '3층 홍보담당관', 62, 26); m.wallCol = '#eef4ff';
-    box(m, 1, 2, 60, 22, 'g');
-    fill(m, 1, 2, 15, 22, 'w');                                     // 기획홍보팀
-    fill(m, 16, 2, 15, 22, 'g');                                    // 뉴미디어
-    fill(m, 31, 2, 15, 22, 'w');                                    // 언론홍보팀
-    fill(m, 46, 2, 1, 22, 'q'); fill(m, 46, 2, 1, 2, '#'); fill(m, 47, 2, 14, 22, 'K'); fill(m, 46, 15, 1, 2, '.');   // 방송실 (유리벽)
-    fill(m, 29, 24, 2, 1, 'D'); fill(m, 26, 20, 8, 4, '.');
+  { const m = mk('hongbo', '3층 홍보담당관', '3층 홍보담당관', 40, 18); m.wallCol = '#eef4ff';
+    box(m, 1, 2, 38, 14, 'g');
+    fill(m, 1, 2, 9, 14, 'w'); fill(m, 10, 2, 9, 14, 'g'); fill(m, 19, 2, 9, 14, 'w');            // 기획홍보팀 · 뉴미디어 · 언론홍보팀
+    fill(m, 28, 2, 1, 14, 'q'); fill(m, 28, 2, 1, 2, '#'); fill(m, 29, 2, 10, 14, 'K'); fill(m, 28, 10, 1, 2, '.');   // 방송실 (유리벽)
+    fill(m, 15, 13, 8, 3, '.'); fill(m, 18, 16, 2, 1, 'D');
     build(m);
-    room(m, '기획홍보팀', 1, 2, 15, 22); room(m, '뉴미디어', 16, 2, 15, 22); room(m, '언론홍보팀', 31, 2, 15, 22); room(m, '방송실', 47, 2, 14, 22);
-    m.decals.push(DEC.window(2, 1, 3), DEC.window(11, 1, 3), DEC.window(17, 1, 3), DEC.window(27, 1, 3), DEC.window(32, 1, 3), DEC.window(42, 1, 3),
-      DEC.sign(5, 1, 5, '#e0902a'), DEC.sign(21, 1, 5, '#ff5a9c'), DEC.sign(36, 1, 5, '#2f7bff'), DEC.sign(51, 1, 5, '#d93a3a'), DEC.clock(31, 1), DEC.rug(27, 20, 6, 3, '#2f7bff'));
-    label(m, 7.5 * TS, 1.5 * TS, '기획홍보팀', '#e0902a', 15); label(m, 23.5 * TS, 1.5 * TS, '뉴미디어', '#ff5a9c', 15); label(m, 38.5 * TS, 1.5 * TS, '언론홍보팀', '#2f7bff', 15); label(m, 53.5 * TS, 1.5 * TS, '방송실', '#d93a3a', 15);
-    label(m, 30 * TS, 19.4 * TS, '📢 오산시 홍보담당관', '#2f5aa8', 17); label(m, 30 * TS, 25.3 * TS, '▼ 복도로 나가기', '#ff7a3d', 12);
-    /* 기획홍보팀 */ obj(m, 2, 5, 6, 3, 1, cubicle(3, '#c98a3a', '#ffd27a'), { box: [0, 0, 6, 3] }); obj(m, 2, 11, 6, 3, 1, cubicle(3, '#c98a3a', '#ffd27a'), { box: [0, 0, 6, 3] });
-    obj(m, 10, 4, 3, 2, 1, deskOne('#ffd27a', true)); obj(m, 12, 9, 3, 1, 1, PROP.board); obj(m, 2, 17, 3, 1, 1, PROP.shelf); obj(m, 14, 22, 1, 1, 1, PROP.plant);
-    npc(m, 10, 14, { name: '기획홍보팀 주무관', look: { hair: '#3a2a20', shirt: '#e0902a', glasses: true }, lines: ['체육대회 홍보 기획안 검토 중이에요 📋', '포스터 시안 어때요? 까산이가 주인공이에요!', '보고서는 한 장으로! 핵심만! ✍️'] });
-    /* 뉴미디어 */ obj(m, 17, 5, 6, 3, 1, cubicle(3, '#d0508a', '#ff9ac0'), { box: [0, 0, 6, 3] }); obj(m, 24, 5, 6, 3, 1, cubicle(3, '#d0508a', '#ff9ac0'), { box: [0, 0, 6, 3] });
-    obj(m, 17, 12, 1, 1, 1, PROP.tripod); obj(m, 19, 12, 1, 1, 1, PROP.lamp); obj(m, 28, 11, 2, 1, 1, PROP.board); obj(m, 17, 22, 1, 1, 1, PROP.plant);
-    npc(m, 23, 13, { name: '뉴미디어팀 주무관', gid: 'soccer', look: { hair: '#c0602a', shirt: '#ff5a9c' }, say: '숏폼 찍을 건데… 축구 리프팅 좀 보여줄래요? ⚽📱' });
-    /* 언론홍보팀 */ obj(m, 32, 5, 6, 3, 1, cubicle(3, '#3a6fc8', '#8fd3ff'), { box: [0, 0, 6, 3] }); obj(m, 32, 11, 6, 3, 1, cubicle(3, '#3a6fc8', '#8fd3ff'), { box: [0, 0, 6, 3] });
-    obj(m, 41, 4, 3, 2, 1, deskOne('#8fd3ff', true)); obj(m, 40, 10, 3, 1, 1, PROP.newsrack); obj(m, 44, 17, 1, 1, 1, PROP.printer); obj(m, 32, 22, 1, 1, 1, PROP.plant);
-    npc(m, 39, 15, { name: '언론홍보팀 주무관', look: { hair: '#1a1a22', shirt: '#2f7bff', tie: '#ff4d4d' }, lines: ['보도자료 마감 30분 전… 📰', '오늘 기사 스크랩 다 했어요!', '기자님 전화 왔어요~ ☎️'] });
-    /* 방송실 */ obj(m, 49, 3, 8, 1, 2, PROP.greenscreen); obj(m, 49, 9, 6, 1, 1, PROP.console); obj(m, 51, 6, 1, 1, 1, PROP.mic); obj(m, 54, 6, 1, 1, 1, PROP.mic);
-    obj(m, 49, 13, 1, 1, 1, PROP.tripod); obj(m, 56, 13, 1, 1, 1, PROP.lamp); obj(m, 50, 18, 4, 1, 0, PROP.sofa('#5a5f80')); obj(m, 59, 22, 1, 1, 1, PROP.plant);
-    npc(m, 54, 16, { name: '방송실 PD', look: { hair: '#2a2a2a', shirt: '#3b3f4c', long: true }, lines: ['쉿! 지금 ON AIR 🔴', '오산시 유튜브 구독·좋아요 부탁해요 📺', '녹화 끝나면 같이 체육대회 나가요!'] });
-    m.anim.push((g, t) => { const on = Math.sin(t * 4) > -.3, x = 53.5 * TS, y = 1.5 * TS + 34; g.fillStyle = on ? '#ff2d3c' : '#5a1a22'; g.fillRect(x - 34, y - 9, 68, 18); g.fillStyle = '#2a1020'; g.fillRect(x - 34, y - 9, 68, 2); World.T2(g, 'ON AIR', x, y + 1, 12, on ? '#fff' : '#a05060'); });
-    portal(m, 29, 24, 2, 2, 'f3', 32 * TS, 26 * TS);
-    m.spawn = [30 * TS, 22.6 * TS]; }
+    room(m, '기획홍보팀', 1, 2, 9, 14); room(m, '뉴미디어', 10, 2, 9, 14); room(m, '언론홍보팀', 19, 2, 9, 14); room(m, '방송실', 29, 2, 10, 14);
+    m.decals.push(DEC.sign(3, 1, 5, '#e0902a'), DEC.sign(12, 1, 5, '#ff5a9c'), DEC.sign(21, 1, 5, '#2f7bff'), DEC.sign(31, 1, 5, '#d93a3a'), DEC.window(8, 1, 2), DEC.window(26, 1, 2), DEC.window(36, 1, 2), DEC.clock(18, 1), DEC.rug(16, 13, 6, 2, '#2f7bff'));
+    label(m, 5.5 * TS, 1.5 * TS, '기획홍보팀', '#e0902a', 14); label(m, 14.5 * TS, 1.5 * TS, '뉴미디어', '#ff5a9c', 14); label(m, 23.5 * TS, 1.5 * TS, '언론홍보팀', '#2f7bff', 14); label(m, 33.5 * TS, 1.5 * TS, '방송실', '#d93a3a', 14);
+    label(m, 19 * TS, 12.4 * TS, '📢 오산시 홍보담당관', '#2f5aa8', 16); label(m, 19 * TS, 17.3 * TS, '▼ 복도로 나가기', '#ff7a3d', 12);
+    /* 기획홍보팀 */ obj(m, 2, 4, 6, 3, 1, cubicle(3, '#c98a3a', '#ffd27a'), { box: [0, 0, 6, 3] }); obj(m, 2, 9, 3, 1, 1, PROP.board); obj(m, 2, 13, 3, 1, 1, PROP.shelf); obj(m, 9, 14, 1, 1, 1, PROP.plant);
+    npc(m, 7, 10, { name: '기획홍보팀 주무관', look: { hair: '#3a2a20', shirt: '#e0902a', glasses: true }, lines: ['체육대회 홍보 기획안 검토 중이에요 📋', '포스터 시안 어때요? 까산이가 주인공이에요!', '보고서는 한 장으로! 핵심만! ✍️'] });
+    /* 뉴미디어 */ obj(m, 11, 4, 6, 3, 1, cubicle(3, '#d0508a', '#ff9ac0'), { box: [0, 0, 6, 3] }); obj(m, 11, 9, 1, 1, 1, PROP.tripod); obj(m, 12, 9, 1, 1, 1, PROP.lamp);
+    npc(m, 15, 10, { name: '뉴미디어팀 주무관', gid: 'soccer', look: { hair: '#c0602a', shirt: '#ff5a9c' }, say: '숏폼 찍을 건데… 축구 리프팅 좀 보여줄래요? ⚽📱' });
+    /* 언론홍보팀 */ obj(m, 20, 4, 6, 3, 1, cubicle(3, '#3a6fc8', '#8fd3ff'), { box: [0, 0, 6, 3] }); obj(m, 24, 9, 3, 1, 1, PROP.newsrack); obj(m, 26, 14, 1, 1, 1, PROP.printer); obj(m, 19, 14, 1, 1, 1, PROP.plant);
+    npc(m, 21, 10, { name: '언론홍보팀 주무관', look: { hair: '#1a1a22', shirt: '#2f7bff', tie: '#ff4d4d' }, lines: ['보도자료 마감 30분 전… 📰', '오늘 기사 스크랩 다 했어요!', '기자님 전화 왔어요~ ☎️'] });
+    /* 방송실 */ obj(m, 31, 3, 6, 1, 2, PROP.greenscreen); obj(m, 31, 7, 5, 1, 1, PROP.console); obj(m, 32, 6, 1, 1, 1, PROP.mic); obj(m, 34, 6, 1, 1, 1, PROP.mic);
+    obj(m, 30, 10, 1, 1, 1, PROP.tripod); obj(m, 37, 10, 1, 1, 1, PROP.lamp); obj(m, 31, 13, 4, 1, 0, PROP.sofa('#5a5f80')); obj(m, 37, 14, 1, 1, 1, PROP.plant);
+    npc(m, 34, 11, { name: '방송실 PD', look: { hair: '#2a2a2a', shirt: '#3b3f4c', long: true }, lines: ['쉿! 지금 ON AIR 🔴', '오산시 유튜브 구독·좋아요 부탁해요 📺', '녹화 끝나면 같이 체육대회 나가요!'] });
+    m.anim.push((g, t) => { const on = Math.sin(t * 4) > -.3, x = 33.5 * TS, y = 1.5 * TS + 34; g.fillStyle = on ? '#ff2d3c' : '#5a1a22'; g.fillRect(x - 34, y - 9, 68, 18); g.fillStyle = '#2a1020'; g.fillRect(x - 34, y - 9, 68, 2); World.T2(g, 'ON AIR', x, y + 1, 12, on ? '#fff' : '#a05060'); });
+    portal(m, 18, 16, 2, 2, 'f3', 32 * TS, 26 * TS);
+    m.spawn = [19 * TS, 14.6 * TS]; }
 
   /* 2층 → 3층 도착 위치 */
   for (const p of World.maps.f2.portals) if (p.to === 'f3') { p.tx = 50 * TS; p.ty = 16 * TS; }
@@ -2282,7 +2276,7 @@ const Office = (() => {
       if (id === 'yard') extra.push({ label: '🌳 시청 정문 앞', sub: '처음 시작하는 곳', fn: () => go('yard', ...m.spawn) });
       if (!sp.length && !extra.length) continue; items.push({ head: true, label: (id === O.map ? '📍 ' : '') + m.name });
       for (const s2 of sp) { const gd = GAMES.find(x => x.id === s2.gid); if (!gd) continue; const r = m.rooms.find(r => s2.x >= r.x && s2.x <= r.x + r.w && s2.y >= r.y && s2.y <= r.y + r.h && r.name !== '복도');
-        const md = MEDAL[medalOf(gd, bestOf(gd.id))] || ''; items.push({ label: `${World.GICON[gd.id] || '🏅'} ${gd.short} ${md}`, sub: (r ? r.name : m.short) + (s2.npc ? ' · ' + s2.npc.name : ''), fn: () => go(id, s2.x, s2.y + (s2.npc ? 64 : 46)) }); }
+        const md = MEDAL[medalOf(gd, bestOf(gd.id))] || ''; items.push({ label: `${World.GICON[gd.id] || '🏅'} ${gd.short} ${md}`, sub: (r ? r.name : m.short) + (s2.npc ? ' · ' + s2.npc.name : ''), fn: () => go(id, s2.x, s2.y + (s2.npc ? 54 : 46)) }); }
       items.push(...extra); }
     openPanel('🗺️ 전체 지도', items, '누르면 그 장소로 순간이동해요 (M 키)'); }
   function interact(s) { if (!s) return; O.me.path = []; O.me.pend = null; Snd.tone(880, .06, 'square', .06);
@@ -2326,7 +2320,7 @@ const Office = (() => {
     const up = e => { if (O.joy && e.pointerId === O.joy.id) O.joy = null; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); }
   function joyMove(vx, vy) { const dx = vx - JX, dy = vy - JY, d = Math.hypot(dx, dy), k = Math.min(1, d / JR); O.joy.v = d > 6 ? [dx / d * k, dy / d * k] : [0, 0]; if (d > 6) { O.me.path = []; O.me.pend = null; } }
   function tap(x, y) { const m = MP(), s = spotAt(m, x, y);
-    if (s) { if (Math.hypot(O.me.x - s.x, (O.me.y - s.y) * 1.2) < 80) { interact(s); return; } const ty = s.kind === 'game' ? s.y + 34 : s.kind === 'npc' ? s.y + 40 : s.y + 20; O.me.path = findPath(m, O.me.x, O.me.y, s.x, ty); O.me.pend = s; }
+    if (s) { if (Math.hypot(O.me.x - s.x, (O.me.y - s.y) * 1.2) < 80) { interact(s); return; } let tx2 = s.x, ty = s.kind === 'game' ? s.y + 34 : s.y + 20; if (s.kind === 'npc') { const c = [[0, 40], [-44, 4], [44, 4], [0, -36], [-40, 40], [40, 40]].map(([dx, dy]) => [s.x + dx, s.y + dy]).filter(([a, b]) => !blocked(m, a, b)).sort((p, q) => Math.hypot(p[0] - O.me.x, p[1] - O.me.y) - Math.hypot(q[0] - O.me.x, q[1] - O.me.y)); if (c.length) [tx2, ty] = c[0]; else ty = s.y + 40; } O.me.path = findPath(m, O.me.x, O.me.y, tx2, ty); O.me.pend = s; }
     else { O.me.path = findPath(m, O.me.x, O.me.y, x, y); O.me.pend = null; if (!O.me.path.length) return; }
     O.click = { x: s ? s.x : x, y: s ? s.y : y, t: .5 }; Snd.tone(660, .04, 'sine', .05); }
   /* ---- update ---- */
