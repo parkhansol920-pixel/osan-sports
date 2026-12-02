@@ -376,6 +376,29 @@ button{font:inherit;color:inherit}
 @keyframes blink{0%,100%{opacity:.25}50%{opacity:.9}}
 @media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
 /* NEW badge */ .qg .nw{font-style:normal;font-size:9.5px;font-weight:800;background:#e5484d;color:#fff;border-radius:4px;padding:1px 4px;margin-left:2px;letter-spacing:.02em}.qg.new{border-color:#e5484d!important}
+/* social */
+.nbadge{font-style:normal;font-size:10px;font-weight:700;background:#e5484d;color:#fff;border-radius:6px;padding:1px 5px;margin-left:4px}.nbadge.ok{background:#2fbf71}.nbadge:empty{display:none}
+.witem.off{opacity:.45;cursor:default}
+.atth{text-align:center;margin:4px 0 10px}.atth .big1{font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-.02em}.atth .sub1{font-size:13px;color:var(--sub);margin-top:4px}
+.attg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:4px 0 8px}
+.attc{background:#1a2347;border:1px solid var(--line);border-radius:8px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:62px;position:relative}
+.attc b{font-size:11px;color:var(--sub);font-weight:600}.attc span{font-size:10.5px;color:var(--ink);text-align:center;line-height:1.2}.attc i{font-style:normal;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;color:#5ad18a;opacity:.85}
+.attc.on{background:rgba(90,209,138,.12);border-color:#3c8a62}.attc.now{box-shadow:0 0 0 2px var(--gold)}
+.msr{display:grid;grid-template-columns:1fr 70px 48px;gap:8px;align-items:center;background:#1a2347;border:1px solid var(--line);border-radius:8px;padding:9px 10px;margin-top:6px}
+.msr .mt{font-size:14px;font-weight:600}.msr .mb{height:6px;background:#0f1735;border-radius:4px;overflow:hidden}.msr .mb i{display:block;height:100%;background:var(--acc)}.msr .mp{font-size:12px;color:var(--sub);text-align:right}
+.msr.done{border-color:#3c8a62}.msr.done .mb i{background:#5ad18a}.msr.done .mp{color:#5ad18a}
+.dayp{width:min(520px,100%)!important}.dayp .big{margin:10px auto 0;display:block}
+.sxbody{overflow:auto}.sxbody .row{display:flex;gap:10px;justify-content:center;margin-top:6px}
+.duelbox{width:min(560px,100%)!important;max-height:96vh!important;padding:12px!important}
+.dtop{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.dp{flex:1;display:flex;align-items:center;gap:8px;background:#1a2347;border:1px solid var(--line);border-radius:10px;padding:6px 8px;position:relative;min-width:0}
+.dp img{width:38px;height:38px;object-fit:contain}.dp b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dp span{font-size:11.5px;color:var(--sub)}
+.dp.turn{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.dp.win{border-color:#5ad18a;background:rgba(90,209,138,.14)}
+.dp .dem{position:absolute;right:6px;top:-18px;font-style:normal;font-size:30px;animation:pop .35s}
+.dmid{text-align:center;flex:none;min-width:96px}.dturn{font-weight:800;font-size:15px}.dtime{font-size:12.5px;color:var(--sub)}.dtime.low{color:#ff7a7a;font-weight:700}
+.dboard{width:100%;aspect-ratio:1;border-radius:8px;display:block;touch-action:none;cursor:pointer}
+.demo{display:flex;gap:6px;justify-content:center;margin-top:8px}.demo .emo{width:38px!important;height:38px!important}
+.dbtm{display:flex;gap:8px;justify-content:center;margin-top:6px}.dbtm .big{margin-top:0}
 /* ================= THEME v2 : modern navy ================= */
 :root{--ink:#e8ecf6;--sub:#9aa6c4;--bg:#0d1430;--card:#141c38;--card2:#1b2650;--line:#2a3560;--acc:#4f86ff;--acc2:#3b6cf6;--gold:#f2c94c}
 html,body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif!important;color:var(--ink)!important;
@@ -481,7 +504,7 @@ button{font-family:inherit!important}
 </head>
 <body oncontextmenu="return false">
 <div id="hub" class="screen">
-  <div class="topline"><button class="prof" id="profBtn"></button><div class="coinpill"><i>🪙</i><span id="coinT">0</span></div><div class="sp"></div><button class="pbtn" id="travelBtn">🗺️<span class="lb"> 전체 지도</span></button><button class="pbtn y" id="shopBtn">🏪 상점</button><button class="pbtn p" id="heroRank">🏆 랭킹</button></div>
+  <div class="topline"><button class="prof" id="profBtn"></button><div class="coinpill"><i>🪙</i><span id="coinT">0</span></div><div class="sp"></div><button class="pbtn" id="dayBtn">📅<span class="lb"> 출석·미션</span><em id="dayBadge" class="nbadge"></em></button><button class="pbtn" id="travelBtn">🗺️<span class="lb"> 전체 지도</span></button><button class="pbtn y" id="shopBtn">🏪 상점</button><button class="pbtn p" id="heroRank">🏆 랭킹</button></div>
   <div class="officeRow">
     <div class="officeL"><div class="hero"><canvas id="heroC" width="980" height="700"></canvas><div class="tapnote">👆 클릭 이동 · ⌨️ 방향키/WASD · Space 시작/🔨 · F 👊 · M 전체 지도</div></div>
       <div class="qbar" id="qbar"></div>
@@ -2699,7 +2722,7 @@ const Office = (() => {
     const out = []; let cx = sx, cy = sy, k = 0; while (k < pts.length) { let best = k; for (let j = pts.length - 1; j > k; j--) if (los(m, cx, cy, pts[j][0], pts[j][1])) { best = j; break; } out.push(pts[best]); [cx, cy] = pts[best]; k = best + 1; } return out; }
   /* ---- me ---- */
   function initMe() { const m = World.maps.yard; const [x, y] = free(m, m.spawn[0] + rand(-40, 40), m.spawn[1] + rand(-10, 20)); O.map = 'yard'; O.me = { x, y, tx: x, ty: y, walk: 0, dir: 1, msg: '', msgT: 0, em: '', emT: 0, pop: .6, path: [] }; snapCam(); }
-  function payload() { return { n: (Rank.nick || CHARS[curChar()].name).slice(0, 12), c: curChar(), e: encEq(), x: Math.round(O.me.x), y: Math.round(O.me.y), m: O.map }; }
+  function payload() { return { n: (Rank.nick || CHARS[curChar()].name).slice(0, 12), c: curChar(), e: encEq(), x: Math.round(O.me.x), y: Math.round(O.me.y), m: O.map, du: O.du || '' }; }
   function push(extra) { if (!O.ref) return; try { O.ref.update(Object.assign(payload(), extra || {})); } catch (e) {} }
   function countHere() { let n = 1; for (const id in O.others) if (O.others[id].m === O.map) n++; O.here = n; O.online = 1 + Object.keys(O.others).length; }
   async function connect(cfg, uid) {
@@ -2712,7 +2735,7 @@ const Office = (() => {
       const room = db.ref('office');
       const upd = s => { const id = s.key; if (id === uid) return; const d = s.val() || {}; let p = O.others[id]; const mp = World.maps[d.m] ? d.m : 'yard';
         if (!p) { if (O.ready) log({ sys: `${String(d.n || '친구').slice(0, 12)}님이 시청에 들어왔어요 👋` }); p = O.others[id] = { x: +d.x || 700, y: +d.y || 760, walk: 0, dir: 1, msg: '', msgT: 0, em: '', emT: 0, pop: .6, m: mp }; }
-        p.n = String(d.n || '친구').slice(0, 12); p.c = CHARS[d.c] ? d.c : 'kasan'; p.eq = decEq(d.e); const M2 = World.maps[mp]; [p.tx, p.ty] = [clamp(+d.x || p.x, 0, M2.w), clamp(+d.y || p.y, 0, M2.h)];
+        p.id = id; p.du = typeof d.du === 'string' ? d.du.slice(0, 40) : ''; p.n = String(d.n || '친구').slice(0, 12); p.c = CHARS[d.c] ? d.c : 'kasan'; p.eq = decEq(d.e); const M2 = World.maps[mp]; [p.tx, p.ty] = [clamp(+d.x || p.x, 0, M2.w), clamp(+d.y || p.y, 0, M2.h)];
         if (p.m !== mp) { p.m = mp; p.x = p.tx; p.y = p.ty; p.pop = .6; }
         if (d.m2 && d.mt && d.mt !== p.mt) { p.mt = d.mt; }
         if (d.att && d.att !== p.att) { const fresh = !p.att0 || now() - d.att < 3000; p.att = d.att; if (fresh && p.att0 && p.m === O.map) { p.swing = { kind: d.at === 'punch' ? 'punch' : 'hammer', t: 0 }; const tg = d.tg, kind = p.swing.kind; setTimeout(() => { if (tg === uid) boing(O.me, p, kind, true); else if (O.others[tg]) boing(O.others[tg], p, kind, false); }, 140); } }
@@ -2750,7 +2773,7 @@ const Office = (() => {
       p.path = k > 0 ? [[p.x + dx / d * k, p.y + dy / d * k * .45]] : []; p.knock = .35; } }
   /* ---- moving between places ---- */
   function go(id, x, y, quiet) { const m = World.maps[id]; if (!m) return; closePanel(); closeDlg(); const [fx, fy] = free(m, x, y); O.map = id; Object.assign(O.me, { x: fx, y: fy, tx: fx, ty: fy, path: [], pend: null }); O.held = {}; O.joy && (O.joy.v = [0, 0]); O.onStairs = true;
-    O.fade = 1; O.pcool = .5; O.parts = []; snapCam(); countHere(); push(); if (!quiet) { Snd.tone(520, .07, 'sine', .08); Snd.tone(780, .1, 'sine', .08, null, .08); } O.placeT = 2.2; }
+    O.fade = 1; O.pcool = .5; O.parts = []; snapCam(); if (O.onMap) O.onMap(id); countHere(); push(); if (!quiet) { Snd.tone(520, .07, 'sine', .08); Snd.tone(780, .1, 'sine', .08, null, .08); } O.placeT = 2.2; }
   function elevSpawn(id) { const m = World.maps[id]; return m.elevAt ? m.elevAt.slice() : id === 'f1' ? [195, 175] : [425, 470]; }
   /* ---- panel (엘리베이터 · 바로가기) ---- */
   function closePanel() { const p = document.getElementById('wPanel'); if (p) p.remove(); O.panel = null; }
@@ -2812,7 +2835,7 @@ const Office = (() => {
     cv.addEventListener('pointermove', e => { if (O.joy && e.pointerId === O.joy.id) { const [vx, vy] = toV(e); joyMove(vx, vy); } });
     const up = e => { if (O.joy && e.pointerId === O.joy.id) O.joy = null; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); }
   function joyMove(vx, vy) { const dx = vx - JX, dy = vy - JY, d = Math.hypot(dx, dy), k = Math.min(1, d / JR); O.joy.v = d > 6 ? [dx / d * k, dy / d * k] : [0, 0]; if (d > 6) { O.me.path = []; O.me.pend = null; } }
-  function tap(x, y) { const m = MP(), s = spotAt(m, x, y);
+  function tap(x, y) { const m = MP(); for (const id in O.others) { const p = O.others[id]; if (p.m === O.map && Math.abs(x - p.x) < 24 && y > p.y - 74 && y < p.y + 12) { if (O.onPerson) { O.onPerson(id, p); return; } } } const s = spotAt(m, x, y);
     if (s) { if (Math.hypot(O.me.x - s.x, (O.me.y - s.y) * 1.2) < 80) { interact(s); return; } let tx2 = s.x, ty = s.kind === 'game' ? s.y + 34 : s.y + 20; if (s.kind === 'npc') [tx2, ty] = standAt(m, s, true); O.me.path = findPath(m, O.me.x, O.me.y, tx2, ty); O.me.pend = s; }
     else { O.me.path = findPath(m, O.me.x, O.me.y, x, y); O.me.pend = null; if (!O.me.path.length) return; }
     O.click = { x: s ? s.x : x, y: s ? s.y : y, t: .5 }; Snd.tone(660, .04, 'sine', .05); }
@@ -2871,7 +2894,8 @@ const Office = (() => {
     const bo = p.boing || 0, sq = bo > 0 ? 1 + Math.sin(bo * 22) * .28 * (bo / 1.6) : 1; g.save(); g.translate(p.x, p.y - (rk ? lift + (rk === 'cloud' ? 0 : bob * .3) : bob)); g.rotate(p.walk && !rk ? Math.sin(p.walk) * .06 : bo > 0 ? Math.sin(bo * 9) * .18 * (bo / 1.6) : 0); g.scale(p.dir * sc / Math.sqrt(sq), sc * sq); drawChar(g, 'plain', -W / 2, -H, W, H, { S, eq: isMe ? undefined : p.eq || null }); g.restore();
     if (rk) drawRide(g, rk, p.x, p.y, H * 1.1, t, p.dir, 'front', mv);
     if (p.petFront && eqp.pet) { p.petFront = false; drawPet(g, eqp.pet, p.petP.x, p.petP.y, 34, t, p.petP.d, p.petP.mv); }
-    const nm = isMe ? (Rank.nick || CHARS[ch].name) : p.n; g.font = `13px ${FONT}`; const nw = g.measureText(nm).width + 14;
+    const cr = (Rank.crown && Rank.crown(isMe ? Rank.me : p.id)) || '', nm = cr + (isMe ? (Rank.nick || CHARS[ch].name) : p.n);
+    if (isMe ? O.du : p.du) { g.font = `600 12px ${FONT}`; const dw = g.measureText('⚔️ 대결 중').width + 14; g.fillStyle = 'rgba(229,72,77,.92)'; rr(g, p.x - dw / 2, p.y - H - 30, dw, 18, 5); g.fill(); World.T2(g, '⚔️ 대결 중', p.x, p.y - H - 21, 12, '#fff', 'center', '600 '); } g.font = `13px ${FONT}`; const nw = g.measureText(nm).width + 14;
     g.fillStyle = isMe ? 'rgba(59,108,246,.92)' : 'rgba(16,22,44,.8)'; g.fillRect(p.x - nw / 2, p.y + 8, nw, 19); txt2(g, nm, p.x, p.y + 18, 13, '#fff');
     if (p.emT > 0) { const k = p.emT > 2.2 ? (2.5 - p.emT) / .3 : 1; g.save(); g.translate(p.x + 22, p.y - H - 6 - (1 - k) * 10); g.scale(k, k); g.font = `30px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.em, 0, 0); g.restore(); }
     if (p.boing > 0) { for (let i = 0; i < 3; i++) { const an = t * 7 + i * 2.1, rx = 26, ry = 8; g.fillStyle = i % 2 ? '#ffe14d' : '#fff'; g.font = `18px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('★', p.x + Math.cos(an) * rx, p.y - H - 4 + Math.sin(an) * ry); } }
@@ -3027,7 +3051,7 @@ function renderShop() {
     gr.innerHTML = `<div class="bigbox">🎁</div><div class="bt">랜덤박스</div><div class="bd2">무엇이 나올지 몰라요! 🎲<br><b>랜덤박스에서만 나오는 전설 아이템</b>도 있어요</div>
       <div class="odds">${['c', 'r', 'e', 'l'].map(r => `<span style="--rc:${RAR[r][1]}">${RAR[r][0]} ${({ c: 50, r: 32, e: 14, l: 4 })[r]}%</span>`).join('')}</div>
       <button class="big" id="boxGo">🪙 ${BOX_PRICE} 열기!</button><div class="bd2" style="margin-top:8px">이미 가진 게 나오면 코인으로 돌려드려요 · 모은 꾸미기 <b>${own} / ${tot}</b></div>`;
-    gr.querySelector('#boxGo').onclick = openBox; if (Save.coins < BOX_PRICE) gr.querySelector('#boxGo').classList.add('alt');
+    gr.querySelector('#boxGo').onclick = () => openBox(); if (Save.inv.fbox > 0) { const fb = document.createElement('button'); fb.className = 'big p'; fb.textContent = `🎟️ 무료 쿠폰으로 열기 (${Save.inv.fbox}장)`; fb.onclick = () => openBox(true); gr.querySelector('#boxGo').after(fb); } if (Save.coins < BOX_PRICE) gr.querySelector('#boxGo').classList.add('alt');
     $('prevN').textContent = `지금 내 ${CHARS[curChar()].name}`; return; }
   if (shopTab === 'item') { for (const k in ITEMS) { const [ic, nm, ds, pr] = ITEMS[k], b = document.createElement('button'); b.className = 'sit' + (Save.coins < pr ? ' poor' : ''); b.innerHTML = '<span class="ic"></span><span class="nm"></span><span class="pr"></span><span class="ds"></span>';
       b.querySelector('.ic').textContent = ic; b.querySelector('.nm').textContent = nm; b.querySelector('.pr').textContent = `🪙 ${pr} · 보유 ${Save.inv[k]}`; b.querySelector('.ds').textContent = ds;
@@ -3060,7 +3084,7 @@ function drawPrevOn(c, ch, col, eq) { const x = c.getContext('2d'); x.setTransfo
 function drawPrev() { drawPrevNow(); }
 function rollBox() { const r = Math.random() * 100, rar = r < 4 ? 'l' : r < 18 ? 'e' : r < 50 ? 'r' : 'c';
   let pool = allCos().filter(([t, k]) => (catOf(t)[k][3] || 'c') === rar); if (!pool.length) pool = allCos(); return pick(pool); }
-function openBox() { if (boxBusy) return; if (Save.coins < BOX_PRICE) { Snd.bad(); return; } Save.coins -= BOX_PRICE; persist(); setCoins(); boxBusy = true;
+function openBox(free) { if (boxBusy) return; if (free === true) { if (!(Save.inv.fbox > 0)) { Snd.bad(); return; } Save.inv.fbox--; } else { if (Save.coins < BOX_PRICE) { Snd.bad(); return; } Save.coins -= BOX_PRICE; } persist(); setCoins(); boxBusy = true;
   const [t, k] = rollBox(), it = catOf(t)[k], rar = it[3] || 'c', has = ownList(t).includes(k), refund = { c: 30, r: 60, e: 120, l: 250 }[rar];
   if (has) Save.coins += refund; else ownList(t).push(k); persist();
   const ov = $('boxOv'); ov.classList.remove('hidden'); ov.className = 'boxov stage1'; ov.style.setProperty('--rc', RAR[rar][1]);
@@ -3176,7 +3200,7 @@ $('backBtn').onclick = goHub;
 $('muteBtn').onclick = () => { Snd.init(); Snd.setMuted(!Snd.muted); $('muteBtn').textContent = Snd.muted ? '🔇' : '🔊'; };
 const KEYMAP = { Space: 'A', Enter: 'A', KeyZ: 'A', ArrowLeft: 'L', KeyA: 'L', ArrowRight: 'R', ArrowUp: 'U', KeyW: 'U', ArrowDown: 'D', KeyS: 'D' };
 const mapKey = e => { if (cur && cur.id === 'dance') { if (e.code.startsWith('Key')) return 'K' + e.code.slice(3); if (e.code === 'Space') return state === 'play' ? 'KSP' : 'A'; if (e.code === 'Enter') return 'A'; return null; } return KEYMAP[e.code]; };
-const officeFree = () => state === 'hub' && $('onbOv').classList.contains('hidden') && $('shopOv').classList.contains('hidden') && $('rankOv').classList.contains('hidden') && $('nickOv').classList.contains('hidden');
+const officeFree = () => state === 'hub' && !document.querySelector('.sxov') && $('onbOv').classList.contains('hidden') && $('shopOv').classList.contains('hidden') && $('rankOv').classList.contains('hidden') && $('nickOv').classList.contains('hidden');
 addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
   if (officeFree()) { if (!e.repeat || /Arrow|Key[WASD]/.test(e.code)) { Snd.init(); if (Office.key(e.code, true)) e.preventDefault(); } else if (/Space/.test(e.code)) e.preventDefault(); return; }
@@ -3278,10 +3302,10 @@ async function initRank() {
 }
 let rankTab = 'total';
 function refreshRankUI() { if (state === 'hub') renderHub(); if (!$('rankOv').classList.contains('hidden')) renderRank(); }
-function openRank(tab) { rankTab = tab || 'total'; $('rankOv').classList.remove('hidden'); renderRank(); }
+function openRank(tab) { rankTab = tab || 'week'; $('rankOv').classList.remove('hidden'); renderRank(); }
 function renderRank() {
   const tabs = $('rkTabs'); tabs.innerHTML = '';
-  [['total', '전체']].concat(GAMES.map(g2 => [g2.id, g2.short])).forEach(([id, label]) => { const b = document.createElement('button'); b.className = 'rtab' + (rankTab === id ? ' on' : ''); b.textContent = label; b.onclick = () => { rankTab = id; renderRank(); }; tabs.appendChild(b); });
+  [['week', '📅 이번 주'], ['total', '전체'], ['duel', '⚔️ 대결']].concat(GAMES.map(g2 => [g2.id, g2.short])).forEach(([id, label]) => { const b = document.createElement('button'); b.className = 'rtab' + (rankTab === id ? ' on' : ''); b.textContent = label; b.onclick = () => { rankTab = id; renderRank(); }; tabs.appendChild(b); });
   const list = $('rkList'), note = $('rkNote'); list.innerHTML = ''; note.textContent = '';
   $('rkNick').classList.toggle('hidden', !(Rank.mode === 'fb' && Rank.on)); $('rkNick').textContent = `✏️ ${Rank.nick || '닉네임 정하기'}`;
   if (Rank.mode === 'fb' && !Rank.on) note.textContent = Rank.fbFail ? '랭킹 서버(Firebase)에 연결하지 못했어요. 인터넷 연결이나 Firebase 설정을 확인해 주세요.' : '랭킹 서버에 연결하는 중이에요…';
@@ -3292,12 +3316,14 @@ function renderRank() {
   else if (Rank.err) note.textContent = '랭킹을 불러오지 못했어요. 잠시 후 다시 열어 주세요.';
   let rows;
   if (rankTab === 'total') rows = Rank.totalList().map(r => ({ id: r.id, val: `${r.pts}점`, sub: `🥇${r.g[0]} 🥈${r.g[1]} 🥉${r.g[2]}` }));
+  else if (rankTab === 'week') rows = Rank.weekList().map(r => ({ id: r.id, val: `${r.pts}점`, sub: `🥇${r.g[0]} 🥈${r.g[1]} 🥉${r.g[2]}` }));
+  else if (rankTab === 'duel') rows = Rank.duelList().map(r => ({ id: r.id, val: `${r.w}승`, sub: `${r.w}승 ${r.l}패 · 승률 ${Math.round(r.w / Math.max(1, r.w + r.l) * 100)}%` }));
   else { const gd = GAMES.find(g2 => g2.id === rankTab); rows = Rank.sportList(gd).map(r => ({ id: r.id, val: gd.fmt(r.sc), sub: MEDAL[medalOf(gd, r.sc)] })); }
-  $('rkTitle').textContent = rankTab === 'total' ? '🏆 전체 랭킹 · 메달 점수 (금3 은2 동1)' : `🏆 ${GAMES.find(g2 => g2.id === rankTab).name} 랭킹`;
+  $('rkTitle').textContent = rankTab === 'total' ? '🏆 전체 랭킹 · 메달 점수 (금3 은2 동1)' : rankTab === 'week' ? `📅 이번 주 리그 · ${Rank.weekLabel()} (월요일 0시 초기화)` : rankTab === 'duel' ? '⚔️ 대결 랭킹 · 승리 수' : `🏆 ${GAMES.find(g2 => g2.id === rankTab).name} 랭킹`;
   if (!rows.length) { const li = document.createElement('div'); li.className = 'rrow empty'; li.textContent = Rank.on ? '아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!' : '아직 기록이 없어요.'; list.appendChild(li); return; }
   rows.slice(0, 100).forEach((r, i) => { const li = document.createElement('div'); li.className = 'rrow' + (r.id === Rank.me ? ' me' : '');
     const n = document.createElement('span'); n.className = 'rn'; n.textContent = i < 3 ? ['🥇', '🥈', '🥉'][i] : String(i + 1);
-    const nm = document.createElement('span'); nm.className = 'rname'; const dd = Rank.merged().find(x2 => x2.id === r.id), ck = dd && CHARS[dd.ch] ? dd.ch : 'kasan', fi = document.createElement('img'); fi.className = 'rface'; fi.src = charURL('plain', ck, null, ''); nm.append(fi, document.createTextNode(Rank.name(r.id) + (r.id === Rank.me ? ' (나)' : '')));
+    const nm = document.createElement('span'); nm.className = 'rname'; const dd = Rank.merged().find(x2 => x2.id === r.id), ck = dd && CHARS[dd.ch] ? dd.ch : 'kasan', fi = document.createElement('img'); fi.className = 'rface'; fi.src = charURL('plain', ck, null, ''); nm.append(fi, document.createTextNode((Rank.crown(r.id) || '') + Rank.name(r.id) + (r.id === Rank.me ? ' (나)' : '')));
     const sb = document.createElement('span'); sb.className = 'rsub'; sb.textContent = r.sub;
     const v = document.createElement('span'); v.className = 'rval'; v.textContent = r.val;
     li.append(n, nm, sb, v); list.appendChild(li); });
@@ -3305,7 +3331,7 @@ function renderRank() {
 $('rkNick').onclick = askNick;
 $('rkClose').onclick = () => $('rankOv').classList.add('hidden');
 $('rankOv').addEventListener('click', e => { if (e.target.id === 'rankOv') $('rankOv').classList.add('hidden'); });
-$('heroRank').onclick = () => openRank('total');
+$('heroRank').onclick = () => openRank('week');
 Office.bind(heroC);
 Office.O.onGame = gid => { const gd = GAMES.find(x => x.id === gid); if (gd) { Snd.tone(880, .06, 'square', .06); setTimeout(() => openGame(gd), 120); } };
 Office.O.onCoin = n => { Save.coins += n; persist(); setCoins(); };
@@ -3335,6 +3361,162 @@ initRank();
 renderHub(); sizeHero(); requestAnimationFrame(frame);
 window.__S = { World, Office, PX, GAMES, openGame, begin, get inst() { return inst; }, get state() { return state; }, Save, goHub, openShop, renderHub };
 setCoins();
+
+/* ===== 출석 · 미션 · 주간 리그 · 실시간 대결(오목) ===== */
+const DAYMS = 864e5, KSTMS = 9 * 36e5;
+const kday = (off = 0) => new Date(Math.floor((Office.now() + KSTMS) / DAYMS) * DAYMS + off * DAYMS).toISOString().slice(0, 10);
+const kweek = (off = 0) => { const d = new Date(Math.floor((Office.now() + KSTMS) / DAYMS) * DAYMS + off * 7 * DAYMS), dw = (d.getUTCDay() + 6) % 7; return new Date(d.getTime() - dw * DAYMS).toISOString().slice(0, 10); };
+const seedRnd = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; };
+function sxToast(txt) { Office.O.toasts.push({ txt, t: 0 }); }
+function sxPanel(title, build, cls = '') { sxClose(); const ov = document.createElement('div'); ov.className = 'wpanel sxov'; ov.innerHTML = `<div class="wbox ${cls}"><div class="wtt"></div><div class="sxbody"></div><button class="wx">닫기 ✕</button></div>`;
+  ov.querySelector('.wtt').textContent = title; ov.querySelector('.wx').onclick = sxClose; ov.addEventListener('pointerdown', e => { if (e.target === ov) sxClose(); }); build(ov.querySelector('.sxbody'), ov); document.body.appendChild(ov); Office.clearKeys(); return ov; }
+function sxClose() { document.querySelectorAll('.sxov:not(.sxkeep)').forEach(e => e.remove()); }
+
+/* ---------- 출석 ---------- */
+DECO.hat.attcrown = ['개근 왕관 (30일 출석)', '👑', 0, 'l', 1, 'att'];
+{ const rb = rollBox; rollBox = function () { let r; for (let i = 0; i < 20; i++) { r = rb(); if (r[1] !== 'attcrown') break; } return r; }; }
+Save.att = Object.assign({ last: '', streak: 0, total: 0 }, Save.att); Save.inv.fbox = Save.inv.fbox || 0;
+const ATT_REWARD = n => n === 30 ? ['👑 개근 왕관 (전설)', 0, 'crown'] : n % 7 === 0 ? ['🎟️ 무료 랜덤박스 쿠폰', 0, 'box'] : n === 14 ? ['🪙 300', 300] : n % 3 === 0 ? ['🪙 60', 60] : ['🪙 30', 30];
+function checkAtt() { const today = kday(); if (Save.att.last === today) return false; Save.att.streak = Save.att.last === kday(-1) ? Save.att.streak + 1 : 1; Save.att.last = today; Save.att.total++;
+  const [lab, coin, kind] = ATT_REWARD(Save.att.streak); Save.coins += coin; if (kind === 'box') Save.inv.fbox++; if (kind === 'crown' && !Save.own.hat.includes('attcrown')) Save.own.hat.push('attcrown'); persist(); setCoins(); Rank.push && Rank.push();
+  showAtt(lab); Snd.fanfare ? Snd.fanfare() : Snd.good(); return true; }
+function attGrid(el) { const s = Save.att.streak, wk = Math.floor((s - 1) / 7) * 7; const g = document.createElement('div'); g.className = 'attg';
+  for (let i = 1; i <= 7; i++) { const n = wk + i, c = document.createElement('div'); c.className = 'attc' + (n <= s ? ' on' : '') + (n === s ? ' now' : ''); const [lab] = ATT_REWARD(n); c.innerHTML = `<b>${n}일</b><span></span><i>${n <= s ? '✔' : ''}</i>`; c.querySelector('span').textContent = lab.replace('🪙 ', '🪙'); g.appendChild(c); } el.appendChild(g); }
+function showAtt(lab) { sxPanel('📅 출석 완료!', b => { const h = document.createElement('div'); h.className = 'atth'; h.innerHTML = `<div class="big1">${Save.att.streak}일 연속 출석 🔥</div><div class="sub1"></div>`; h.querySelector('.sub1').textContent = `오늘 보상: ${lab}` + (lab.includes('쿠폰') ? ' (상점 랜덤박스에서 사용)' : lab.includes('왕관') ? ' (모자에서 착용)' : '');
+    b.appendChild(h); attGrid(b); const n = document.createElement('div'); n.className = 'wnote'; n.textContent = '하루라도 빠지면 1일부터 다시 시작해요 · 7일마다 무료 박스, 30일 개근 왕관!'; b.appendChild(n);
+    const go = document.createElement('button'); go.className = 'big'; go.textContent = '✅ 오늘의 미션 보기'; go.onclick = () => openDay(); b.appendChild(go); }); }
+
+/* ---------- 오늘의 미션 ---------- */
+Save.ms = Save.ms || {};
+function missionsFor(day) { const r = seedRnd('osan' + day), pk = a => a[Math.floor(r() * a.length)];
+  const gd = pk(GAMES.filter(g => g.id !== 'alkkagi')), goal = Math.max(1, Math.ceil(gd.medal[2] * 1.2));
+  const social = pk([{ k: 'hit', n: 3, t: '동료 3번 때리기 🔨' }, { k: 'chat', n: 2, t: '대화창에 2번 말하기 💬' }, { k: 'emote', n: 3, t: '이모티콘 3번 보내기 😆' }, { k: 'duel', n: 1, t: '⚔️ 대결 1판 하기' }, { k: 'visit', arg: 'fortress', n: 1, t: '독산성 다녀오기 ⛰️' }, { k: 'visit', arg: 'hongbo', n: 1, t: '홍보담당관 놀러가기 📢' }, { k: 'visit', arg: 'river', n: 1, t: '오산천 산책하기 🌊' }]);
+  const gen = pk([{ k: 'play', n: 3, t: '아무 종목 3판 하기 🎮' }, { k: 'play', n: 5, t: '아무 종목 5판 하기 🎮' }, { k: 'medal', n: 1, t: '아무 종목에서 메달 따기 🏅' }, { k: 'medal', n: 2, t: '메달 2번 따기 🏅' }]);
+  return [{ id: 'g', k: 'game', arg: gd.id, n: 1, goal, t: `${World.GICON[gd.id] || ''} ${gd.short} ${gd.fmt(goal)} 이상` }, Object.assign({ id: 's' }, social), Object.assign({ id: 'p' }, gen)]; }
+function msState() { const day = kday(); if (Save.ms.day !== day) Save.ms = { day, p: {}, done: {}, bonus: false }; return Save.ms; }
+function msEvent(k, arg, val) { const st = msState(); let ch = false;
+  for (const m of missionsFor(st.day)) { if (st.done[m.id] || m.k !== k) continue; if (m.arg && m.arg !== arg) continue; if (k === 'game' && !(val >= m.goal)) continue;
+    st.p[m.id] = (st.p[m.id] || 0) + 1; ch = true; if (st.p[m.id] >= m.n) { st.done[m.id] = 1; Save.coins += 20; sxToast(`✅ 미션 완료! ${m.t.replace(/\s*[^\s]*$/, '')} +20🪙`); Snd.good(); } }
+  if (ch && !st.bonus && Object.keys(st.done).length >= 3) { st.bonus = true; Save.coins += 50; setTimeout(() => { sxToast('🎉 오늘의 미션 올클리어! 보너스 +50🪙'); Snd.fanfare ? Snd.fanfare() : Snd.cheer(); }, 1600); }
+  if (ch) { persist(); setCoins(); dayBadge(); } }
+function dayBadge() { const st = msState(), n = Object.keys(st.done).length, el = $('dayBadge'); if (!el) return; el.textContent = n >= 3 ? '✔' : `${n}/3`; el.classList.toggle('ok', n >= 3); }
+function openDay() { const st = msState(); sxPanel('📅 출석 · 오늘의 미션', b => {
+    const h = document.createElement('div'); h.className = 'atth'; h.innerHTML = `<div class="big1">🔥 ${Save.att.streak}일 연속 출석</div><div class="sub1">누적 ${Save.att.total}일 · 다음 출석은 내일 0시부터</div>`; b.appendChild(h); attGrid(b);
+    const t = document.createElement('div'); t.className = 'whead'; t.textContent = '✅ 오늘의 미션 (매일 0시에 바뀌어요 · 개당 20🪙, 올클리어 +50🪙)'; b.appendChild(t);
+    for (const m of missionsFor(st.day)) { const p = Math.min(m.n, st.p[m.id] || 0), d = !!st.done[m.id], row = document.createElement('div'); row.className = 'msr' + (d ? ' done' : '');
+      row.innerHTML = `<div class="mt"></div><div class="mb"><i style="width:${p / m.n * 100}%"></i></div><div class="mp">${d ? '완료 ✔' : `${p}/${m.n}`}</div>`; row.querySelector('.mt').textContent = m.t; b.appendChild(row); }
+    const bn = document.createElement('div'); bn.className = 'wnote'; bn.textContent = st.bonus ? '🎉 오늘 올클리어! 내일 또 만나요' : `올클리어까지 ${3 - Object.keys(st.done).length}개 남았어요`; b.appendChild(bn); }, 'dayp'); }
+
+/* ---------- 주간 리그 ---------- */
+Save.wk = Save.wk || { id: '', b: {} }; Save.duel = Object.assign({ w: 0, l: 0 }, Save.duel);
+function weekPts(b) { let pts = 0; const g = [0, 0, 0]; for (const gd of GAMES) { const m = medalOf(gd, b[gd.id] || 0); if (m) { pts += m; g[3 - m]++; } } return { pts, g }; }
+function ensureWeek() { const w = kweek(); if (Save.wk.id !== w) { if (Save.wk.id) { const { pts, g } = weekPts(Save.wk.b); Save.pwk = { id: Save.wk.id, pts, g }; } Save.wk = { id: w, b: {} }; persist(); } }
+ensureWeek();
+{ const base = Rank.summary; Rank.summary = function () { ensureWeek(); const o = base.call(this), { pts, g } = weekPts(Save.wk.b); Object.assign(o, { w: Save.wk.id, wb: Save.wk.b, wpts: pts, wg: g, d: { w: Save.duel.w, l: Save.duel.l } });
+    if (Save.pwk) Object.assign(o, { pw: Save.pwk.id, pwpts: Save.pwk.pts, pwg: Save.pwk.g }); return o; }; }
+Rank.weekLabel = () => { const w = kweek(), e = new Date(new Date(w).getTime() + 6 * DAYMS).toISOString().slice(5, 10); return `${w.slice(5).replace('-', '/')}~${e.replace('-', '/')}`; };
+Rank.weekList = function () { const w = kweek(); return this.merged().filter(d => d.w === w && this.num(d.wpts) && d.wpts > 0).map(d => ({ id: d.id, pts: d.wpts, g: Array.isArray(d.wg) ? d.wg : [0, 0, 0] })).sort((a, b) => b.pts - a.pts || b.g[0] - a.g[0] || b.g[1] - a.g[1]); };
+Rank.duelList = function () { return this.merged().filter(d => d.d && this.num(d.d.w) && (d.d.w + (d.d.l || 0)) > 0).map(d => ({ id: d.id, w: d.d.w, l: d.d.l || 0 })).sort((a, b) => b.w - a.w || a.l - b.l); };
+let crownCache = { t: 0, m: {} };
+Rank.crown = function (id) { if (!id) return ''; const now = Date.now(); if (now - crownCache.t > 5000) { const lw = kweek(-1), arr = [];
+    for (const d of this.merged()) { if (d.w === lw && this.num(d.wpts)) arr.push([d.id, d.wpts, (d.wg || [0])[0]]); else if (d.pw === lw && this.num(d.pwpts)) arr.push([d.id, d.pwpts, (d.pwg || [0])[0]]); }
+    arr.sort((a, b) => b[1] - a[1] || b[2] - a[2]); crownCache = { t: now, m: {} }; arr.filter(r => r[1] > 0).slice(0, 3).forEach((r, i) => crownCache.m[r[0]] = ['👑', '🥈', '🥉'][i]); }
+  return crownCache.m[id] || ''; };
+
+/* ---------- 게임 결과 훅 ---------- */
+{ const base = finish; finish = function () { base(); try { ensureWeek(); const s = inst.score || 0, id = cur.id; if (s > (Save.wk.b[id] || 0)) { Save.wk.b[id] = s; persist(); Rank.push(); }
+    msEvent('play'); msEvent('game', id, s); if (medalOf(cur, s) > 0) msEvent('medal'); } catch (e) { console.warn(e); } }; }
+{ const oc = Office.O.onCoin; Office.O.onCoin = n => { oc(n); msEvent('hit'); }; }
+{ const sy = Office.say; Office.say = (t) => { const ok = sy(t); if (ok) msEvent('chat'); return ok; }; const em = Office.emote; Office.emote = e => { em(e); msEvent('emote'); }; }
+Office.O.onMap = id => msEvent('visit', id);
+
+/* ---------- 실시간 대결: 오목 ---------- */
+const N = 15, TURN = 30;
+const D = { mid: null, data: null, role: null, ref: null, cb: null, ov: null, cv: null, hover: null, waiting: null, invRef: null, awarded: JSON.parse(localStorage.getItem('osanDuelDone') || '[]'), emo: {} };
+const myNick = () => (Rank.nick || CHARS[curChar()].name).slice(0, 12);
+const TS = () => firebase.database.ServerValue.TIMESTAMP;
+function duelReady() { return !!(Office.O.db && Office.O.uid && Office.O.on); }
+Office.O.onPerson = (id, p) => { Snd.click && Snd.click();
+  sxPanel(`${p.n}`, b => { const items = [];
+    if (p.du) items.push(['👀 대결 구경하기', '지금 진행 중인 대결을 볼 수 있어요', () => { sxClose(); openMatch(p.du, 'spec'); }]);
+    else items.push(['⚫ 오목 도전하기', '15×15 · 다섯 개를 먼저 이으면 승리! 이기면 +20🪙', () => challenge(id, p, 'omok')]);
+    items.push(['🥏 알까기 대결', '곧 오픈 예정이에요', null], ['👋 손 흔들기', '', () => { sxClose(); Office.emote('👋'); }]);
+    const L = document.createElement('div'); L.className = 'wlist'; for (const [l, s, fn] of items) { const bt = document.createElement('button'); bt.className = 'witem' + (fn ? '' : ' off'); bt.innerHTML = '<b></b><span></span>'; bt.querySelector('b').textContent = l; bt.querySelector('span').textContent = s; if (fn) bt.onclick = fn; else bt.disabled = true; L.appendChild(bt); } b.appendChild(L); }); };
+function challenge(id, p, g) { if (!duelReady()) { sxClose(); sxToast('실시간 서버에 연결된 상태에서만 대결할 수 있어요'); return; } if (D.mid) { sxToast('이미 대결 중이에요'); return; }
+  const db = Office.O.db, me = Office.O.uid; db.ref(`inv/${id}/${me}`).set({ g, n: myNick(), c: curChar(), t: TS() }); const rr2 = db.ref(`resp/${me}/${id}`); rr2.remove(); let left = 15, done = false;
+  const ov = sxPanel('⚔️ 대결 신청', b => { b.innerHTML = `<div class="atth"><div class="big1"></div><div class="sub1">상대가 수락하면 바로 시작해요 · <b class="cd">15</b>초</div></div>`; b.querySelector('.big1').textContent = `${p.n}님에게 오목 대결을 신청했어요!`; }); ov.classList.add('sxkeep');
+  ov.querySelector('.wx').textContent = '신청 취소'; ov.querySelector('.wx').onclick = () => fin('cancel');
+  const tick = setInterval(() => { left--; const c = ov.querySelector('.cd'); if (c) c.textContent = left; if (left <= 0) fin('timeout'); }, 1000);
+  const cb = rr2.on('value', s => { const v = s.val(); if (!v || done) return; if (v.r === 'ok' && v.mid) { fin(); openMatch(v.mid, 'play'); } else if (v.r === 'no') fin('no'); else if (v.r === 'busy') fin('busy'); });
+  function fin(why) { if (done) return; done = true; clearInterval(tick); rr2.off('value', cb); rr2.remove(); db.ref(`inv/${id}/${me}`).remove(); ov.remove();
+    if (why === 'no') sxToast(`${p.n}님이 다음에 하재요 😢`); if (why === 'busy') sxToast(`${p.n}님은 다른 대결 중이에요`); if (why === 'timeout') sxToast('응답이 없어서 신청이 취소됐어요'); } }
+function listenInvites() { const db = Office.O.db, me = Office.O.uid; if (!db || !me || D.invRef) return; D.invRef = db.ref(`inv/${me}`);
+  D.invRef.on('child_added', s => { const from = s.key, v = s.val() || {}; if (!v.t || Office.now() - v.t > 20000) { s.ref.remove(); return; }
+    const reply = r => { db.ref(`resp/${from}/${me}`).set(r); db.ref(`inv/${me}/${from}`).remove(); };
+    if (D.mid) { reply({ r: 'busy' }); return; }
+    const name = String(v.n || '친구').slice(0, 12); let left = 15, done = false; Snd.tone(880, .1, 'square', .08); Snd.tone(1175, .12, 'square', .08, null, .12);
+    const ov = sxPanel('⚔️ 대결 신청이 왔어요!', b => { b.innerHTML = `<div class="atth"><div class="big1"></div><div class="sub1"><b class="cd">15</b>초 안에 골라 주세요</div></div><div class="row"><button class="big" id="dYes">수락하기</button><button class="big alt" id="dNo">다음에</button></div>`;
+      b.querySelector('.big1').textContent = `${name}님이 ⚫ 오목 대결을 신청했어요!`; }); ov.classList.add('sxkeep'); ov.querySelector('.wx').style.display = 'none';
+    const end = () => { done = true; clearInterval(tk); ov.remove(); };
+    const tk = setInterval(() => { left--; const c = ov.querySelector('.cd'); if (c) c.textContent = left; if (left <= 0 && !done) { end(); reply({ r: 'no' }); } }, 1000);
+    ov.querySelector('#dNo').onclick = () => { if (done) return; end(); reply({ r: 'no' }); };
+    ov.querySelector('#dYes').onclick = () => { if (done) return; end(); const ref2 = db.ref('duel').push(), mid = ref2.key, black = Math.random() < .5 ? from : me;
+      ref2.set({ g: 'omok', a: from, b: me, an: name, bn: myNick(), ac: CHARS[v.c] ? v.c : 'kasan', bc: curChar(), black, st: 'play', t: TS() }); reply({ r: 'ok', mid }); openMatch(mid, 'play'); }; }); }
+function openMatch(mid, role) { closeMatch(); const db = Office.O.db; if (!db) return; D.mid = role === 'play' ? mid : null; D.role = role; D.data = null; D.emo = {}; if (role === 'play') { Office.O.du = mid; Office.refreshMe(); }
+  const ov = document.createElement('div'); ov.className = 'wpanel sxov sxkeep duelov'; ov.innerHTML = `<div class="wbox duelbox"><div class="dtop"><div class="dp" id="dpA"></div><div class="dmid"><div class="dturn"></div><div class="dtime"></div></div><div class="dp" id="dpB"></div></div>
+    <canvas class="dboard" width="600" height="600"></canvas><div class="demo"></div><div class="dbtm"><button class="big alt" id="dQuit"></button></div></div>`; document.body.appendChild(ov); D.ov = ov; D.cv = ov.querySelector('canvas');
+  const E = ov.querySelector('.demo'); if (role === 'play') for (const e of ['😏', '👍', '😱', '😭', '🔥', '🤝']) { const b = document.createElement('button'); b.className = 'emo'; b.textContent = e; b.onclick = () => db.ref(`duel/${mid}/emo/${Office.O.uid}`).set({ e, t: TS() }); E.appendChild(b); }
+  ov.querySelector('#dQuit').textContent = role === 'play' ? '🏳️ 기권' : '닫기'; ov.querySelector('#dQuit').onclick = () => { if (role === 'play' && D.data && D.data.st === 'play') { if (confirmQuit()) endMatch(oppOf(), 'resign'); } else closeMatch(); };
+  D.cv.addEventListener('pointermove', e => { const p = cellAt(e); D.hover = p; drawBoard(); }); D.cv.addEventListener('pointerleave', () => { D.hover = null; drawBoard(); });
+  D.cv.addEventListener('pointerdown', e => { const p = cellAt(e); if (p) place(p[0], p[1]); });
+  D.ref = db.ref(`duel/${mid}`); D.cb = D.ref.on('value', s => { const v = s.val(); if (!v) return; const prevN = D.data ? movesOf(D.data).length : 0; D.data = v; const n = movesOf(v).length; if (n > prevN && D.data) Snd.tone(n % 2 ? 520 : 440, .05, 'square', .07);
+    for (const u in v.emo || {}) { const em = v.emo[u]; if (em && em.t && (!D.emo[u] || D.emo[u].t !== em.t) && Office.now() - em.t < 4000) { D.emo[u] = { e: em.e, t: em.t, show: performance.now() }; } }
+    checkEnd(); renderTop(); drawBoard(); });
+  D.timer = setInterval(() => { renderTop(); autoTurn(); }, 250); }
+const confirmQuit = () => { const b = D.ov.querySelector('#dQuit'); if (b.dataset.arm) return true; b.dataset.arm = 1; b.textContent = '정말 기권할까요? 한 번 더 누르기'; setTimeout(() => { if (b.isConnected) { delete b.dataset.arm; b.textContent = '🏳️ 기권'; } }, 2500); return false; };
+function closeMatch() { if (D.ref) D.ref.off('value', D.cb); clearInterval(D.timer); if (D.ov) D.ov.remove(); D.ref = D.ov = D.data = null; if (D.mid) { D.mid = null; Office.O.du = ''; Office.refreshMe(); } }
+const movesOf = v => { const m = v && v.moves ? v.moves : {}; return Object.keys(m).map(k => [+k, m[k]]).sort((a, b) => a[0] - b[0]).map(x => x[1]); };
+const myColor = () => !D.data ? null : D.data.black === Office.O.uid ? 'B' : (D.data.a === Office.O.uid || D.data.b === Office.O.uid) ? 'W' : null;
+const turnColor = () => movesOf(D.data).length % 2 === 0 ? 'B' : 'W';
+const oppOf = () => D.data.a === Office.O.uid ? D.data.b : D.data.a;
+const uidOf = c => c === 'B' ? D.data.black : (D.data.black === D.data.a ? D.data.b : D.data.a);
+function gridOf() { const gr = Array.from({ length: N }, () => Array(N).fill(null)); movesOf(D.data).forEach((m, i) => { if (m && m.x >= 0 && m.x < N && m.y >= 0 && m.y < N) gr[m.y][m.x] = i % 2 ? 'W' : 'B'; }); return gr; }
+function five(gr, x, y) { const c = gr[y][x]; if (!c) return false; for (const [dx, dy] of [[1, 0], [0, 1], [1, 1], [1, -1]]) { let n = 1; for (const s of [1, -1]) { let k = 1; while (true) { const xx = x + dx * k * s, yy = y + dy * k * s; if (xx < 0 || yy < 0 || xx >= N || yy >= N || gr[yy][xx] !== c) break; n++; k++; } } if (n >= 5) return true; } return false; }
+function cellAt(e) { const r = D.cv.getBoundingClientRect(), s = r.width / (N + 1), x = Math.round((e.clientX - r.left) / s) - 1, y = Math.round((e.clientY - r.top) / s) - 1; return x >= 0 && y >= 0 && x < N && y < N ? [x, y] : null; }
+function place(x, y) { if (D.role !== 'play' || !D.data || D.data.st !== 'play' || turnColor() !== myColor()) return; const gr = gridOf(); if (gr[y][x]) return; const n = movesOf(D.data).length;
+  Office.O.db.ref(`duel/${D.mid}/moves/${n}`).set({ x, y, t: TS() }); gr[y][x] = myColor(); if (five(gr, x, y)) endMatch(Office.O.uid, 'five'); }
+function endMatch(winner, why) { if (!D.data || D.data.st !== 'play') return; Office.O.db.ref(`duel/${D.data.mid || D.mid}`).update({ st: 'end', w: winner, why }); }
+function turnStart() { const mv = movesOf(D.data); return mv.length ? (mv[mv.length - 1].t || D.data.t) : D.data.t; }
+function autoTurn() { if (!D.data || D.data.st !== 'play' || D.role !== 'play') return; const left = TURN - (Office.now() - turnStart()) / 1000;
+  if (turnColor() === myColor() && left <= 0 && !D.autoT) { D.autoT = 1; setTimeout(() => D.autoT = 0, 1500); const gr = gridOf(), mv = movesOf(D.data), last = mv[mv.length - 1] || { x: 7, y: 7 }; let best = null;
+    for (let r = 1; r < N && !best; r++) for (let i = 0; i < 40 && !best; i++) { const xx = last.x + Math.round(rand(-r, r)), yy = last.y + Math.round(rand(-r, r)); if (xx >= 0 && yy >= 0 && xx < N && yy < N && !gr[yy][xx]) best = [xx, yy]; }
+    if (best) { sxToast('⏰ 시간 초과! 자동으로 뒀어요'); place(best[0], best[1]); } }
+  if (turnColor() !== myColor() && left <= -15) endMatch(Office.O.uid, 'timeout'); }
+function checkEnd() { const v = D.data; if (!v || v.st !== 'end') return; const me = Office.O.uid, mid = D.ref && D.ref.key; if (D.role === 'play' && mid && !D.awarded.includes(mid)) { D.awarded.push(mid); D.awarded = D.awarded.slice(-60); localStorage.setItem('osanDuelDone', JSON.stringify(D.awarded));
+    const win = v.w === me; if (win) { Save.duel.w++; Save.coins += 20; Snd.fanfare ? Snd.fanfare() : Snd.cheer(); Office.brag(`${myNick()}님이 ${(v.a === me ? v.bn : v.an)}님을 오목으로 이겼어요! ⚔️`); } else { Save.duel.l++; Save.coins += 5; Snd.sad ? Snd.sad() : Snd.bad(); }
+    persist(); setCoins(); Rank.push(); msEvent('duel'); Office.O.du = ''; Office.refreshMe(); D.mid = null; }
+  const q = D.ov && D.ov.querySelector('#dQuit'); if (q && !q.dataset.endset) { q.dataset.endset = 1; q.textContent = '닫기'; q.onclick = closeMatch;
+    if (D.role === 'play') { const re = document.createElement('button'); re.className = 'big'; re.textContent = '🔁 한 판 더'; re.onclick = () => { const opp = v.a === me ? v.b : v.a, op = Office.O.others[opp]; closeMatch(); if (op) challenge(opp, op, 'omok'); else sxToast('상대가 시청을 떠났어요'); }; q.before(re); } } }
+function renderTop() { const v = D.data, ov = D.ov; if (!v || !ov) return; const me = Office.O.uid, now = performance.now();
+  for (const [el, u, n, c] of [[ov.querySelector('#dpA'), v.a, v.an, v.ac], [ov.querySelector('#dpB'), v.b, v.bn, v.bc]]) { const col = v.black === u ? 'B' : 'W', turn = v.st === 'play' && turnColor() === col, em = D.emo[u];
+    el.className = 'dp' + (turn ? ' turn' : '') + (v.st === 'end' && v.w === u ? ' win' : '');
+    el.innerHTML = `<img alt=""><div><b></b><span>${col === 'B' ? '⚫ 흑 (선공)' : '⚪ 백'}${u === me ? ' · 나' : ''}</span></div>${em && now - em.show < 2500 ? `<em class="dem">${em.e}</em>` : ''}`; el.querySelector('img').src = charURL('plain', CHARS[c] ? c : 'kasan', null, ''); el.querySelector('b').textContent = String(n || '').slice(0, 12); }
+  const t = ov.querySelector('.dturn'), tm = ov.querySelector('.dtime');
+  if (v.st === 'end') { const win = v.w === me, why = { five: '다섯 개 완성!', resign: '상대 기권', timeout: '시간 초과' }[v.why] || ''; t.textContent = D.role === 'spec' ? `${v.w === v.a ? v.an : v.bn} 승리! 🏆` : win ? '🏆 승리!' : '😢 패배…'; tm.textContent = why + (D.role === 'play' ? (win ? ' · +20🪙' : ' · 참가상 +5🪙') : ''); return; }
+  const left = Math.max(0, Math.ceil(TURN - (Office.now() - turnStart()) / 1000)), mine = turnColor() === myColor(); t.textContent = D.role === 'spec' ? `👀 관전 중 · ${turnColor() === 'B' ? '⚫ 흑' : '⚪ 백'} 차례` : mine ? '내 차례예요!' : '상대 차례…'; tm.textContent = `⏱ ${left}초`; tm.classList.toggle('low', left <= 8); }
+function drawBoard() { const c = D.cv; if (!c || !D.data) return; const g = c.getContext('2d'), S = c.width, s = S / (N + 1); g.clearRect(0, 0, S, S);
+  const bg = g.createLinearGradient(0, 0, S, S); bg.addColorStop(0, '#e7c38a'); bg.addColorStop(1, '#d4a868'); g.fillStyle = bg; g.fillRect(0, 0, S, S);
+  g.strokeStyle = 'rgba(60,40,20,.7)'; g.lineWidth = 1.2; for (let i = 0; i < N; i++) { g.beginPath(); g.moveTo(s, s * (i + 1)); g.lineTo(s * N, s * (i + 1)); g.stroke(); g.beginPath(); g.moveTo(s * (i + 1), s); g.lineTo(s * (i + 1), s * N); g.stroke(); }
+  g.fillStyle = 'rgba(60,40,20,.85)'; for (const [x, y] of [[3, 3], [11, 3], [7, 7], [3, 11], [11, 11]]) { g.beginPath(); g.arc(s * (x + 1), s * (y + 1), 3.5, 0, 7); g.fill(); }
+  const mv = movesOf(D.data), gr = gridOf(); mv.forEach((m, i) => { const x = s * (m.x + 1), y = s * (m.y + 1), r = s * .44, b = i % 2 === 0; const gg = g.createRadialGradient(x - r * .35, y - r * .35, r * .1, x, y, r); if (b) { gg.addColorStop(0, '#6a6a72'); gg.addColorStop(1, '#0e0e12'); } else { gg.addColorStop(0, '#ffffff'); gg.addColorStop(1, '#cfd3da'); }
+    g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.arc(x + 1.5, y + 2, r, 0, 7); g.fill(); g.fillStyle = gg; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); if (i === mv.length - 1) { g.fillStyle = '#e5484d'; g.beginPath(); g.arc(x, y, r * .22, 0, 7); g.fill(); } });
+  const h = D.hover; if (h && D.role === 'play' && D.data.st === 'play' && turnColor() === myColor() && !gr[h[1]][h[0]]) { g.globalAlpha = .45; g.fillStyle = myColor() === 'B' ? '#111' : '#fff'; g.beginPath(); g.arc(s * (h[0] + 1), s * (h[1] + 1), s * .44, 0, 7); g.fill(); g.globalAlpha = 1; } }
+
+/* ---------- 시작 ---------- */
+dayBadge(); $('dayBtn').onclick = () => { Snd.init(); openDay(); };
+{ let tries = 0; const iv = setInterval(() => { tries++; if (state === 'hub' && Save.onb && $('onbOv').classList.contains('hidden') && document.getElementById('splash') == null || tries > 60) { clearInterval(iv); if (Save.onb) setTimeout(checkAtt, 600); } }, 1000); }
+{ const iv = setInterval(() => { if (duelReady()) { clearInterval(iv); listenInvites(); } }, 1500); }
+setInterval(() => { if (msState().day && $('dayBadge')) dayBadge(); }, 60000);
 
 }
 </script>
