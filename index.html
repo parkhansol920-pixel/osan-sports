@@ -399,6 +399,19 @@ button{font:inherit;color:inherit}
 .dboard{width:100%;aspect-ratio:1;border-radius:8px;display:block;touch-action:none;cursor:pointer}
 .demo{display:flex;gap:6px;justify-content:center;margin-top:8px}.demo .emo{width:38px!important;height:38px!important}
 .dbtm{display:flex;gap:8px;justify-content:center;margin-top:6px}.dbtm .big{margin-top:0}
+.chatH{display:flex;align-items:center;gap:6px;padding:8px 10px!important}
+.ctab{background:transparent;border:0;color:var(--sub);font-weight:700;font-size:14px;padding:5px 8px;border-radius:6px;cursor:pointer}
+.ctab.on{background:#24316a;color:var(--ink)}.ctab b{color:#5ad18a;font-weight:800}
+.chatH #chatCnt{margin-left:auto;font-size:11px!important;font-weight:500;color:var(--sub)}
+.userL{flex:1;overflow:auto;padding:6px 8px;background:var(--card)}
+.urow{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.urow:hover{background:#1a2347;border-color:var(--line)}
+.urow img{width:34px;height:34px;object-fit:contain;flex:none}
+.urow .un{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.urow .up{font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.urow .ud{margin-left:auto;font-size:11px;font-weight:700;color:#fff;background:#e5484d;border-radius:5px;padding:2px 6px;flex:none}
+.urow.me{background:rgba(79,134,255,.1)}.urow .dot{width:8px;height:8px;border-radius:50%;background:#5ad18a;flex:none}
+.uhead{font-size:11.5px;color:var(--sub);font-weight:600;padding:8px 4px 4px;letter-spacing:.04em}
 /* ================= THEME v2 : modern navy ================= */
 :root{--ink:#e8ecf6;--sub:#9aa6c4;--bg:#0d1430;--card:#141c38;--card2:#1b2650;--line:#2a3560;--acc:#4f86ff;--acc2:#3b6cf6;--gold:#f2c94c}
 html,body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif!important;color:var(--ink)!important;
@@ -509,7 +522,7 @@ button{font-family:inherit!important}
     <div class="officeL"><div class="hero"><canvas id="heroC" width="980" height="700"></canvas><div class="tapnote">👆 클릭 이동 · ⌨️ 방향키/WASD · Space 시작/🔨 · F 👊 · M 전체 지도</div></div>
       <div class="qbar" id="qbar"></div>
       <div class="emorow"><button class="emo atk" data-atk="hammer" title="뿅망치 (Space)">🔨</button><button class="emo atk" data-atk="punch" title="주먹 (F)">👊</button><span class="esep"></span><button class="emo">👋</button><button class="emo">😆</button><button class="emo">🎉</button><button class="emo">👍</button><button class="emo">❤️</button><button class="emo">😢</button></div></div>
-    <div class="chatP"><div class="chatH">💬 시청 대화 <span id="chatCnt"></span></div><div class="chatL" id="chatL"></div><button class="chatNew hidden" id="chatNew">⬇ 새 대화</button>
+    <div class="chatP"><div class="chatH"><button class="ctab on" id="ctChat">💬 대화</button><button class="ctab" id="ctUsers">👥 접속자 <b id="userCnt">1</b></button><span id="chatCnt"></span></div><div class="chatL" id="chatL"></div><div class="userL hidden" id="userL"></div><button class="chatNew hidden" id="chatNew">⬇ 새 대화</button>
       <div class="chatbar"><input id="chatIn" maxlength="40" placeholder="메시지 입력 (Enter)" autocomplete="off" enterkeyhint="send"><button id="chatGo" class="pbtn y">보내기</button></div></div>
   </div>
   <div id="emb" class="emblem"></div>
@@ -2966,7 +2979,8 @@ const Office = (() => {
     if (O.touch) { g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.arc(JX, JY, JR, 0, 7); g.fill(); g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 3; g.stroke(); const v = O.joy ? O.joy.v : [0, 0]; g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.arc(JX + v[0] * JR * .6, JY + v[1] * JR * .6, 22, 0, 7); g.fill(); }
     if (O.fade > 0) { g.fillStyle = `rgba(255,255,255,${O.fade})`; g.fillRect(0, 0, OW, OH); } }
   initMe();
-  return { now, DAY, dayStart, O, key, clearKeys, attack, log, connect, update, draw, tap, say, emote, brag, refreshMe, OW, OH, initMe, bind, go, openTravel, closePanel, interact };
+  const placeOf = (mid, x, y) => { const m = World.maps[mid]; if (!m) return ''; const r = roomOf(m, x, y); return m.short + (r && r.name !== m.short && r.name !== '복도' && r.name !== '로비' ? ' · ' + r.name : ''); };
+  return { placeOf, now, DAY, dayStart, O, key, clearKeys, attack, log, connect, update, draw, tap, say, emote, brag, refreshMe, OW, OH, initMe, bind, go, openTravel, closePanel, interact };
 })();
 
 /* ===== records & coins ===== */
@@ -3517,6 +3531,27 @@ dayBadge(); $('dayBtn').onclick = () => { Snd.init(); openDay(); };
 { let tries = 0; const iv = setInterval(() => { tries++; if (state === 'hub' && Save.onb && $('onbOv').classList.contains('hidden') && document.getElementById('splash') == null || tries > 60) { clearInterval(iv); if (Save.onb) setTimeout(checkAtt, 600); } }, 1000); }
 { const iv = setInterval(() => { if (duelReady()) { clearInterval(iv); listenInvites(); } }, 1500); }
 setInterval(() => { if (msState().day && $('dayBadge')) dayBadge(); }, 60000);
+
+/* ---------- 접속자 목록 ---------- */
+{ const tabC = $('ctChat'), tabU = $('ctUsers'), L = $('chatL'), U = $('userL'), bar = document.querySelector('.chatbar'), nw = $('chatNew'); let showU = false, lastSig = '';
+  const setTab = u => { showU = u; tabC.classList.toggle('on', !u); tabU.classList.toggle('on', u); L.classList.toggle('hidden', u); U.classList.toggle('hidden', !u); if (bar) bar.style.display = u ? 'none' : ''; if (u) { nw.classList.add('hidden'); renderUsers(true); } };
+  tabC.onclick = () => setTab(false); tabU.onclick = () => setTab(true);
+  function rowOf(id, p, me) { const r = document.createElement('div'); r.className = 'urow' + (me ? ' me' : ''); const cr = Rank.crown(me ? Rank.me : id) || '';
+    r.innerHTML = '<span class="dot"></span><img alt=""><div style="min-width:0"><div class="un"></div><div class="up"></div></div>'; r.querySelector('img').src = charURL('plain', me ? curChar() : (CHARS[p.c] ? p.c : 'kasan'), me ? undefined : null, '');
+    r.querySelector('.un').textContent = cr + (me ? myNick() + ' (나)' : p.n); r.querySelector('.up').textContent = '📍 ' + (me ? Office.placeOf(Office.O.map, Office.O.me.x, Office.O.me.y) : Office.placeOf(p.m, p.x, p.y));
+    if (me ? Office.O.du : p.du) { const d = document.createElement('span'); d.className = 'ud'; d.textContent = '⚔️ 대결 중'; r.appendChild(d); }
+    if (!me) r.onclick = () => { sxPanel(p.n, b => { const items = [['🚀 옆으로 순간이동', '📍 ' + Office.placeOf(p.m, p.x, p.y), () => { sxClose(); Office.go(p.m, p.x + 44, p.y + 6); }]];
+        if (p.du) items.push(['👀 대결 구경하기', '진행 중인 대결을 볼 수 있어요', () => { sxClose(); openMatch(p.du, 'spec'); }]); else items.push(['⚫ 오목 도전하기', '이기면 +20🪙', () => challenge(id, p, 'omok')]);
+        const LL = document.createElement('div'); LL.className = 'wlist'; for (const [l, s2, fn] of items) { const bt = document.createElement('button'); bt.className = 'witem'; bt.innerHTML = '<b></b><span></span>'; bt.querySelector('b').textContent = l; bt.querySelector('span').textContent = s2; bt.onclick = fn; LL.appendChild(bt); } b.appendChild(LL); }); };
+    return r; }
+  function renderUsers(force) { const O = Office.O, ids = Object.keys(O.others); $('userCnt').textContent = ids.length + 1; if (!showU) return;
+    const sig = JSON.stringify([O.map, O.du, Math.round(O.me.x / 64), Math.round(O.me.y / 64), ids.map(id => { const p = O.others[id]; return [id, p.n, p.c, p.m, Math.round(p.x / 64), Math.round(p.y / 64), p.du]; })]); if (!force && sig === lastSig) return; lastSig = sig;
+    U.innerHTML = ''; const h1 = document.createElement('div'); h1.className = 'uhead'; h1.textContent = `지금 시청에 ${ids.length + 1}명`; U.appendChild(h1); U.appendChild(rowOf(null, null, true));
+    const here = ids.filter(id => O.others[id].m === O.map), there = ids.filter(id => O.others[id].m !== O.map);
+    if (here.length) { const h = document.createElement('div'); h.className = 'uhead'; h.textContent = '같은 장소'; U.appendChild(h); here.forEach(id => U.appendChild(rowOf(id, O.others[id]))); }
+    if (there.length) { const h = document.createElement('div'); h.className = 'uhead'; h.textContent = '다른 장소'; U.appendChild(h); there.forEach(id => U.appendChild(rowOf(id, O.others[id]))); }
+    if (!ids.length) { const e = document.createElement('div'); e.className = 'wnote'; e.style.marginTop = '14px'; e.textContent = '지금은 혼자 있어요. 동료들을 불러 보세요! 🙌'; U.appendChild(e); } }
+  setInterval(() => { try { renderUsers(false); } catch (e) { console.error('USERS', e); } }, 1000); }
 
 }
 </script>
