@@ -3585,7 +3585,7 @@ Office.O.onPerson = (id, p) => { Snd.click && Snd.click();
   sxPanel(`${p.n}`, b => { const items = [];
     if (p.du) items.push(['👀 대결 구경하기', '지금 진행 중인 대결을 볼 수 있어요', () => { sxClose(); openMatch(p.du, 'spec'); }]);
     else items.push(['⚫ 오목 도전하기', '15×15 · 다섯 개를 먼저 이으면 승리! 이기면 +20🪙', () => challenge(id, p, 'omok')]);
-    if (!p.du) items.push(['🀄 알까기 도전하기', '장기알 8개씩 · 상대 알을 모두 떨어뜨리면 승리! 이기면 +20🪙', () => challenge(id, p, 'jg')]);
+    if (!p.du) items.push(['🀄 알까기 도전하기', '장기알 10개씩 · 상대 알을 모두 떨어뜨리면 승리! 이기면 +20🪙', () => challenge(id, p, 'jg')]);
     items.push(['🤖 까산이랑 알까기 연습', '혼자서도 연습할 수 있어요', () => jPractice()], ['👋 손 흔들기', '', () => { sxClose(); Office.emote('👋'); }]);
     const L = document.createElement('div'); L.className = 'wlist'; for (const [l, s, fn] of items) { const bt = document.createElement('button'); bt.className = 'witem' + (fn ? '' : ' off'); bt.innerHTML = '<b></b><span></span>'; bt.querySelector('b').textContent = l; bt.querySelector('span').textContent = s; if (fn) bt.onclick = fn; else bt.disabled = true; L.appendChild(bt); } b.appendChild(L); }); };
 function challenge(id, p, g) { if (!duelReady()) { sxClose(); sxToast('실시간 서버에 연결된 상태에서만 대결할 수 있어요'); return; } if (D.mid) { sxToast('이미 대결 중이에요'); return; }
@@ -3767,12 +3767,12 @@ Object.assign(window.__S, { openAwards, openQuiz, Rank });
 /* ===================== 실시간 대결: 장기알 까기 ===================== */
 const JGW = 600, JGH = 680, JX0 = 24, JY0 = 24, JX1 = 576, JY1 = 656, JSTEP = 1 / 240, JFR = 0.9962, JDEC = 1.9, JE = .9, JTURN = 30;
 /* [글자(초), 글자(한), 크기, 이름] — 크기 L: 궁 / M: 차·포·마·상 / S: 사·졸 */
-const JKIND = [['楚', '漢', 'L', '궁'], ['車', '車', 'M', '차'], ['包', '包', 'M', '포'], ['馬', '馬', 'M', '마'], ['象', '象', 'M', '상'], ['士', '士', 'S', '사'], ['卒', '兵', 'S', '졸'], ['卒', '兵', 'S', '졸']];
+const JKIND = [['楚', '漢', 'L', '궁'], ['車', '車', 'M', '차'], ['車', '車', 'M', '차'], ['馬', '馬', 'M', '마'], ['象', '象', 'M', '상'], ['士', '士', 'S', '사'], ['士', '士', 'S', '사'], ['卒', '兵', 'S', '졸'], ['卒', '兵', 'S', '졸'], ['卒', '兵', 'S', '졸']], JN = JKIND.length;
 const JSZ = { L: { r: 37, m: 1.9, pw: 1.22 }, M: { r: 29, m: 1, pw: 1 }, S: { r: 23, m: .62, pw: .82 } };
-const JPOS = [[300, 592], [88, 586], [512, 586], [190, 522], [410, 522], [300, 508], [170, 432], [430, 432]];
+const JPOS = [[300, 592], [80, 588], [520, 588], [415, 590], [185, 590], [230, 505], [370, 505], [120, 435], [300, 432], [480, 435]];
 const jInit = () => JPOS.map(([x, y]) => [x, y, 0]).concat(JPOS.map(([x, y]) => [JGW - x, JGH - y, 0]));
-const jSize = i => JSZ[JKIND[i % 8][2]];
-const jSide = i => i < 8 ? 0 : 1;
+const jSize = i => JSZ[JKIND[i % JN][2]];
+const jSide = i => i < JN ? 0 : 1;
 function jPieces(st) { return st.map(([x, y, o], i) => { const z = jSize(i); return { x, y, vx: 0, vy: 0, o: o ? 1 : 0, r: z.r, m: z.m, i, fall: o ? 9 : 0 }; }); }
 function jStep(P, ev) { for (const p of P) { if (p.o) continue; p.x += p.vx * JSTEP; p.y += p.vy * JSTEP; p.vx *= JFR; p.vy *= JFR; { const sp = Math.sqrt(p.vx * p.vx + p.vy * p.vy); if (sp < 9) p.vx = p.vy = 0; else { const k = (sp - JDEC) / sp; p.vx *= k; p.vy *= k; } }
     if (p.x < JX0 || p.x > JX1 || p.y < JY0 || p.y > JY1) { p.o = 1; p.vx = p.vy = 0; if (ev) ev.push(['out', p]); } }
@@ -3804,7 +3804,7 @@ const jMyTurn = () => J.data && J.data.st === 'play' && J.role !== 'spec' && jTu
 function openJg(mid, role) { closeJg(); if (typeof closeMatch === 'function') closeMatch(); J.role = role; J.local = role === 'ai'; J.mid = J.local ? null : mid; J.applied = 0; J.anim = null; J.st = jInit(); J.emo = {}; J.fx = []; J.endShown = false; J.sel = J.aim = null;
   if (role === 'play') { Office.O.du = mid; Office.refreshMe(); }
   const ov = document.createElement('div'); ov.className = 'wpanel sxov sxkeep duelov'; ov.innerHTML = `<div class="wbox duelbox jgbox"><div class="dtop"><div class="dp" id="jpA"></div><div class="dmid"><div class="dturn"></div><div class="dtime"></div></div><div class="dp" id="jpB"></div></div>
-    <canvas class="dboard jboard" width="${JGW}" height="${JGH}"></canvas><div class="jnote">👑 궁(큰 알): 힘 세고 무거워요 · 차·포·마·상: 보통 · 사·졸(작은 알): 가볍고 약해요<br>내 알을 꾹 누르고 뒤로 당겼다 놓기 · 한 번씩 번갈아 쏴요</div><div class="demo"></div><div class="dbtm"><button class="big alt" id="jQuit"></button></div></div>`;
+    <canvas class="dboard jboard" width="${JGW}" height="${JGH}"></canvas><div class="jnote">👑 궁(큰 알): 힘 세고 무거워요 · 차·마·상: 보통 · 사·졸(작은 알): 가볍고 약해요<br>내 알을 꾹 누르고 뒤로 당겼다 놓기 · 한 번씩 번갈아 쏴요</div><div class="demo"></div><div class="dbtm"><button class="big alt" id="jQuit"></button></div></div>`;
   document.body.appendChild(ov); J.ov = ov; J.cv = ov.querySelector('canvas');
   const E = ov.querySelector('.demo'); if (role === 'play') for (const e of ['😏', '👍', '😱', '😭', '🔥', '🤝']) { const b = document.createElement('button'); b.className = 'emo'; b.textContent = e; b.onclick = () => Office.O.db.ref(`duel/${mid}/emo/${Office.O.uid}`).set({ e, t: TS() }); E.appendChild(b); }
   const q = ov.querySelector('#jQuit'); q.textContent = role === 'spec' ? '닫기' : '🏳️ 기권'; q.onclick = () => { if (role !== 'spec' && J.data && J.data.st === 'play') { if (jConfirmQuit(q)) jEnd(J.local ? '__ai' : jOpp(), 'resign'); } else closeJg(); };
@@ -3868,7 +3868,7 @@ function jPiece(g, x, y, i, k, hl, T) { const z = jSize(i), r = z.r * k, han = j
   g.fillStyle = '#8a5a2a'; g.save(); g.translate(0, jFlip() ? -3 : 3); oct(r); g.fill(); g.restore();
   const gr = g.createRadialGradient(-r * .35, -r * .4, r * .1, 0, 0, r * 1.1); gr.addColorStop(0, '#fff8e6'); gr.addColorStop(1, '#e2c48a'); g.fillStyle = gr; oct(r); g.fill(); g.strokeStyle = '#6b4320'; g.lineWidth = 2; g.stroke();
   g.strokeStyle = col; g.lineWidth = Math.max(1.5, r * .07); oct(r * .8); g.stroke();
-  g.fillStyle = col; g.font = `900 ${Math.round(r * 1.05)}px "Noto Serif KR","Nanum Myeongjo",serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(JKIND[i % 8][han ? 1 : 0], 0, r * .06);
+  g.fillStyle = col; g.font = `900 ${Math.round(r * 1.05)}px "Noto Serif KR","Nanum Myeongjo",serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(JKIND[i % JN][han ? 1 : 0], 0, r * .06);
   if (hl) { g.strokeStyle = `rgba(255,200,40,${.55 + Math.sin(T * 6) * .35})`; g.lineWidth = 4; oct(r + 6); g.stroke(); }
   g.restore(); }
 function jDraw() { const c = J.cv; if (!c || !J.data) return; const g = c.getContext('2d'), T = performance.now() / 1000; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, JGW, JGH);
@@ -3885,7 +3885,7 @@ function jDraw() { const c = J.cv; if (!c || !J.data) return; const g = c.getCon
   if (J.sel != null && J.aim) { const p = J.st[J.sel], dx = p[0] - J.aim[0], dy = p[1] - J.aim[1], d = Math.hypot(dx, dy); if (d > 5) { const pw = Math.min(d, 210) / 210, ux = dx / d, uy = dy / d, L = (110 + pw * 280) * jSize(J.sel).pw;
       g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 3; g.setLineDash([10, 8]); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(p[0] + ux * L, p[1] + uy * L); g.stroke(); g.setLineDash([]);
       g.strokeStyle = '#ff5a00'; g.lineWidth = 6; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(p[0] - ux * Math.min(d, 210), p[1] - uy * Math.min(d, 210)); g.stroke();
-      g.save(); g.translate(p[0], p[1]); if (jFlip()) g.rotate(Math.PI); g.fillStyle = '#fff'; g.fillRect(-52, 46, 104, 14); g.fillStyle = pw > .8 ? '#ff3b30' : '#2fbf71'; g.fillRect(-52, 46, 104 * pw, 14); g.font = '800 15px sans-serif'; g.textAlign = 'center'; g.fillStyle = '#fff'; g.strokeStyle = '#3a2410'; g.lineWidth = 4; const lb = `${JKIND[J.sel % 8][3]} · 힘 ${Math.round(pw * 100)}%`; g.strokeText(lb, 0, 78); g.fillText(lb, 0, 78); g.restore(); } }
+      g.save(); g.translate(p[0], p[1]); if (jFlip()) g.rotate(Math.PI); g.fillStyle = '#fff'; g.fillRect(-52, 46, 104, 14); g.fillStyle = pw > .8 ? '#ff3b30' : '#2fbf71'; g.fillRect(-52, 46, 104 * pw, 14); g.font = '800 15px sans-serif'; g.textAlign = 'center'; g.fillStyle = '#fff'; g.strokeStyle = '#3a2410'; g.lineWidth = 4; const lb = `${JKIND[J.sel % JN][3]} · 힘 ${Math.round(pw * 100)}%`; g.strokeText(lb, 0, 78); g.fillText(lb, 0, 78); g.restore(); } }
   for (const f of J.fx) { const a = 1 - f.t / f.life; g.save(); g.translate(f.x, f.y); if (jFlip()) g.rotate(Math.PI); g.globalAlpha = a;
     if (f.k === 'spark') { g.strokeStyle = '#fff6c0'; g.lineWidth = 3; for (let i = 0; i < 6; i++) { const an = i * 1.047, r1 = 10 + f.t * 120 * f.s; g.beginPath(); g.moveTo(Math.cos(an) * r1 * .5, Math.sin(an) * r1 * .5); g.lineTo(Math.cos(an) * r1, Math.sin(an) * r1); g.stroke(); } }
     else { g.font = '900 30px sans-serif'; g.textAlign = 'center'; g.lineWidth = 5; g.strokeStyle = '#fff'; g.strokeText(f.s, 0, -30 - f.t * 40); g.fillStyle = f.c; g.fillText(f.s, 0, -30 - f.t * 40); } g.restore(); } }
