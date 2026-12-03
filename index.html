@@ -3143,7 +3143,7 @@ const Office = (() => {
     if (O.panel) { if (!down) return true; if (code === 'Escape') { closePanel(); return true; } const d = /^(Digit|Numpad)([1-9])$/.exec(code); if (d) { const it = O.panel.filter(x => !x.head)[+d[2] - 1]; if (it) it.fn(); return true; } return KEYS[code] || code === 'Space' ? true : false; }
     if (KEYS[code]) { O.held[code] = down; if (down) { O.me.path = []; O.me.pend = null; } return true; }
     if (!down) return false;
-    if (code === 'Space' || code === 'Enter') { if (O.near) interact(O.near); else if (code === 'Space') attack('hammer'); return true; }
+    if (code === 'Space' || code === 'Enter') { if (O.near && !(code === 'Space' && O.near.npc && O.near.npc.ouch)) interact(O.near); else if (code === 'Space') attack('hammer'); return true; }
     if (code === 'KeyJ') { attack('hammer'); return true; } if (code === 'KeyF' || code === 'KeyK') { attack('punch'); return true; }
     if (code === 'KeyM') { openTravel(); return true; } return false; }
   function clearKeys() { O.held = {}; }
@@ -3249,7 +3249,7 @@ const Office = (() => {
     if (n.gid) { g.fillStyle = 'rgba(16,22,44,.9)'; rr(g, n.x - 13, hy - 14, 26, 24, 6); g.fill(); g.fillStyle = '#f2c94c'; g.fillRect(n.x - 13, hy + 8, 26, 2); g.fillStyle = '#000'; g.font = `14px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(World.GICON[n.gid] || '!', n.x, hy - 2); }
     else { g.fillStyle = 'rgba(16,22,44,.82)'; rr(g, n.x - 12, hy - 8, 24, 14, 5); g.fill(); for (let i = 0; i < 3; i++) { g.fillStyle = '#c9d3ec'; g.fillRect(n.x - 6 + i * 5, hy - 2, 2, 2); } }
     g.font = `600 11.5px ${FONT}`; const nw = g.measureText(n.name).width + 12; g.fillStyle = 'rgba(16,22,44,.8)'; rr(g, n.x - nw / 2, n.y + 6, nw, 17, 4); g.fill(); World.T2(g, n.name, n.x, n.y + 15, 11.5, '#e8ecf6', 'center', '600 ');
-    if (near) { const msg = O.touch ? '눌러서 대화' : 'Space · 클릭  대화하기'; g.font = `600 13px ${FONT}`; const w = g.measureText(msg).width + 20, y = hy - 32; g.fillStyle = '#3b6cf6'; rr(g, n.x - w / 2, y - 12, w, 24, 6); g.fill(); World.T2(g, msg, n.x, y, 13, '#fff', 'center', '600 '); } }
+    if (near) { const msg = O.touch ? '눌러서 대화' : n.ouch ? 'Enter · 클릭 대화  |  Space 🔨' : 'Space · 클릭  대화하기'; g.font = `600 13px ${FONT}`; const w = g.measureText(msg).width + 20, y = hy - 32; g.fillStyle = '#3b6cf6'; rr(g, n.x - w / 2, y - 12, w, 24, 6); g.fill(); World.T2(g, msg, n.x, y, 13, '#fff', 'center', '600 '); } }
   const miniC = {};
   function thumb(m, sc, TW, TH) { const key = m.id; if (miniC[key]) return miniC[key]; const bgc = World.bg(m.id, sc); let src = bgc;
     if (m.pixel) { const A = PX.A, c = document.createElement('canvas'); c.width = bgc.width; c.height = bgc.height; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(bgc, 0, 0); for (const ob of m.objs) x.drawImage(PX.objCanvas(ob), ob.tx * A, (ob.ty - ob.up) * A); src = c; }
