@@ -3804,7 +3804,7 @@ const jMyTurn = () => J.data && J.data.st === 'play' && J.role !== 'spec' && jTu
 function openJg(mid, role) { closeJg(); if (typeof closeMatch === 'function') closeMatch(); J.role = role; J.local = role === 'ai'; J.mid = J.local ? null : mid; J.applied = 0; J.anim = null; J.st = jInit(); J.emo = {}; J.fx = []; J.endShown = false; J.sel = J.aim = null;
   if (role === 'play') { Office.O.du = mid; Office.refreshMe(); }
   const ov = document.createElement('div'); ov.className = 'wpanel sxov sxkeep duelov'; ov.innerHTML = `<div class="wbox duelbox jgbox"><div class="dtop"><div class="dp" id="jpA"></div><div class="dmid"><div class="dturn"></div><div class="dtime"></div></div><div class="dp" id="jpB"></div></div>
-    <canvas class="dboard jboard" width="${JGW}" height="${JGH}"></canvas><div class="jnote">👑 궁(큰 알): 힘 세고 무거워요 · 차·포·마·상: 보통 · 사·졸(작은 알): 가볍고 약해요<br>내 알을 꾹 누르고 뒤로 당겼다 놓기 · 상대 알을 떨어뜨리면 한 번 더!</div><div class="demo"></div><div class="dbtm"><button class="big alt" id="jQuit"></button></div></div>`;
+    <canvas class="dboard jboard" width="${JGW}" height="${JGH}"></canvas><div class="jnote">👑 궁(큰 알): 힘 세고 무거워요 · 차·포·마·상: 보통 · 사·졸(작은 알): 가볍고 약해요<br>내 알을 꾹 누르고 뒤로 당겼다 놓기 · 한 번씩 번갈아 쏴요</div><div class="demo"></div><div class="dbtm"><button class="big alt" id="jQuit"></button></div></div>`;
   document.body.appendChild(ov); J.ov = ov; J.cv = ov.querySelector('canvas');
   const E = ov.querySelector('.demo'); if (role === 'play') for (const e of ['😏', '👍', '😱', '😭', '🔥', '🤝']) { const b = document.createElement('button'); b.className = 'emo'; b.textContent = e; b.onclick = () => Office.O.db.ref(`duel/${mid}/emo/${Office.O.uid}`).set({ e, t: TS() }); E.appendChild(b); }
   const q = ov.querySelector('#jQuit'); q.textContent = role === 'spec' ? '닫기' : '🏳️ 기권'; q.onclick = () => { if (role !== 'spec' && J.data && J.data.st === 'play') { if (jConfirmQuit(q)) jEnd(J.local ? '__ai' : jOpp(), 'resign'); } else closeJg(); };
@@ -3827,7 +3827,7 @@ function jOnData() { const S = jShots(J.data);
     const P = jPieces(base); if (!P[sh.p].o) { P[sh.p].vx = sh.vx; P[sh.p].vy = sh.vy; } J.anim = { P, sh, n: 0, acc: 0 }; J.applied++; Snd.clack ? Snd.clack() : Snd.tone(700, .05, 'square', .08); }
   jRenderTop(); }
 function jShoot(pi, vx, vy, who) { const S = jShots(J.data), n = S.length, base = n ? S[n - 1].res : jInit(), res = jSim(base, pi, vx, vy), me = who || jMe(), side = jSide(pi), opp = J.data.a === me ? J.data.b : J.data.a;
-  const lostOpp = jAlive(base, 1 - side) - jAlive(res, 1 - side), lostMine = jAlive(base, side) - jAlive(res, side), nx = lostOpp > 0 && lostMine === 0 ? me : opp;
+  const nx = opp;
   const shot = { p: pi, vx: Math.round(vx * 100) / 100, vy: Math.round(vy * 100) / 100, by: me, nx, res, t: J.local ? Date.now() : TS() };
   const oa = jAlive(res, 1 - side), ma = jAlive(res, side), w = !oa ? me : !ma ? opp : null;
   if (J.local) { J.data.shots[n] = shot; if (w) Object.assign(J.data, { st: 'end', w, why: 'clear' }); jOnData(); }
