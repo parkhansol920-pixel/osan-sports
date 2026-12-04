@@ -549,6 +549,14 @@ button{font-family:inherit!important}
 .petcard .pab{font-size:15px;color:#9fe0ff;font-weight:700}.petcard .pd,.petcard .pnext{font-size:13px;color:var(--sub)}
 .petcard .pbar{position:relative;height:20px;border-radius:999px;background:#0d1430;border:1px solid var(--line);overflow:hidden}.petcard .pbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ff9a2a,#ffd23f);border-radius:999px}.petcard .pbar span{position:relative;display:block;text-align:center;font-size:12px;font-weight:800;line-height:20px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .petcard .pfeed{margin-top:2px;font-size:16px;padding:10px}
+
+/* ---- 달리기 대결 ---- */
+.rboard{aspect-ratio:720/420;width:100%}
+.runbox{width:min(720px,100%)!important}
+.rbtns{display:grid;grid-template-columns:1fr .8fr 1fr;gap:8px;margin-top:8px;user-select:none;-webkit-user-select:none}
+.rb{font-family:inherit;font-size:26px;font-weight:900;line-height:1.05;padding:12px 0;border-radius:14px;border:2px solid #5c86ff;background:#22306a;color:#fff;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+.rb small{font-size:13px;font-weight:700;color:#bcd0ff}.rb.rj{background:#3a2a6a;border-color:#a68cff}.rb.on{transform:scale(.94);background:#3b6cf6}
+@media (max-width:640px){.rb{font-size:24px;padding:16px 0}}
 </style>
 </head>
 <body oncontextmenu="return false">
@@ -2941,10 +2949,6 @@ const PX = (() => {
     for (const [x, y, k] of [[1, 9, 'tree'], [5, 11, 'tree2'], [9, 9, 'tree'], [26, 9, 'tree'], [30, 11, 'tree2'], [33, 9, 'tree'], [1, 20, 'tree'], [5, 22, 'tree'], [10, 20, 'tree2'], [24, 21, 'tree'], [29, 20, 'tree2'], [33, 22, 'tree']]) obj(m, x, y, 2, 1, 2, PROP[k], { box: [.5, 0, 1, 1] });
     for (const [x, y] of [[12, 13], [21, 13]]) obj(m, x, y, 3, 1, 0, PROP.flowerbed); for (const [x, y] of [[13, 18], [21, 18]]) obj(m, x, y, 2, 1, 0, PROP.bench); for (const [x, y] of [[15, 19], [20, 19]]) obj(m, x, y, 1, 1, 2, PROP.lamppost, { box: [0, .5, 1, .5] });
     for (const [x, y] of [[7, 13], [27, 13], [3, 17], [32, 17]]) obj(m, x, y, 1, 1, 0, PROP.bush);
-    if (kToday() <= '2027-01-06') { obj(m, 13, 10, 4, 1, 7, PROP.xtree, { box: [1.2, 0, 1.6, 1] }); label(m, 15 * TS, 3.7 * TS, '🎄 메리 크리스마스', '#c0392b', 12);
-      m.fx = m.fx || []; m.fx.push((g, t) => { const ox = 15 * TS, oy = 11 * TS, P2 = 2 * 1.45; const pts = [[-14, -50], [14, -50], [-9, -36], [9, -38], [-5, -25], [5, -27], [0, -15], [-11, -20], [11, -21], [-18, -6], [17, -8], [0, -4]].map(([x, y]) => [x, y - 14]);
-        pts.forEach(([x, y], i) => { const on = Math.sin(t * 5 + i * 1.7) > 0; if (!on) return; g.fillStyle = ['#ffef7a', '#ff6b8a', '#8fd3ff', '#9dffb0'][i % 4]; g.globalAlpha = .95; g.fillRect(ox + x * P2 - 3, oy + y * P2 - 3, 6, 6); g.globalAlpha = .3; g.beginPath(); g.arc(ox + x * P2, oy + y * P2, 10, 0, 7); g.fill(); g.globalAlpha = 1; });
-        const s = .6 + Math.sin(t * 3) * .4; g.fillStyle = `rgba(255,230,120,${.35 * s})`; g.beginPath(); g.arc(ox, oy - 77 * P2, 16, 0, 7); g.fill(); }); }
     if (IS_WINTER) npc(m, 11, 11, { name: '눈사람 대장 ⛄', gid: 'snowball', look: { snowman: true }, say: '겨울 한정! 눈싸움 한판 어때요? ❄️ 숙이는 타이밍이 생명이에요!' });
     npc(m, 25, 17, { name: '산책하는 시민', look: { hair: '#8a8a8a', shirt: '#7ab88a' }, lines: ['오늘 날씨 좋네요~ ☀️', '시청 안 부서마다 게임이 있대요!', '오산천 쪽에서 수영 대회도 한대요 🏊'] });
     portal(m, 17, 6, 2, 1, 'f1', 15 * TS, 15.3 * TS); portal(m, 0, 15, 1, 2, 'river', 34 * TS, 6.5 * TS); portal(m, 35, 15, 1, 2, 'field', 1.8 * TS, 12.5 * TS);
@@ -3849,17 +3853,19 @@ const N = 15, TURN = 30;
 const D = { mid: null, data: null, role: null, ref: null, cb: null, ov: null, cv: null, hover: null, waiting: null, invRef: null, awarded: JSON.parse(localStorage.getItem('osanDuelDone') || '[]'), emo: {} };
 const myNick = () => (Rank.nick || CHARS[curChar()].name).slice(0, 12);
 const TS = () => firebase.database.ServerValue.TIMESTAMP;
+const DUEL_NM = g => ({ jg: '🀄 알까기', run: '🏃 100m 달리기', omok: '⚫ 오목' })[g] || '⚫ 오목';
 function duelReady() { return !!(Office.O.db && Office.O.uid && Office.O.on); }
 Office.O.onPerson = (id, p) => { Snd.click && Snd.click();
   sxPanel(`${p.n}`, b => { const items = [];
     if (p.du) items.push(['👀 대결 구경하기', '지금 진행 중인 대결을 볼 수 있어요', () => { sxClose(); openMatch(p.du, 'spec'); }]);
     else items.push(['⚫ 오목 도전하기', '15×15 · 다섯 개를 먼저 이으면 승리! 이기면 +20🪙', () => challenge(id, p, 'omok')]);
     if (!p.du) items.push(['🀄 알까기 도전하기', '장기알 10개씩 · 상대 알을 모두 떨어뜨리면 승리! 이기면 +20🪙', () => challenge(id, p, 'jg')]);
-    items.push(['🤖 까산이랑 알까기 연습', '혼자서도 연습할 수 있어요', () => jPractice()], ['👋 손 흔들기', '', () => { sxClose(); Office.emote('👋'); }]);
+    if (!p.du) items.push(['🏃 100m 달리기 대결', '좌우 번갈아 달리고 허들은 점프! 먼저 들어오면 승리 · 이기면 +20🪙', () => challenge(id, p, 'run')]);
+    items.push(['🤖 까산이랑 알까기 연습', '혼자서도 연습할 수 있어요', () => jPractice()], ['🤖 까산이랑 달리기 연습', '100m 허들 달리기 · 혼자서도 연습!', () => runPractice()], ['👋 손 흔들기', '', () => { sxClose(); Office.emote('👋'); }]);
     const L = document.createElement('div'); L.className = 'wlist'; for (const [l, s, fn] of items) { const bt = document.createElement('button'); bt.className = 'witem' + (fn ? '' : ' off'); bt.innerHTML = '<b></b><span></span>'; bt.querySelector('b').textContent = l; bt.querySelector('span').textContent = s; if (fn) bt.onclick = fn; else bt.disabled = true; L.appendChild(bt); } b.appendChild(L); }); };
 function challenge(id, p, g) { if (!duelReady()) { sxClose(); sxToast('실시간 서버에 연결된 상태에서만 대결할 수 있어요'); return; } if (D.mid) { sxToast('이미 대결 중이에요'); return; }
   const db = Office.O.db, me = Office.O.uid; db.ref(`inv/${id}/${me}`).set({ g, n: myNick(), c: curChar(), t: TS() }); const rr2 = db.ref(`resp/${me}/${id}`); rr2.remove(); let left = 15, done = false;
-  const ov = sxPanel('⚔️ 대결 신청', b => { b.innerHTML = `<div class="atth"><div class="big1"></div><div class="sub1">상대가 수락하면 바로 시작해요 · <b class="cd">15</b>초</div></div>`; b.querySelector('.big1').textContent = `${p.n}님에게 ${g === 'jg' ? '🀄 알까기' : '⚫ 오목'} 대결을 신청했어요!`; }); ov.classList.add('sxkeep');
+  const ov = sxPanel('⚔️ 대결 신청', b => { b.innerHTML = `<div class="atth"><div class="big1"></div><div class="sub1">상대가 수락하면 바로 시작해요 · <b class="cd">15</b>초</div></div>`; b.querySelector('.big1').textContent = `${p.n}님에게 ${DUEL_NM(g)} 대결을 신청했어요!`; }); ov.classList.add('sxkeep');
   ov.querySelector('.wx').textContent = '신청 취소'; ov.querySelector('.wx').onclick = () => fin('cancel');
   const tick = setInterval(() => { left--; const c = ov.querySelector('.cd'); if (c) c.textContent = left; if (left <= 0) fin('timeout'); }, 1000);
   const cb = rr2.on('value', s => { const v = s.val(); if (!v || done) return; if (v.r === 'ok' && v.mid) { fin(); openMatch(v.mid, 'play'); } else if (v.r === 'no') fin('no'); else if (v.r === 'busy') fin('busy'); });
@@ -3871,12 +3877,12 @@ function listenInvites() { const db = Office.O.db, me = Office.O.uid; if (!db ||
     if (D.mid) { reply({ r: 'busy' }); return; }
     const name = String(v.n || '친구').slice(0, 12); let left = 15, done = false; Snd.tone(880, .1, 'square', .08); Snd.tone(1175, .12, 'square', .08, null, .12);
     const ov = sxPanel('⚔️ 대결 신청이 왔어요!', b => { b.innerHTML = `<div class="atth"><div class="big1"></div><div class="sub1"><b class="cd">15</b>초 안에 골라 주세요</div></div><div class="row"><button class="big" id="dYes">수락하기</button><button class="big alt" id="dNo">다음에</button></div>`;
-      b.querySelector('.big1').textContent = `${name}님이 ${v.g === 'jg' ? '🀄 알까기' : '⚫ 오목'} 대결을 신청했어요!`; }); ov.classList.add('sxkeep'); ov.querySelector('.wx').style.display = 'none';
+      b.querySelector('.big1').textContent = `${name}님이 ${DUEL_NM(v.g)} 대결을 신청했어요!`; }); ov.classList.add('sxkeep'); ov.querySelector('.wx').style.display = 'none';
     const end = () => { done = true; clearInterval(tk); ov.remove(); };
     const tk = setInterval(() => { left--; const c = ov.querySelector('.cd'); if (c) c.textContent = left; if (left <= 0 && !done) { end(); reply({ r: 'no' }); } }, 1000);
     ov.querySelector('#dNo').onclick = () => { if (done) return; end(); reply({ r: 'no' }); };
     ov.querySelector('#dYes').onclick = () => { if (done) return; end(); const ref2 = db.ref('duel').push(), mid = ref2.key, black = Math.random() < .5 ? from : me;
-      ref2.set(v.g === 'jg' ? { g: 'jg', a: from, b: me, an: name, bn: myNick(), ac: CHARS[v.c] ? v.c : 'kasan', bc: curChar(), first: black, st: 'play', t: TS() } : { g: 'omok', a: from, b: me, an: name, bn: myNick(), ac: CHARS[v.c] ? v.c : 'kasan', bc: curChar(), black, st: 'play', t: TS() }); reply({ r: 'ok', mid }); openMatch(mid, 'play'); }; }); }
+      ref2.set(v.g === 'run' ? { g: 'run', a: from, b: me, an: name, bn: myNick(), ac: CHARS[v.c] ? v.c : 'kasan', bc: curChar(), st: 'play', t: TS() } : v.g === 'jg' ? { g: 'jg', a: from, b: me, an: name, bn: myNick(), ac: CHARS[v.c] ? v.c : 'kasan', bc: curChar(), first: black, st: 'play', t: TS() } : { g: 'omok', a: from, b: me, an: name, bn: myNick(), ac: CHARS[v.c] ? v.c : 'kasan', bc: curChar(), black, st: 'play', t: TS() }); reply({ r: 'ok', mid }); openMatch(mid, 'play'); }; }); }
 function openMatch(mid, role) { closeMatch(); const db = Office.O.db; if (!db) return; D.mid = role === 'play' ? mid : null; D.role = role; D.data = null; D.emo = {}; if (role === 'play') { Office.O.du = mid; Office.refreshMe(); }
   const ov = document.createElement('div'); ov.className = 'wpanel sxov sxkeep duelov'; ov.innerHTML = `<div class="wbox duelbox"><div class="dtop"><div class="dp" id="dpA"></div><div class="dmid"><div class="dturn"></div><div class="dtime"></div></div><div class="dp" id="dpB"></div></div>
     <canvas class="dboard" width="600" height="600"></canvas><div class="demo"></div><div class="dbtm"><button class="big alt" id="dQuit"></button></div></div>`; document.body.appendChild(ov); D.ov = ov; D.cv = ov.querySelector('canvas');
@@ -3942,7 +3948,7 @@ setInterval(() => { if (msState().day && $('dayBadge')) dayBadge(); }, 60000);
     r.querySelector('.un').textContent = cr + (me ? myNick() + ' (나)' : p.n); r.querySelector('.up').textContent = '📍 ' + (me ? Office.placeOf(Office.O.map, Office.O.me.x, Office.O.me.y) : Office.placeOf(p.m, p.x, p.y));
     if (me ? Office.O.du : p.du) { const d = document.createElement('span'); d.className = 'ud'; d.textContent = '⚔️ 대결 중'; r.appendChild(d); }
     if (!me) r.onclick = () => { sxPanel(p.n, b => { const items = [['🚀 옆으로 순간이동', '📍 ' + Office.placeOf(p.m, p.x, p.y), () => { sxClose(); Office.go(p.m, p.x + 44, p.y + 6); }]];
-        if (p.du) items.push(['👀 대결 구경하기', '진행 중인 대결을 볼 수 있어요', () => { sxClose(); openMatch(p.du, 'spec'); }]); else items.push(['⚫ 오목 도전하기', '이기면 +20🪙', () => challenge(id, p, 'omok')], ['🀄 알까기 도전하기', '장기알 까기 · 이기면 +20🪙', () => challenge(id, p, 'jg')]);
+        if (p.du) items.push(['👀 대결 구경하기', '진행 중인 대결을 볼 수 있어요', () => { sxClose(); openMatch(p.du, 'spec'); }]); else items.push(['⚫ 오목 도전하기', '이기면 +20🪙', () => challenge(id, p, 'omok')], ['🀄 알까기 도전하기', '장기알 까기 · 이기면 +20🪙', () => challenge(id, p, 'jg')], ['🏃 100m 달리기 대결', '허들 달리기 · 이기면 +20🪙', () => challenge(id, p, 'run')]);
         const LL = document.createElement('div'); LL.className = 'wlist'; for (const [l, s2, fn] of items) { const bt = document.createElement('button'); bt.className = 'witem'; bt.innerHTML = '<b></b><span></span>'; bt.querySelector('b').textContent = l; bt.querySelector('span').textContent = s2; bt.onclick = fn; LL.appendChild(bt); } b.appendChild(LL); }); };
     return r; }
   function renderUsers(force) { const O = Office.O, ids = Object.keys(O.others); $('userCnt').textContent = ids.length + 1; if (!showU) return;
@@ -4042,8 +4048,9 @@ Object.assign(window.__S, { openAwards, openQuiz, Rank });
 const JGW = 600, JGH = 680, JX0 = 24, JY0 = 24, JX1 = 576, JY1 = 656, JSTEP = 1 / 240, JFR = 0.9962, JDEC = 1.9, JE = .9, JTURN = 30;
 /* [글자(초), 글자(한), 크기, 이름] — 크기 L: 궁 / M: 차·포·마·상 / S: 사·졸 */
 const JKIND = [['楚', '漢', 'L', '궁'], ['車', '車', 'M', '차'], ['車', '車', 'M', '차'], ['馬', '馬', 'M', '마'], ['象', '象', 'M', '상'], ['士', '士', 'S', '사'], ['士', '士', 'S', '사'], ['卒', '兵', 'S', '졸'], ['卒', '兵', 'S', '졸'], ['卒', '兵', 'S', '졸']], JN = JKIND.length;
-const JSZ = { L: { r: 37, m: 1.9, pw: 1.22 }, M: { r: 29, m: 1, pw: 1 }, S: { r: 23, m: .62, pw: .82 } };
-const JPOS = [[300, 592], [80, 588], [520, 588], [415, 590], [185, 590], [230, 505], [370, 505], [120, 435], [300, 432], [480, 435]];
+const JSZ = { L: { r: 37, m: 1.9, pw: 1.1 }, M: { r: 29, m: 1, pw: 1 }, S: { r: 23, m: .62, pw: .82 } };
+/* 궁은 한쪽 뒤로 비켜 두고(상대 궁과 같은 줄 X) 사 2개가 앞을 막아요 */
+const JPOS = [[200, 598], [70, 590], [530, 590], [420, 590], [320, 590], [158, 510], [244, 510], [110, 430], [330, 430], [490, 430]];
 const jInit = () => JPOS.map(([x, y]) => [x, y, 0]).concat(JPOS.map(([x, y]) => [JGW - x, JGH - y, 0]));
 const jSize = i => JSZ[JKIND[i % JN][2]];
 const jSide = i => i < JN ? 0 : 1;
@@ -4078,7 +4085,7 @@ const jMyTurn = () => J.data && J.data.st === 'play' && J.role !== 'spec' && jTu
 function openJg(mid, role) { closeJg(); if (typeof closeMatch === 'function') closeMatch(); J.role = role; J.local = role === 'ai'; J.mid = J.local ? null : mid; J.applied = 0; J.anim = null; J.st = jInit(); J.emo = {}; J.fx = []; J.endShown = false; J.sel = J.aim = null;
   if (role === 'play') { Office.O.du = mid; Office.refreshMe(); }
   const ov = document.createElement('div'); ov.className = 'wpanel sxov sxkeep duelov'; ov.innerHTML = `<div class="wbox duelbox jgbox"><div class="dtop"><div class="dp" id="jpA"></div><div class="dmid"><div class="dturn"></div><div class="dtime"></div></div><div class="dp" id="jpB"></div></div>
-    <canvas class="dboard jboard" width="${JGW}" height="${JGH}"></canvas><div class="jnote">👑 궁(큰 알): 힘 세고 무거워요 · 차·마·상: 보통 · 사·졸(작은 알): 가볍고 약해요<br>내 알을 꾹 누르고 뒤로 당겼다 놓기 · 한 번씩 번갈아 쏴요</div><div class="demo"></div><div class="dbtm"><button class="big alt" id="jQuit"></button></div></div>`;
+    <canvas class="dboard jboard" width="${JGW}" height="${JGH}"></canvas><div class="jnote">👑 궁(큰 알): 무겁고 단단해요 · 사 2개가 궁을 지켜요 · 차·마·상: 보통 · 사·졸(작은 알): 가볍고 약해요<br>내 알을 꾹 누르고 뒤로 당겼다 놓기 · 한 번씩 번갈아 쏴요</div><div class="demo"></div><div class="dbtm"><button class="big alt" id="jQuit"></button></div></div>`;
   document.body.appendChild(ov); J.ov = ov; J.cv = ov.querySelector('canvas');
   const E = ov.querySelector('.demo'); if (role === 'play') for (const e of ['😏', '👍', '😱', '😭', '🔥', '🤝']) { const b = document.createElement('button'); b.className = 'emo'; b.textContent = e; b.onclick = () => Office.O.db.ref(`duel/${mid}/emo/${Office.O.uid}`).set({ e, t: TS() }); E.appendChild(b); }
   const q = ov.querySelector('#jQuit'); q.textContent = role === 'spec' ? '닫기' : '🏳️ 기권'; q.onclick = () => { if (role !== 'spec' && J.data && J.data.st === 'play') { if (jConfirmQuit(q)) jEnd(J.local ? '__ai' : jOpp(), 'resign'); } else closeJg(); };
@@ -4338,6 +4345,120 @@ function pzFinish() { state = 'result'; const S = inst._S, ok = !!S.done, first 
 window.__S37.startDaily = startDaily; window.__S37.pzList = pzList;
 window.__S37.arAllCrops = arAllCrops;
 Office.log({ sys: '🆕 업데이트! 🐾 펫 능력·성장(상점 › 펫에서 🍖 간식) · 🏹 궁도 틀린그림 3순 + 🗓️ 오늘의 그림 랭킹 · 🏅 3층 체육과 도체전TF 안내판 · 💧 2층 물향기실', medal: 1 });
+
+/* ===================== 실시간 대결: 🏃 100m 허들 달리기 ===================== */
+const RUN_L = 100, RUN_CD = 4000, RUN_VMAX = 11.5, RUN_GAIN = .85, RUN_DECAY = .55, RUN_AIR = .55, RUN_W = 720, RUN_H = 420, RUN_PXM = 44;
+Save.run = Object.assign({ w: 0, l: 0, best: 0 }, Save.run);
+{ const base = Rank.summary; Rank.summary = function () { const o = base.call(this); o.run = { w: Save.run.w, l: Save.run.l, b: Save.run.best }; return o; }; }
+const R = { ov: null, cv: null, data: null, mid: null, role: null, ref: null, cb: null, local: false, raf: 0, timer: 0, me: null, ai: null, opp: {}, hur: [], pushT: 0, endShown: false, emo: {}, fx: [], keyH: null, sent: '' };
+const rNow = () => R.local ? Date.now() : Office.now();
+const rMe = () => R.local ? 'me' : Office.O.uid;
+const rStart = () => R.data ? (R.data.t || 0) + RUN_CD : 0;
+const rRunner = () => ({ d: 0, v: 0, air: 0, stun: 0, last: '', fin: 0, step: 0, crash: {}, cleared: {}, taps: 0 });
+function rHurdles(seed) { const r = seedRnd('run' + seed), out = []; for (let i = 0; i < 5; i++) out.push(Math.round((20 + i * 16 + (r() - .5) * 5) * 10) / 10); return out; }
+/* 한 걸음 (왼발/오른발 번갈아) */
+function rTap(P, side, isMe) { if (!P || P.fin || P.stun > 0 || rNow() < rStart()) return; P.taps++;
+  if (P.last === side) { P.v *= .8; if (isMe) { R.fx.push({ k: 'txt', s: '헛발!', c: '#ff7a00', t: 0, life: .6, who: rMe() }); Snd.bad(); } }
+  else { P.v = Math.min(RUN_VMAX, P.v + RUN_GAIN * (1 - P.v / (RUN_VMAX * 1.25))); P.step++; if (isMe) Snd.tone(side === 'L' ? 330 : 392, .03, 'square', .04); }
+  P.last = side; }
+function rJump(P, isMe) { if (!P || P.fin || P.air > 0 || P.stun > 0 || rNow() < rStart()) return; P.air = RUN_AIR; if (isMe) Snd.tone(520, .12, 'triangle', .06, 880); }
+function rStep(P, dt, who) { if (!P || P.fin) return; const now = rNow(); if (now < rStart()) return;
+  if (P.stun > 0) { P.stun -= dt; P.v = Math.max(0, P.v - 3 * dt); } P.v = Math.max(0, P.v - P.v * RUN_DECAY * dt); if (P.air > 0) P.air = Math.max(0, P.air - dt);
+  const d0 = P.d; P.d = Math.min(RUN_L, P.d + P.v * dt);
+  R.hur.forEach((h, i) => { if (d0 < h && P.d >= h) { if (P.air > .05) { P.cleared[i] = 1; if (who === rMe()) { R.fx.push({ k: 'txt', s: '휙~', c: '#2fbf71', t: 0, life: .5, who }); } }
+      else { P.crash[i] = 1; P.v = 1.2; P.stun = .7; R.fx.push({ k: 'txt', s: '꽈당!', c: '#e5484d', t: 0, life: .8, who }); if (who === rMe()) Snd.tone(140, .25, 'sawtooth', .12, 70); } } });
+  if (P.d >= RUN_L && !P.fin) { P.fin = Math.max(1, now - rStart()); if (who === rMe()) { Snd.fanfare ? Snd.fanfare() : Snd.good(); rPush(true); } } }
+/* AI (까산이) */
+function rAiTick(P, dt) { if (!P || P.fin || rNow() < rStart()) return; P.aiAcc = (P.aiAcc || 0) + dt; const rate = 8.2 + Math.sin(rNow() / 900) * .8;
+  while (P.aiAcc > 1 / rate) { P.aiAcc -= 1 / rate; rTap(P, P.last === 'L' ? (Math.random() < .03 ? 'L' : 'R') : 'L', false); }
+  const nh = R.hur.find(h => h > P.d); if (nh != null && P.air <= 0 && P.stun <= 0) { const want = P.v * RUN_AIR * .45; if (P.aiPlan == null || P.aiPlanH !== nh) { P.aiPlanH = nh; P.aiPlan = Math.random() < .82 ? want + (Math.random() - .5) * .6 : want + 2.2; } if (nh - P.d <= P.aiPlan) rJump(P, false); } }
+/* 서버 동기화 */
+function rPush(force) { if (R.local || R.role !== 'play' || !R.me || !R.mid) return; const P = R.me, s = `${Math.round(P.d * 10)}|${P.fin}|${Object.keys(P.crash).length}|${P.air > 0 ? 1 : 0}`; if (!force && s === R.sent) return; R.sent = s;
+  Office.O.db.ref(`duel/${R.mid}/p/${rMe()}`).set({ d: Math.round(P.d * 10) / 10, v: Math.round(P.v * 10) / 10, a: P.air > 0 ? 1 : 0, c: Object.keys(P.crash).join(','), f: P.fin || 0, t: TS() }); }
+function rOppView(uid) { if (R.local) return uid === '__ai' ? R.ai : R.me; if (uid === rMe() && R.role === 'play') return R.me; const p = (R.data.p || {})[uid]; if (!p) return { d: 0, v: 0, air: 0, crash: {}, fin: 0, step: 0 };
+  const o = R.opp[uid] = R.opp[uid] || { d: 0, step: 0, rd: -1, at: 0 }; if (o.rd !== p.d) { o.rd = p.d; o.at = performance.now(); } const est = p.f ? RUN_L : Math.min(RUN_L, p.d + (p.v || 0) * Math.min(.5, (performance.now() - o.at) / 1000));
+  o.d += (est - o.d) * .25; o.step = o.d * 1.1; const cr = {}; String(p.c || '').split(',').filter(Boolean).forEach(i => cr[i] = 1); return { d: o.d, v: p.v || 0, air: p.a ? .3 : 0, crash: cr, fin: p.f || 0, step: o.step }; }
+function rDecide() { const v = R.data; if (!v || v.st !== 'play') return; const now = rNow(), st = rStart(), ua = v.a, ub = v.b, A = rOppView(ua), B = rOppView(ub);
+  const fa = A.fin, fb = B.fin; let w = null, why = 'finish';
+  if (fa && fb) w = fa <= fb ? ua : ub; else if (fa && now > st + fa + 2500) w = ua; else if (fb && now > st + fb + 2500) w = ub;
+  else if (now > st + 60000) { w = A.d >= B.d ? ua : ub; why = 'time'; }
+  if (!R.local && !w && R.role === 'play') { const op = ua === rMe() ? ub : ua, p = (v.p || {})[op]; const lastT = p && p.t ? p.t : st; if (now > st + 3000 && now - lastT > 12000) { w = rMe(); why = 'leave'; } }
+  if (!w) return; if (R.local) { Object.assign(v, { st: 'end', w, why }); return; } if (R.role === 'play') Office.O.db.ref(`duel/${R.mid}`).update({ st: 'end', w, why }); }
+function rEnd(winner, why) { if (!R.data || R.data.st !== 'play') return; if (R.local) Object.assign(R.data, { st: 'end', w: winner, why }); else Office.O.db.ref(`duel/${R.mid}`).update({ st: 'end', w: winner, why }); }
+/* 열기 */
+function openRun(mid, role) { closeRun(); if (typeof closeJg === 'function') closeJg(); if (typeof closeMatch === 'function') closeMatch(); Object.assign(R, { role, local: role === 'ai', mid: role === 'ai' ? null : mid, me: rRunner(), ai: rRunner(), opp: {}, fx: [], endShown: false, emo: {}, sent: '' });
+  if (role === 'play') { Office.O.du = mid; Office.refreshMe(); }
+  const ov = document.createElement('div'); ov.className = 'wpanel sxov sxkeep duelov'; ov.innerHTML = `<div class="wbox duelbox runbox"><div class="dtop"><div class="dp" id="rpA"></div><div class="dmid"><div class="dturn"></div><div class="dtime"></div></div><div class="dp" id="rpB"></div></div>
+    <canvas class="dboard rboard" width="${RUN_W}" height="${RUN_H}"></canvas>${role === 'spec' ? '' : `<div class="rbtns"><button class="rb rl" data-k="L">◀<br><small>왼발</small></button><button class="rb rj" data-k="J">🦘<br><small>점프</small></button><button class="rb rr" data-k="R">▶<br><small>오른발</small></button></div>`}
+    <div class="jnote">${TOUCH_DEV() ? '◀ ▶ 를 번갈아 빠르게! 같은 발 두 번이면 헛발 · 허들 앞에서 🦘 점프' : '← → (또는 A D) 번갈아 빠르게! 같은 발 두 번이면 헛발 · 허들 앞에서 Space 점프'}</div><div class="demo"></div><div class="dbtm"><button class="big alt" id="rQuit"></button></div></div>`;
+  document.body.appendChild(ov); R.ov = ov; R.cv = ov.querySelector('canvas');
+  const E = ov.querySelector('.demo'); if (role === 'play') for (const e of ['😏', '👍', '😱', '😭', '🔥', '🤝']) { const b = document.createElement('button'); b.className = 'emo'; b.textContent = e; b.onclick = () => Office.O.db.ref(`duel/${mid}/emo/${Office.O.uid}`).set({ e, t: TS() }); E.appendChild(b); }
+  const q = ov.querySelector('#rQuit'); q.textContent = role === 'spec' ? '닫기' : '🏳️ 기권'; q.onclick = () => { if (role !== 'spec' && R.data && R.data.st === 'play') { if (jConfirmQuit(q)) rEnd(R.local ? '__ai' : (R.data.a === rMe() ? R.data.b : R.data.a), 'resign'); } else closeRun(); };
+  const act = k => { if (role === 'spec') return; if (k === 'J') rJump(R.me, true); else rTap(R.me, k, true); };
+  ov.querySelectorAll('.rb').forEach(b => { b.addEventListener('pointerdown', e => { e.preventDefault(); b.classList.add('on'); act(b.dataset.k); }); const off = () => b.classList.remove('on'); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off); });
+  R.keyH = e => { if (!R.ov || e.target.tagName === 'INPUT') return; const c = e.code, k = /ArrowLeft|KeyA|KeyF/.test(c) ? 'L' : /ArrowRight|KeyD|KeyJ/.test(c) ? 'R' : /Space|ArrowUp|KeyW/.test(c) ? 'J' : null; if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); if (e.repeat) return; act(k); const b = ov.querySelector(`.rb[data-k="${k}"]`); if (b) { b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 90); } };
+  addEventListener('keydown', R.keyH, true);
+  if (R.local) { R.data = { g: 'run', a: 'me', b: '__ai', an: myNick(), bn: '까산이', ac: curChar(), bc: 'kasan', st: 'play', t: Date.now(), seed: 'p' + Math.random() }; R.hur = rHurdles(R.data.seed); }
+  else { R.ref = Office.O.db.ref(`duel/${mid}`); R.cb = R.ref.on('value', s => { const v = s.val(); if (!v) return; R.data = v; if (!R.hur.length || R.hurSeed !== (v.seed || mid)) { R.hurSeed = v.seed || mid; R.hur = rHurdles(R.hurSeed); }
+      for (const u in v.emo || {}) { const em = v.emo[u]; if (em && em.t && (!R.emo[u] || R.emo[u].t !== em.t) && Office.now() - em.t < 4000) R.emo[u] = { e: em.e, t: em.t, show: performance.now() }; } }); }
+  let last = performance.now(), cdSnd = -1; const loop = now => { if (!R.ov) return; const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (R.data) { const left = rStart() - rNow(), sec = Math.ceil(left / 1000); if (left > 0 && sec <= 3 && sec !== cdSnd) { cdSnd = sec; Snd.tone(660, .12, 'square', .08); } if (left <= 0 && cdSnd !== 0) { cdSnd = 0; Snd.whistle ? Snd.whistle() : Snd.tone(1320, .3, 'square', .08); }
+      if (R.data.st === 'play') { if (R.role !== 'spec') rStep(R.me, dt, rMe()); if (R.local) { rAiTick(R.ai, dt); rStep(R.ai, dt, '__ai'); } } }
+    for (const f of R.fx) f.t += dt; R.fx = R.fx.filter(f => f.t < f.life); rDraw(); if (R.data && R.data.st === 'end' && !R.endShown) rShowEnd(); R.raf = requestAnimationFrame(loop); };
+  R.raf = requestAnimationFrame(loop);
+  R.timer = setInterval(() => { if (!R.data) return; if (R.data.st === 'play') { rPush(); rDecide(); } rRenderTop(); }, 120); }
+function closeRun() { if (R.ref) R.ref.off('value', R.cb); cancelAnimationFrame(R.raf); clearInterval(R.timer); if (R.keyH) removeEventListener('keydown', R.keyH, true); if (R.ov) R.ov.remove(); if (R.mid && R.role === 'play') { Office.O.du = ''; Office.refreshMe(); } Object.assign(R, { ref: null, ov: null, data: null, mid: null, keyH: null }); }
+const TOUCH_DEV = () => matchMedia('(pointer:coarse)').matches;
+const rFmt = ms => (ms / 1000).toFixed(2) + '초';
+function rRenderTop() { const v = R.data, ov = R.ov; if (!v || !ov) return; const me = rMe(), now = performance.now();
+  for (const [el, u, n, c] of [[ov.querySelector('#rpA'), v.a, v.an, v.ac], [ov.querySelector('#rpB'), v.b, v.bn, v.bc]]) { const P = rOppView(u), em = R.emo[u];
+    el.className = 'dp' + (v.st === 'end' && R.endShown && v.w === u ? ' win' : '');
+    el.innerHTML = `<img alt=""><div><b></b><span>${u === v.a ? '🔵 1레인' : '🟠 2레인'} · ${P.fin ? '🏁 ' + rFmt(P.fin) : Math.floor(P.d) + 'm'}${u === me ? ' · 나' : ''}</span></div>${em && now - em.show < 2500 ? `<em class="dem">${em.e}</em>` : ''}`; el.querySelector('img').src = charURL('plain', CHARS[c] ? c : 'kasan', null, ''); el.querySelector('b').textContent = String(n || '').slice(0, 12); }
+  const t = ov.querySelector('.dturn'), tm = ov.querySelector('.dtime'); tm.classList.remove('low');
+  if (v.st === 'end' && R.endShown) { const win = v.w === me, why = { finish: '먼저 결승선 통과!', resign: '상대 기권', time: '시간 종료', leave: '상대가 나갔어요' }[v.why] || ''; t.textContent = R.role === 'spec' ? `${v.w === v.a ? v.an : v.bn} 승리! 🏆` : win ? '🏆 승리!' : '😢 패배…';
+    tm.textContent = (win || R.role === 'spec' ? why : '') + (R.role === 'play' ? (win ? ' · +20🪙' : ' 참가상 +5🪙') : R.local ? (win ? ' +5🪙' : '다시 도전해 봐요!') : ''); return; }
+  const left = rStart() - rNow(); t.textContent = left > 0 ? '준비…' : R.role === 'spec' ? '👀 관전 중' : '달려라!'; tm.textContent = left > 0 ? `${Math.ceil(left / 1000)}초 뒤 출발` : R.local ? '🏃 까산이와 연습' : `⏱ ${((rNow() - rStart()) / 1000).toFixed(1)}초`; }
+function rShowEnd() { R.endShown = true; const v = R.data, me = rMe(), win = v.w === me, myT = R.me && R.me.fin;
+  if (R.local) { if (win) { Save.coins += 5; Snd.fanfare ? Snd.fanfare() : Snd.cheer(); } else Snd.sad ? Snd.sad() : Snd.bad(); }
+  else if (R.role === 'play' && R.mid && !D.awarded.includes(R.mid)) { D.awarded.push(R.mid); D.awarded = D.awarded.slice(-60); localStorage.setItem('osanDuelDone', JSON.stringify(D.awarded));
+    if (win) { Save.run.w++; Save.coins += 20; Snd.fanfare ? Snd.fanfare() : Snd.cheer(); Office.brag(`${myNick()}님이 ${(v.a === me ? v.bn : v.an)}님을 100m 달리기로 이겼어요! 🏃`); } else { Save.run.l++; Save.coins += 5; Snd.sad ? Snd.sad() : Snd.bad(); }
+    msEvent('duel'); Office.O.du = ''; Office.refreshMe(); }
+  if (R.role !== 'spec' && myT && (!Save.run.best || myT < Save.run.best)) { Save.run.best = myT; if (!R.local || true) R.fx.push({ k: 'big', s: `🎉 개인 최고 ${rFmt(myT)}!`, c: '#ffd23f', t: 0, life: 2.5 }); }
+  persist(); setCoins(); if (!R.local) Rank.push();
+  rRenderTop(); const q = R.ov && R.ov.querySelector('#rQuit'); if (!q) return; q.textContent = '닫기'; q.onclick = closeRun;
+  if (R.role !== 'spec') { const re = document.createElement('button'); re.className = 'big'; re.textContent = '🔁 한 판 더'; re.onclick = () => { if (R.local) { openRun(null, 'ai'); return; } const opp = v.a === me ? v.b : v.a, op = Office.O.others[opp]; closeRun(); if (op) challenge(opp, op, 'run'); else sxToast('상대가 시청을 떠났어요'); }; q.before(re); } }
+/* 그리기 */
+function rDraw() { const c = R.cv, v = R.data; if (!c || !v) return; const g = c.getContext('2d'), T = performance.now() / 1000, W = RUN_W, H = RUN_H, me = rMe();
+  const lanes = [[v.a, v.an, v.ac, 238], [v.b, v.bn, v.bc, 338]], views = lanes.map(L => rOppView(L[0]));
+  const focus = R.role === 'spec' ? Math.max(views[0].d, views[1].d) : (v.a === me ? views[0] : views[1]).d, cam = focus - 3.2, X = d => 170 + (d - cam) * RUN_PXM;
+  const sky = g.createLinearGradient(0, 0, 0, 150); sky.addColorStop(0, '#8fd0ff'); sky.addColorStop(1, '#dff3ff'); g.fillStyle = sky; g.fillRect(0, 0, W, 150);
+  /* 관중석 */ g.fillStyle = '#5a6a8a'; g.fillRect(0, 70, W, 90); const off = (cam * RUN_PXM * .35) % 24;
+  for (let row = 0; row < 4; row++) for (let i = -1; i < W / 24 + 2; i++) { const x = i * 24 - off + (row % 2) * 12, y = 82 + row * 19, jump = v.st === 'play' && rNow() > rStart() ? Math.abs(Math.sin(T * 7 + i * 1.3 + row)) * 3 : 0; g.fillStyle = ['#ff7a5a', '#ffd23f', '#5ad18a', '#7fb2ff', '#ff8ac0', '#fff'][(i * 7 + row * 3 + 600) % 6]; g.beginPath(); g.arc(x, y - jump, 6, 0, 7); g.fill(); }
+  g.fillStyle = '#2f3b5c'; g.fillRect(0, 156, W, 12); g.fillStyle = '#fff'; g.font = `800 12px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; for (let i = -1; i < 4; i++) { const x = i * 300 - (cam * RUN_PXM * .6) % 300; g.fillText('🔥 경기도의 열정! 화합으로 빛나는 오산', x + 150, 162); }
+  /* 트랙 */ g.fillStyle = '#d8573c'; g.fillRect(0, 168, W, H - 168); g.fillStyle = '#c24a32'; for (let k = 0; k < 2; k++) g.fillRect(0, 196 + k * 100, W, 4);
+  g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 3; for (const y of [176, 276, 376]) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  for (let m = Math.floor(cam / 10) * 10; m < cam + W / RUN_PXM + 10; m += 10) { if (m < 0 || m > RUN_L) continue; const x = X(m); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, 176); g.lineTo(x, 376); g.stroke(); g.fillStyle = '#fff'; g.font = `800 14px ${FONT}`; g.fillText(m + 'm', x, 392); }
+  { const x = X(0); g.fillStyle = '#fff'; g.fillRect(x - 3, 176, 6, 200); } { const x = X(RUN_L); for (let j = 0; j < 20; j++) for (let k = 0; k < 2; k++) { g.fillStyle = (j + k) % 2 ? '#fff' : '#1d2a5c'; g.fillRect(x - 10 + k * 10, 176 + j * 10, 10, 10); } g.fillStyle = '#fff'; g.font = `900 18px ${FONT}`; g.fillText('🏁 FINISH', x, 410); }
+  /* 허들 + 주자 */ lanes.forEach(([u, n, ch, y], li) => { const P = views[li];
+    R.hur.forEach((h, i) => { const x = X(h); if (x < -30 || x > W + 30) return; const down = P.crash && P.crash[i]; g.save(); g.translate(x, y + 30); if (down) g.rotate(-1.2); g.fillStyle = '#fff'; g.fillRect(-3, -40, 4, 40); g.fillRect(9, -40, 4, 40); g.fillStyle = '#e5484d'; g.fillRect(-6, -44, 22, 10); g.fillStyle = '#fff'; g.fillRect(1, -44, 6, 10); g.restore(); });
+    const x = X(P.d), air = P.air > 0 ? Math.sin(Math.min(1, (RUN_AIR - P.air) / RUN_AIR) * Math.PI) * 46 : 0, bob = P.v > .5 ? Math.abs(Math.sin(P.d * 2.2)) * 5 : 0;
+    g.fillStyle = 'rgba(0,0,0,.22)'; g.beginPath(); g.ellipse(x, y + 32, 22 - air * .2, 6, 0, 0, 7); g.fill();
+    if (x > -60 && x < W + 60) { if (P.v > 4) { g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 3; for (let k = 0; k < 3; k++) { const ly = y - 30 + k * 18 - air, ln = 14 + (P.v - 4) * 4; g.beginPath(); g.moveTo(x - 30 - k * 6, ly); g.lineTo(x - 30 - k * 6 - ln, ly); g.stroke(); } }
+      img(g, 'plain', x, y + 32 - air - bob, 92, { ch: CHARS[ch] ? ch : 'kasan', rot: air ? .28 : P.v > .5 ? .16 + Math.sin(P.d * 2.2) * .07 : 0 }); }
+    g.font = `800 13px ${FONT}`; const tag = (u === me ? '나 · ' : '') + String(n || '').slice(0, 8), tw = g.measureText(tag).width + 14, tx = clamp(x, tw / 2 + 4, W - tw / 2 - 4); g.fillStyle = u === me ? '#3b6cf6' : 'rgba(20,28,60,.8)'; rr(g, tx - tw / 2, y - 92, tw, 20, 10); g.fill(); g.fillStyle = '#fff'; g.fillText(tag, tx, y - 82);
+    if (x > W + 20 || x < -20) { const ax = x > W ? W - 26 : 26, gap = (P.d - focus).toFixed(1); g.fillStyle = 'rgba(20,28,60,.85)'; rr(g, ax - 24, y - 20, 48, 34, 8); g.fill(); g.fillStyle = '#ffd23f'; g.font = `900 13px ${FONT}`; g.fillText((gap > 0 ? '▶ +' : '◀ ') + gap + 'm', ax, y - 3); }
+    for (const f of R.fx) if (f.who === u) { const a = 1 - f.t / f.life; g.globalAlpha = a; g.font = `900 26px ${FONT}`; g.lineWidth = 5; g.strokeStyle = '#fff'; g.strokeText(f.s, x, y - 110 - f.t * 40); g.fillStyle = f.c; g.fillText(f.s, x, y - 110 - f.t * 40); g.globalAlpha = 1; } });
+  /* 위쪽 진행바 */ g.fillStyle = 'rgba(20,28,60,.8)'; rr(g, 16, 12, W - 32, 44, 12); g.fill(); g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(40, 32, W - 80, 6);
+  R.hur.forEach(h => { g.fillStyle = '#e5484d'; g.fillRect(40 + (W - 80) * h / RUN_L - 1, 28, 3, 14); });
+  lanes.forEach(([u, n], li) => { const P = views[li], x = 40 + (W - 80) * P.d / RUN_L; g.fillStyle = li ? '#ff9a2a' : '#5aa8ff'; g.beginPath(); g.arc(x, 35, 9, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke(); });
+  g.fillStyle = '#fff'; g.font = `900 12px ${FONT}`; g.fillText('🏁', W - 30, 35);
+  /* 카운트다운 */ const left = rStart() - rNow(); if (v.st === 'play' && left > -700) { const s = left > 0 ? String(Math.ceil(left / 1000)) : '출발!'; if (left > 3000) { g.fillStyle = 'rgba(20,28,60,.6)'; rr(g, W / 2 - 150, 170, 300, 70, 16); g.fill(); g.fillStyle = '#fff'; g.font = `900 26px ${FONT}`; g.fillText('제자리에… 준비!', W / 2, 205); } else { g.font = `900 ${left > 0 ? 110 : 80}px ${FONT}`; g.lineWidth = 10; g.strokeStyle = '#fff'; g.strokeText(s, W / 2, 240); g.fillStyle = left > 0 ? '#1d2a5c' : '#e5484d'; g.fillText(s, W / 2, 240); } }
+  for (const f of R.fx) if (f.k === 'big') { g.globalAlpha = Math.min(1, (f.life - f.t) * 2); g.font = `900 34px ${FONT}`; g.lineWidth = 7; g.strokeStyle = '#1d2a5c'; g.strokeText(f.s, W / 2, 120); g.fillStyle = f.c; g.fillText(f.s, W / 2, 120); g.globalAlpha = 1; } }
+/* 진입점 */
+{ const om = openMatch; openMatch = function (mid, role) { const db = Office.O.db; if (!db) return; db.ref(`duel/${mid}/g`).once('value').then(s => { if (s.val() === 'run') openRun(mid, role); else om(mid, role); }); }; }
+const runPractice = () => { sxClose(); openRun(null, 'ai'); };
+window.__S38 = { R, openRun, closeRun, rTap, rJump, Save };
+Office.log({ sys: '🆕 1:1 🏃 100m 달리기 대결 오픈! 광장에서 동료를 눌러 도전하거나 까산이랑 연습해요 · 🀄 알까기 배치도 새로 바뀌었어요', medal: 1 });
 
 }
 </script>
