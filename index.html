@@ -562,6 +562,25 @@ button{font-family:inherit!important}
 .sybox{text-align:center;margin:4px 0}.sycode{font-size:40px;font-weight:900;letter-spacing:6px;color:#ffd23f;background:#1a2347;border:2px dashed #ffb020;border-radius:14px;padding:10px 0;margin:6px 0}
 .syrow{display:flex;gap:8px;margin:6px 0}.syin{flex:1;min-width:0;font-family:inherit;font-size:24px;font-weight:900;letter-spacing:4px;text-align:center;padding:10px;border-radius:12px;border:2px solid var(--line);background:#0f1630;color:#fff}
 .syrow .big{flex:none;padding:10px 16px}
+
+/* ---- 업적 · 칭호 ---- */
+.achtop{display:flex;flex-direction:column;align-items:center;gap:4px;background:#121a3a;border:1px solid var(--line);border-radius:12px;padding:8px}.achprev{width:260px;height:35px}
+.achlist{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.achti{font-family:inherit;font-size:13px;font-weight:700;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer}.achti.on{background:var(--acc2);border-color:#5c86ff;color:#fff}.achti.wk{border-color:#ffd23f;color:#ffd23f}.achti.wk.on{background:#b07a00;color:#fff}
+.achrow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:var(--card2);border:1px solid var(--line);margin:5px 0;opacity:.85}.achrow.got{opacity:1;border-color:#3c8a62;background:rgba(90,209,138,.1)}
+.achrow .ai{font-size:24px;width:30px;text-align:center}.achrow .ab{flex:1;min-width:0}.achrow b{display:block;font-size:14px;color:#fff}.achrow small{font-size:12px;color:var(--sub)}.abar{height:6px;border-radius:3px;background:#0d1430;margin-top:4px;overflow:hidden}.abar i{display:block;height:100%;background:linear-gradient(90deg,#ff9a2a,#ffd23f)}.achrow.got .abar i{background:#5ad18a}.achrow .av{font-size:13px;font-weight:800;color:var(--sub);white-space:nowrap}
+/* ---- 주간 챔피언 ---- */
+.wkme{text-align:center;font-weight:900;color:#ffd23f;background:rgba(255,210,63,.12);border:1px solid rgba(255,210,63,.5);border-radius:10px;padding:8px;margin:6px 0}
+.wkl{display:flex;flex-direction:column;gap:4px;margin:6px 0}.wkr{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;background:var(--card2);font-size:14px}.wkr .g{width:84px;color:var(--sub);font-size:13px}.wkr .nm{flex:1;color:#fff;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wkr .v{color:#ffd27a;font-weight:800}.wkr.me{background:rgba(59,108,246,.25);border:1px solid #5c86ff}
+/* ---- 공지 배너 ---- */
+.ntbar{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:58;width:min(760px,calc(100% - 16px));display:flex;align-items:center;gap:8px;padding:8px 10px 8px 12px;border-radius:14px;background:linear-gradient(90deg,#1d3fb0,#3b6cf6);color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.4);border:2px solid #9fb8ff;animation:ntin .4s}
+.ntbar.ev{background:linear-gradient(90deg,#c0392b,#ff7a1a);border-color:#ffd27a}.ntbar.hidden{display:none}.ntbar .ni{font-size:22px;animation:ntw 1.2s infinite}
+.ntbar .nm{flex:1;min-width:0;overflow:hidden;white-space:nowrap;font-weight:800;font-size:16px}.ntbar .nm span{display:inline-block}.ntbar .nm.scroll span{padding-left:100%;animation:ntsc 14s linear infinite}
+.ntbar .nx{flex:none;background:rgba(255,255,255,.2);border:none;color:#fff;border-radius:8px;width:30px;height:30px;font-size:15px;cursor:pointer}
+@keyframes ntsc{from{transform:translateX(0)}to{transform:translateX(-100%)}}@keyframes ntw{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}@keyframes ntin{from{opacity:0;transform:translate(-50%,-20px)}to{opacity:1;transform:translate(-50%,0)}}
+.ntin{width:100%;min-height:70px;font-family:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0f1630;color:#fff;resize:vertical;box-sizing:border-box}
+.ntrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}.ntrow span{font-size:13px;color:var(--sub);width:64px}.ntopt{font-family:inherit;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer}.ntopt.on{background:var(--acc2);border-color:#5c86ff;color:#fff}
+.vertap{margin-top:10px;font-size:11px;color:#9aa6c8;text-align:center;opacity:.6;user-select:none;cursor:default}
+@media (max-width:640px){#ntBtn .lb{display:none}.ntbar .nm{font-size:14px}}
 </style>
 </head>
 <body oncontextmenu="return false">
@@ -3114,7 +3133,7 @@ const Office = (() => {
     const out = []; let cx = sx, cy = sy, k = 0; while (k < pts.length) { let best = k; for (let j = pts.length - 1; j > k; j--) if (los(m, cx, cy, pts[j][0], pts[j][1])) { best = j; break; } out.push(pts[best]); [cx, cy] = pts[best]; k = best + 1; } return out; }
   /* ---- me ---- */
   function initMe() { const m = World.maps.yard; const [x, y] = free(m, m.spawn[0] + rand(-40, 40), m.spawn[1] + rand(-10, 20)); O.map = 'yard'; O.me = { x, y, tx: x, ty: y, walk: 0, dir: 1, msg: '', msgT: 0, em: '', emT: 0, pop: .6, path: [] }; snapCam(); }
-  function payload() { return { n: (Rank.nick || CHARS[curChar()].name).slice(0, 12), c: curChar(), e: encEq(), x: Math.round(O.me.x), y: Math.round(O.me.y), m: O.map, du: O.du || '' }; }
+  function payload() { return { n: (Rank.nick || CHARS[curChar()].name).slice(0, 12), ti: typeof myTitleTxt === 'function' ? myTitleTxt() : '', fr: Save.eq.frame || '', c: curChar(), e: encEq(), x: Math.round(O.me.x), y: Math.round(O.me.y), m: O.map, du: O.du || '' }; }
   function push(extra) { if (!O.ref) return; try { O.ref.update(Object.assign(payload(), extra || {})); } catch (e) {} }
   function countHere() { let n = 1; for (const id in O.others) if (O.others[id].m === O.map) n++; O.here = n; O.online = 1 + Object.keys(O.others).length; }
   async function connect(cfg, uid) {
@@ -3127,7 +3146,7 @@ const Office = (() => {
       const room = db.ref('office');
       const upd = s => { const id = s.key; if (id === uid) return; const d = s.val() || {}; let p = O.others[id]; const mp = World.maps[d.m] ? d.m : 'yard';
         if (!p) { if (O.ready) log({ sys: `${String(d.n || '친구').slice(0, 12)}님이 시청에 들어왔어요 👋` }); p = O.others[id] = { x: +d.x || 700, y: +d.y || 760, walk: 0, dir: 1, msg: '', msgT: 0, em: '', emT: 0, pop: .6, m: mp }; }
-        p.id = id; p.du = typeof d.du === 'string' ? d.du.slice(0, 40) : ''; p.n = String(d.n || '친구').slice(0, 12); p.c = CHARS[d.c] ? d.c : 'kasan'; p.eq = decEq(d.e); const M2 = World.maps[mp]; [p.tx, p.ty] = [clamp(+d.x || p.x, 0, M2.w), clamp(+d.y || p.y, 0, M2.h)];
+        p.id = id; p.ti = typeof d.ti === 'string' ? d.ti.slice(0, 16) : ''; p.fr = typeof d.fr === 'string' ? d.fr.slice(0, 12) : ''; p.du = typeof d.du === 'string' ? d.du.slice(0, 40) : ''; p.n = String(d.n || '친구').slice(0, 12); p.c = CHARS[d.c] ? d.c : 'kasan'; p.eq = decEq(d.e); const M2 = World.maps[mp]; [p.tx, p.ty] = [clamp(+d.x || p.x, 0, M2.w), clamp(+d.y || p.y, 0, M2.h)];
         if (p.m !== mp) { p.m = mp; p.x = p.tx; p.y = p.ty; p.pop = .6; }
         if (d.m2 && d.mt && d.mt !== p.mt) { p.mt = d.mt; }
         if (d.att && d.att !== p.att) { const fresh = !p.att0 || now() - d.att < 3000; p.att = d.att; if (fresh && p.att0 && p.m === O.map) { p.swing = { kind: d.at === 'punch' ? 'punch' : 'hammer', t: 0 }; const tg = d.tg, kind = p.swing.kind; setTimeout(() => { if (tg === uid) boing(O.me, p, kind, true); else if (O.others[tg]) boing(O.others[tg], p, kind, false); }, 140); } }
@@ -3135,7 +3154,7 @@ const Office = (() => {
         if (d.em && d.et && d.et !== p.et) { p.et = d.et; if (now() - d.et < 4000) { p.em = String(d.em).slice(0, 4); p.emT = 2.5; } }
         countHere(); };
       room.on('child_added', upd); room.on('child_changed', upd); setTimeout(() => { O.ready = true; }, 2500);
-      db.ref('chat').limitToLast(60).on('child_added', s => { const d = s.val() || {}; if (!d.m) return; if (d.t && d.t < dayStart()) { if (d.u === uid) s.ref.remove().catch(() => {}); return; } const m = String(d.m).slice(0, 40), mine = d.u === uid; log({ id: s.key, u: d.u, n: String(d.n || '친구').slice(0, 12), c: CHARS[d.c] ? d.c : 'kasan', m, t: d.t || now(), me: mine });
+      db.ref('chat').limitToLast(200).on('child_added', s => { const d = s.val() || {}; if (!d.m) return; if (d.t && d.t < dayStart()) { if (d.u === uid) s.ref.remove().catch(() => {}); return; } const m = String(d.m).slice(0, 40), mine = d.u === uid; log({ id: s.key, u: d.u, ti: typeof d.ti === 'string' ? d.ti.slice(0, 16) : '', n: String(d.n || '친구').slice(0, 12), c: CHARS[d.c] ? d.c : 'kasan', m, t: d.t || now(), me: mine });
         if (now() - (d.t || 0) < 5500) { const p = mine ? O.me : O.others[d.u]; if (p && !(mine && O.me.msgT > 0 && O.me.msg === m)) { p.msg = m; p.msgT = 5; } } });
       room.on('child_removed', s => { const p = O.others[s.key]; if (p) log({ sys: `${p.n}님이 나갔어요` }); delete O.others[s.key]; countHere(); });
       const news = db.ref('news');
@@ -3148,7 +3167,7 @@ const Office = (() => {
   function say(txt) { txt = String(txt || '').replace(/\s+/g, ' ').trim().slice(0, 40); if (!txt) return false; if (performance.now() - O.lastSay < 900) return false; O.lastSay = performance.now();
     O.me.msg = txt; O.me.msgT = 5; Snd.tone(990, .05, 'sine', .08);
     const nick = (Rank.nick || CHARS[curChar()].name).slice(0, 12);
-    if (O.db && O.on && O.uid) { try { O.db.ref('chat').push({ u: O.uid, n: nick, c: curChar(), m: txt, t: firebase.database.ServerValue.TIMESTAMP }).catch(() => log({ sys: '메시지를 보내지 못했어요 (Firebase 규칙 확인)' })); } catch (e) {} }
+    if (O.db && O.on && O.uid) { try { O.db.ref('chat').push({ u: O.uid, n: nick, ti: typeof myTitleTxt === 'function' ? myTitleTxt() : '', c: curChar(), m: txt, t: firebase.database.ServerValue.TIMESTAMP }).catch(() => log({ sys: '메시지를 보내지 못했어요 (Firebase 규칙 확인)' })); } catch (e) {} }
     else log({ id: 'local' + Date.now(), u: 'me', n: nick, c: curChar(), m: txt, t: Date.now(), me: true }); return true; }
   function emote(em) { O.me.em = em; O.me.emT = 2.5; push({ em, et: TS() }); Snd.tone(1200, .06, 'square', .06); }
   function brag(txt) { toast(txt); log({ sys: txt, medal: 1 }); if (!O.db || !O.uid) return; try { O.db.ref('news/' + O.uid).set({ txt: txt.slice(0, 40), t: firebase.database.ServerValue.TIMESTAMP }); } catch (e) {} }
@@ -3298,6 +3317,7 @@ const Office = (() => {
     const cr = (Rank.crown && Rank.crown(isMe ? Rank.me : p.id)) || '', nm = cr + (isMe ? (Rank.nick || CHARS[ch].name) : p.n);
     if (isMe ? O.du : p.du) { g.font = `600 12px ${FONT}`; const dw = g.measureText('⚔️ 대결 중').width + 14; g.fillStyle = 'rgba(229,72,77,.92)'; rr(g, p.x - dw / 2, p.y - H - 30, dw, 18, 5); g.fill(); World.T2(g, '⚔️ 대결 중', p.x, p.y - H - 21, 12, '#fff', 'center', '600 '); } g.font = `13px ${FONT}`; const nw = g.measureText(nm).width + 14;
     g.fillStyle = isMe ? 'rgba(59,108,246,.92)' : 'rgba(16,22,44,.8)'; g.fillRect(p.x - nw / 2, p.y + 8, nw, 19); txt2(g, nm, p.x, p.y + 18, 13, '#fff');
+    if (typeof drawTitlePlate === 'function') drawTitlePlate(g, p.x, p.y + 38, isMe ? myTitleTxt() : p.ti, isMe ? (Save.eq.frame || '') : p.fr, t);
     if (p.emT > 0) { const k = p.emT > 2.2 ? (2.5 - p.emT) / .3 : 1; g.save(); g.translate(p.x + 22, p.y - H - 6 - (1 - k) * 10); g.scale(k, k); g.font = `30px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.em, 0, 0); g.restore(); }
     if (p.boing > 0) { for (let i = 0; i < 3; i++) { const an = t * 7 + i * 2.1, rx = 26, ry = 8; g.fillStyle = i % 2 ? '#ffe14d' : '#fff'; g.font = `18px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('★', p.x + Math.cos(an) * rx, p.y - H - 4 + Math.sin(an) * ry); } }
     if (p.hitT > 0) { const k = 1 - p.hitT; g.globalAlpha = Math.min(1, p.hitT * 2); g.save(); g.translate(p.x, p.y - H - 22 - k * 24); g.rotate(-.15); g.font = `900 ${22 + (1 - p.hitT) * 6}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 5; g.strokeStyle = '#fff'; g.strokeText(p.hitTxt, 0, 0); g.fillStyle = '#ff3b5c'; g.fillText(p.hitTxt, 0, 0); g.restore(); g.globalAlpha = 1; }
@@ -3765,7 +3785,7 @@ const hhmm = t => { const d = new Date(t); return d.getHours().toString().padSta
 Office.O.onLog = e => { const stick = atBottom(); let el;
   if (e.sys) { el = document.createElement('div'); el.className = 'cs' + (e.medal ? ' medal' : ''); el.textContent = e.sys; }
   else { el = document.createElement('div'); el.className = 'cm' + (e.me ? ' me' : ''); el.innerHTML = '<img alt=""><div class="bx"><div class="nm"></div><div class="tx"></div></div><div class="tm"></div>';
-    el.querySelector('img').src = charURL('plain', e.c, null, ''); el.querySelector('.nm').textContent = e.n; el.querySelector('.tx').textContent = e.m; el.querySelector('.tm').textContent = hhmm(e.t); el.dataset.t = e.t || Date.now(); chatN++; $('chatCnt').textContent = ''; }
+    el.querySelector('img').src = charURL('plain', e.c, null, ''); el.querySelector('.nm').textContent = (e.ti ? `[${e.ti}] ` : '') + e.n; el.querySelector('.tx').textContent = e.m; el.querySelector('.tm').textContent = hhmm(e.t); el.dataset.t = e.t || Date.now(); chatN++; $('chatCnt').textContent = ''; }
   chatL.appendChild(el); while (chatL.children.length > 120) chatL.firstChild.remove();
   if (stick || e.me) chatL.scrollTop = chatL.scrollHeight; else $('chatNew').classList.remove('hidden'); };
 setInterval(() => { const lim = Office.dayStart(); chatL.querySelectorAll('.cm[data-t]').forEach(el => { if (+el.dataset.t < lim) el.remove(); }); }, 30000);
@@ -4525,6 +4545,138 @@ function openSync(tab) { sxPanel('📱 다른 기기에서 이어하기', b => {
 { const box = document.createElement('div'); box.id = 'syOnb'; box.style.cssText = 'width:100%;text-align:center;margin-top:8px'; box.innerHTML = '<button class="ibtn" id="syOnbBtn" style="white-space:normal;line-height:1.35;padding:8px 12px;max-width:100%"></button>'; const go = $('onbGo'); go.parentNode.insertBefore(box, go.nextSibling);
   const oo = openOnb; openOnb = function (mode) { oo(mode); $('syOnbBtn').textContent = mode === 'first' ? '📱 다른 기기에서 하던 게 있어요 → 코드로 이어하기' : '📱 다른 기기 연결 (PC ↔ 휴대폰)'; $('syOnbBtn').onclick = () => { Snd.init(); openSync(mode === 'first' ? 'join' : ''); }; }; }
 window.__S39 = { attPrev, attOff, attGrid, checkAtt: () => checkAtt(), SY, syMakeCode, syJoin, syPull, syPush, openSync };
+
+/* ===================== 💬 오늘 대화 유지 · 🎖️ 업적/칭호/칭호 틀 · 🏆 주간 챔피언 · 📣 공지 ===================== */
+/* ---------- 💬 오늘 대화: 기기에도 저장해 두고 다시 켤 때 복원 ---------- */
+const CHATK = 'osanChatDay';
+const chatLoad = () => { try { const o = JSON.parse(localStorage.getItem(CHATK) || '{}'); return o.d === kday() ? o.L || [] : []; } catch (e) { return []; } };
+{ const cached = chatLoad().sort((a, b) => (a.t || 0) - (b.t || 0)); for (const e of cached) Office.log(e);
+  const ol = Office.O.onLog; Office.O.onLog = e => { ol(e); if (!e.id || e.sys) return; try { const d = kday(); let o = JSON.parse(localStorage.getItem(CHATK) || '{}'); if (o.d !== d) o = { d, L: [] }; if (!o.L.some(x => x.id === e.id)) { o.L.push({ id: e.id, u: e.u, ti: e.ti || '', n: e.n, c: e.c, m: e.m, t: e.t, me: !!e.me }); if (o.L.length > 200) o.L = o.L.slice(-200); localStorage.setItem(CHATK, JSON.stringify(o)); } } catch (er) {} }; }
+setInterval(() => { try { const o = JSON.parse(localStorage.getItem(CHATK) || '{}'); if (o.d && o.d !== kday()) localStorage.removeItem(CHATK); } catch (e) {} }, 60000);
+
+/* ---------- 🖼️ 칭호 틀 (상점) ---------- */
+DECO.frame = { '': ['기본 틀', '▫️', 0, 'c'], pastel: ['파스텔 틀', '🩷', 200, 'c'], wood: ['나무 틀', '🪵', 200, 'c'], mint: ['민트 틀', '🍃', 200, 'c'],
+  gold: ['금박 틀', '🥇', 500, 'r'], galaxy: ['은하수 틀', '🌌', 500, 'r'], sakura: ['벚꽃 틀', '🌸', 500, 'r'],
+  flame: ['불꽃 틀', '🔥', 1000, 'e'], ice: ['얼음 틀', '🧊', 1000, 'e'], rainbow: ['무지개 틀', '🌈', 1000, 'e'],
+  torch: ['성화 틀', '🏮', 0, 'l', 1], crown: ['왕관 틀', '👑', 0, 'l', 1] };
+SLOTS.push('frame'); Save.own.frame = Save.own.frame || ['']; if (!Save.own.frame.includes('')) Save.own.frame.unshift(''); Save.eq.frame = Save.eq.frame || '';
+TABS.splice(TABS.findIndex(t => t[0] === 'item'), 0, ['frame', '🎖️ 칭호 틀']);
+const FRS = { '': { bg: ['#1c2547', '#141b38'], bd: '#6b7bb0', tx: '#ffe9a8' }, pastel: { bg: ['#ffd6ec', '#d9d2ff'], bd: '#fff', tx: '#6a3b8a' }, wood: { bg: ['#a8743f', '#7a4f26'], bd: '#4a2c10', tx: '#fff3d6' }, mint: { bg: ['#c8f7e2', '#8fe0c2'], bd: '#2f9a72', tx: '#145a40' },
+  gold: { bg: ['#fff1a8', '#d9a520'], bd: '#8a5a00', tx: '#5a3500', shine: 1 }, galaxy: { bg: ['#2a1060', '#0a0830'], bd: '#9a7cff', tx: '#e8dcff', stars: 1 }, sakura: { bg: ['#ffe4ee', '#ffb8d2'], bd: '#e0608e', tx: '#8a1f48', petal: 1 },
+  flame: { bg: ['#5a1000', '#2a0600'], bd: '#ff7a1a', tx: '#ffe0a0', fire: 1 }, ice: { bg: ['#e8f8ff', '#9fd8f5'], bd: '#ffffff', tx: '#1f5f8a', shine: 1, ice: 1 }, rainbow: { rb: 1, bd: '#ffffff', tx: '#ffffff' },
+  torch: { bg: ['#ffcf5a', '#ff7a1a'], bd: '#fff3c0', tx: '#5a1a00', fire: 1, side: '🔥' }, crown: { bg: ['#4a1a8a', '#22084a'], bd: '#ffd23f', tx: '#ffe680', top: '👑', shine: 1 } };
+function drawTitlePlate(g, x, y, text, fr, t) { if (!text) return; const F = FRS[fr] || FRS[''], fs = 12; g.save(); g.font = `800 ${fs}px ${FONT}`; const w = g.measureText(text).width + (F.side ? 34 : 18), h = 18, x0 = x - w / 2, y0 = y - h / 2;
+  if (F.fire) for (let i = 0; i < 7; i++) { const fx = x0 + 4 + i * (w - 8) / 6, fh = 5 + Math.abs(Math.sin(t * 8 + i * 1.7)) * 6; g.fillStyle = i % 2 ? 'rgba(255,190,40,.9)' : 'rgba(255,90,20,.85)'; g.beginPath(); g.moveTo(fx - 4, y0 + 2); g.quadraticCurveTo(fx, y0 - fh, fx + 4, y0 + 2); g.fill(); }
+  let fill; if (F.rb) { fill = g.createLinearGradient(x0, 0, x0 + w, 0); for (let i = 0; i <= 6; i++) fill.addColorStop(i / 6, `hsl(${(i * 60 + t * 90) % 360},85%,55%)`); } else { fill = g.createLinearGradient(0, y0, 0, y0 + h); fill.addColorStop(0, F.bg[0]); fill.addColorStop(1, F.bg[1]); }
+  g.fillStyle = fill; rr(g, x0, y0, w, h, 9); g.fill(); g.lineWidth = 1.6; g.strokeStyle = F.bd; rr(g, x0, y0, w, h, 9); g.stroke();
+  if (F.shine) { g.save(); rr(g, x0, y0, w, h, 9); g.clip(); const sx = x0 - 30 + ((t * 60) % (w + 60)); const sg = g.createLinearGradient(sx, 0, sx + 24, 0); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(.5, 'rgba(255,255,255,.65)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sg; g.fillRect(sx, y0, 24, h); g.restore(); }
+  if (F.stars) for (let i = 0; i < 6; i++) { const a = .3 + .7 * Math.abs(Math.sin(t * 3 + i * 2.1)); g.fillStyle = `rgba(255,255,255,${a})`; g.fillRect(x0 + 5 + (i * 37 % (w - 10)), y0 + 3 + (i * 7 % (h - 6)), 1.6, 1.6); }
+  if (F.petal) { g.font = `9px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🌸', x0 + 2, y0 + 2); g.fillText('🌸', x0 + w - 2, y0 + h - 2); }
+  if (F.ice) { g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1; for (const cx of [x0 + 4, x0 + w - 4]) { g.beginPath(); g.moveTo(cx - 3, y0 + 3); g.lineTo(cx + 3, y0 + h - 3); g.moveTo(cx + 3, y0 + 3); g.lineTo(cx - 3, y0 + h - 3); g.stroke(); } }
+  if (F.side) { g.font = `11px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(F.side, x0 + 9, y + 1); g.fillText(F.side, x0 + w - 9, y + 1); }
+  if (F.top) { g.font = `12px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(F.top, x, y0 - 6 + Math.sin(t * 3) * 1.5); }
+  g.font = `800 ${fs}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; if (F.rb) { g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.45)'; g.strokeText(text, x, y + .5); } g.fillStyle = F.tx; g.fillText(text, x, y + .5); g.restore(); }
+{ const dp = drawPrevNow; drawPrevNow = function () { dp(); if (shopTab !== 'frame') return; const c = $('prevC'), x = c.getContext('2d'), fr = shopSel && shopSel[0] === 'frame' ? shopSel[1] : (Save.eq.frame || ''); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); const k = c.width / 160; x.scale(k * 1.5, k * 1.5); drawTitlePlate(x, 160 / 1.5 / 2, 160 / 1.5 - 14, myTitleTxt() || '🌱 새내기', fr, performance.now() / 1000); x.restore(); }; }
+setInterval(() => { if (shopTab === 'frame' && !$('shopOv').classList.contains('hidden')) drawPrevNow(); }, 120);
+
+/* ---------- 🎖️ 업적 · 칭호 ---------- */
+Save.ach = Object.assign({ got: {}, box: 0, qz: 0, qzd: '', maps: {}, cl: 0, pz1: 0, maxatt: 0 }, Save.ach); Save.title = Save.title || '';
+const allPlayed = () => GAMES.every(gd => bestOf(gd.id) > 0), medalN = () => { const { gm } = medalPts(); return gm[0] + gm[1] + gm[2]; };
+const ACH = [
+  { id: 'rookie', ic: '🌱', ti: '새내기', d: '오산시청 메타버스 입장!', v: () => 1, n: 1 },
+  { id: 'jg5', ic: '🀄', ti: '알까기 신동', d: '알까기 대결 5승', v: () => (Save.jg || {}).w || 0, n: 5 },
+  { id: 'jg20', ic: '🀄', ti: '알까기 고수', d: '알까기 대결 20승', v: () => (Save.jg || {}).w || 0, n: 20 },
+  { id: 'run5', ic: '🏃', ti: '번개 다리', d: '100m 달리기 대결 5승', v: () => (Save.run || {}).w || 0, n: 5 },
+  { id: 'run14', ic: '⚡', ti: '14초의 사나이', d: '100m 달리기 14초 안에 들어오기', v: () => (Save.run || {}).best && Save.run.best < 14000 ? 1 : 0, n: 1 },
+  { id: 'arc', ic: '🏹', ti: '명궁', d: '궁도 틀린그림 3순 완주', v: () => Save.ach.cl || 0, n: 1 },
+  { id: 'pz1', ic: '🗓️', ti: '눈썰미 1등', d: '오늘의 그림 1위 하기', v: () => Save.ach.pz1 || 0, n: 1 },
+  { id: 'pet5', ic: '🐾', ti: '펫 사랑꾼', d: '펫 하나를 Lv.5까지 키우기', v: () => Math.max(0, ...Object.values(Save.petLv || {})), n: 5 },
+  { id: 'pet10', ic: '🐲', ti: '펫 마스터', d: '펫 하나를 Lv.10까지 키우기', v: () => Math.max(0, ...Object.values(Save.petLv || {})), n: 10 },
+  { id: 'att10', ic: '📅', ti: '성실한 주무관', d: '평일 10일 연속 출석', v: () => Save.ach.maxatt || 0, n: 10 },
+  { id: 'att20', ic: '👔', ti: '개근왕', d: '평일 20일 연속 출석', v: () => Save.ach.maxatt || 0, n: 20 },
+  { id: 'med10', ic: '🏅', ti: '메달 수집가', d: '종목 메달 10개 모으기', v: medalN, n: 10 },
+  { id: 'gold5', ic: '🥇', ti: '금메달리스트', d: '금메달 5개', v: () => medalPts().gm[0], n: 5 },
+  { id: 'all', ic: '🎮', ti: '만능 스포츠맨', d: '모든 종목 한 번씩 기록 남기기', v: () => GAMES.filter(gd => bestOf(gd.id) > 0).length, n: () => GAMES.length },
+  { id: 'map', ic: '🗺️', ti: '오산 탐험가', d: '메타버스 모든 장소 가 보기', v: () => Object.keys(Save.ach.maps).filter(k => World.maps[k]).length, n: () => Object.keys(World.maps).length },
+  { id: 'qz10', ic: '🧠', ti: '퀴즈왕', d: '도체전 퀴즈 10번 맞히기', v: () => Save.ach.qz || 0, n: 10 },
+  { id: 'box20', ic: '🎁', ti: '박스 마니아', d: '랜덤박스 20번 열기', v: () => Save.ach.box || 0, n: 20 },
+  { id: 'rich', ic: '💰', ti: '오산 부자', d: '코인 10,000개 모으기', v: () => Save.coins, n: 10000 },
+  { id: 'hit100', ic: '🔨', ti: '장난꾸러기', d: '동료·NPC 100번 때리기', v: () => Save.hits || 0, n: 100 }];
+const achN = a => typeof a.n === 'function' ? a.n() : a.n;
+let WKCH = {}; /* 이번 주에 쓸 수 있는 주간 챔피언 칭호 { gid: true } */
+function titleList() { const L = ACH.filter(a => Save.ach.got[a.id]).map(a => ({ id: a.id, ic: a.ic, ti: a.ti })); for (const gid in WKCH) { const gd = GAMES.find(x => x.id === gid); if (gd) L.unshift({ id: 'wk:' + gid, ic: '👑', ti: `주간 ${gd.short}왕` }); } return L; }
+function myTitleTxt() { const id = Save.title; if (!id) return ''; if (id.startsWith('wk:')) { const gd = GAMES.find(x => x.id === id.slice(3)); return WKCH[id.slice(3)] && gd ? `👑 주간 ${gd.short}왕` : ''; } const a = ACH.find(a => a.id === id); return a && Save.ach.got[id] ? `${a.ic} ${a.ti}` : ''; }
+function achCheck(silent) { let ch = false; if (Save.quiz && Save.quiz.ok && Save.ach.qzd !== Save.quiz.day) { Save.ach.qzd = Save.quiz.day; Save.ach.qz++; ch = true; }
+  if ((Save.att.streak || 0) > (Save.ach.maxatt || 0)) { Save.ach.maxatt = Save.att.streak; ch = true; } if (Office.O.map && !Save.ach.maps[Office.O.map]) { Save.ach.maps[Office.O.map] = 1; ch = true; }
+  for (const a of ACH) if (!Save.ach.got[a.id] && a.v() >= achN(a)) { Save.ach.got[a.id] = Date.now(); ch = true; if (a.id === 'rookie' && !Save.title) Save.title = 'rookie';
+    if (!silent && a.id !== 'rookie') { Save.coins += 50; setCoins(); sxToast(`🎖️ 업적 달성! [${a.ic} ${a.ti}] +50🪙 · 내 프로필에서 칭호 달기`); Snd.fanfare ? Snd.fanfare() : Snd.good(); Office.log({ sys: `🎖️ ${Rank.nick || '나'}님이 칭호 [${a.ti}] 획득!`, medal: 1 }); } }
+  if (ch) persist(); }
+achCheck(true); setInterval(() => achCheck(false), 3000);
+{ const ob = openBox; openBox = function (free) { const busy = boxBusy; ob(free); if (!busy && boxBusy) { Save.ach.box++; persist(); } }; }
+{ const f3 = finish; finish = function () { f3(); try { if (cur && cur.id === 'archery' && inst && inst._S) { if (inst._S.clear) { Save.ach.cl = 1; persist(); } if (inst._S.daily && inst._S.done) setTimeout(() => { try { const L = pzList(); if (L[0] && L[0].id === Rank.me) { Save.ach.pz1 = 1; persist(); } } catch (e) {} }, 2500); } } catch (e) {} }; }
+{ const om = Office.O.onMap; Office.O.onMap = id => { if (om) om(id); if (id && !Save.ach.maps[id]) { Save.ach.maps[id] = 1; persist(); } }; }
+{ const sm = Rank.summary; Rank.summary = function () { const o = sm.call(this); const ti = myTitleTxt(); if (ti) o.ti = ti; if (Save.eq.frame) o.fr = Save.eq.frame; return o; }; }
+function openAch() { sxPanel('🎖️ 업적 · 칭호', b => { const top = document.createElement('div'); top.className = 'achtop'; const cv = document.createElement('canvas'); cv.width = 520; cv.height = 70; cv.className = 'achprev'; top.appendChild(cv);
+    const info = document.createElement('div'); info.className = 'wnote'; const gotN = ACH.filter(a => Save.ach.got[a.id]).length; info.textContent = `업적 ${gotN} / ${ACH.length} · 칭호를 눌러 이름표에 달아요 · 🖼️ 칭호 틀은 상점에서!`; top.appendChild(info); b.appendChild(top);
+    const drawP = () => { if (!cv.isConnected) return; const x = cv.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); x.scale(2, 2); drawTitlePlate(x, 130, 14, myTitleTxt() || '칭호 없음', Save.eq.frame || '', performance.now() / 1000); x.font = `800 13px ${FONT}`; x.textAlign = 'center'; x.fillStyle = '#fff'; x.fillText(Rank.nick || '나', 130, 30); requestAnimationFrame(drawP); }; requestAnimationFrame(drawP);
+    const sub = document.createElement('div'); sub.className = 'whead'; sub.textContent = '내 칭호'; b.appendChild(sub); const tl = document.createElement('div'); tl.className = 'achlist'; b.appendChild(tl);
+    const none = document.createElement('button'); none.className = 'achti' + (!Save.title ? ' on' : ''); none.textContent = '칭호 안 달기'; none.onclick = () => { Save.title = ''; persist(); Office.refreshMe(); Rank.lastSent = ''; Rank.push(); openAch(); }; tl.appendChild(none);
+    for (const T of titleList()) { const bt = document.createElement('button'); bt.className = 'achti' + (Save.title === T.id ? ' on' : '') + (T.id.startsWith('wk:') ? ' wk' : ''); bt.textContent = `${T.ic} ${T.ti}`; bt.onclick = () => { Save.title = T.id; persist(); Office.refreshMe(); Rank.lastSent = ''; Rank.push(); Snd.good(); openAch(); }; tl.appendChild(bt); }
+    const h2 = document.createElement('div'); h2.className = 'whead'; h2.textContent = '업적 목록'; b.appendChild(h2);
+    for (const a of ACH) { if (a.id === 'rookie') continue; const got = !!Save.ach.got[a.id], n = achN(a), v = Math.min(n, a.v()), r = document.createElement('div'); r.className = 'achrow' + (got ? ' got' : '');
+      r.innerHTML = `<span class="ai"></span><div class="ab"><b></b><small></small><div class="abar"><i style="width:${Math.round(v / n * 100)}%"></i></div></div><span class="av"></span>`; r.querySelector('.ai').textContent = got ? a.ic : '🔒'; r.querySelector('b').textContent = a.ti; r.querySelector('small').textContent = a.d; r.querySelector('.av').textContent = got ? '✅' : `${n >= 1000 ? v.toLocaleString() : v}/${n >= 1000 ? n.toLocaleString() : n}`; b.appendChild(r); }
+    const wk = document.createElement('div'); wk.className = 'wnote'; wk.textContent = '👑 주간 ○○왕: 지난주 종목 1등에게 이번 주 동안 주어지는 특별 칭호예요'; b.appendChild(wk); }); }
+{ const box = document.createElement('div'); box.style.cssText = 'width:100%;text-align:center;margin-top:6px'; box.innerHTML = '<button class="ibtn" id="achBtn" style="white-space:normal">🎖️ 업적 · 칭호 달기</button>'; const sy = $('syOnb') || $('onbGo'); sy.parentNode.insertBefore(box, sy.nextSibling); $('achBtn').onclick = () => { Snd.init(); openAch(); };
+  const oo = openOnb; openOnb = function (mode) { oo(mode); box.style.display = mode === 'first' ? 'none' : ''; }; }
+
+/* ---------- 🏆 주간 챔피언 (종목별) ---------- */
+{ const ew = ensureWeek; ensureWeek = function () { const before = Save.wk.id, b = Save.wk.b; ew(); if (Save.wk.id !== before && before && Save.pwk && Save.pwk.id === before) { Save.pwk.b = b; persist(); } }; }
+{ const sm = Rank.summary; Rank.summary = function () { const o = sm.call(this); if (Save.pwk && Save.pwk.b) o.pwb = Save.pwk.b; return o; }; }
+function wkChamps() { const lw = kweek(-1), best = {}; for (const d of Rank.merged()) { const b = d.w === lw ? d.wb : d.pw === lw ? d.pwb : null; if (!b || typeof b !== 'object') continue; for (const gd of GAMES) { const v = b[gd.id]; if (Rank.num(v) && v > 0 && v < 1e6 && (!best[gd.id] || v > best[gd.id].sc)) best[gd.id] = { id: d.id, sc: v }; } } return best; }
+function wkRefresh() { if (!Rank.on) return; const C = wkChamps(), lw = kweek(-1); WKCH = {}; for (const gid in C) if (C[gid].id === Rank.me) WKCH[gid] = true;
+  if (Save.title && Save.title.startsWith('wk:') && !WKCH[Save.title.slice(3)]) Save.title = 'rookie';
+  const mine = Object.keys(WKCH); if (mine.length && Save.wkAw !== lw) { Save.wkAw = lw; Save.coins += 100 * mine.length; persist(); setCoins(); if (!Save.title || Save.title === 'rookie') Save.title = 'wk:' + mine[0]; }
+  if (Object.keys(C).length && Save.wkSeen !== lw && state === 'hub' && !document.querySelector('.sxov')) { Save.wkSeen = lw; persist(); openWk(C, mine); } }
+function openWk(C, mine) { C = C || wkChamps(); mine = mine || Object.keys(WKCH); sxPanel('🏆 지난주 주간 챔피언', b => { const n = document.createElement('div'); n.className = 'wnote'; n.textContent = `${kweek(-1).slice(5).replace('-', '/')} 주 · 종목별 최고 기록 1등! 이번 주 동안 👑 주간 칭호를 달 수 있어요`; b.appendChild(n);
+    if (mine.length) { const m = document.createElement('div'); m.className = 'wkme'; m.textContent = `🎉 축하해요! ${mine.map(g => GAMES.find(x => x.id === g).short).join(' · ')} 주간 챔피언! +${100 * mine.length}🪙`; b.appendChild(m); }
+    const list = document.createElement('div'); list.className = 'wkl'; b.appendChild(list);
+    for (const gd of GAMES) { const c = C[gd.id], r = document.createElement('div'); r.className = 'wkr' + (c && c.id === Rank.me ? ' me' : ''); r.innerHTML = '<span class="g"></span><span class="nm"></span><span class="v"></span>'; r.querySelector('.g').textContent = `${World.GICON[gd.id] || ''} ${gd.short}`; r.querySelector('.nm').textContent = c ? '👑 ' + Rank.name(c.id) : '— 기록 없음'; r.querySelector('.v').textContent = c ? gd.fmt(c.sc) : ''; list.appendChild(r); }
+    const t = document.createElement('div'); t.className = 'wnote'; t.textContent = '이번 주 기록은 랭킹 › 📅 이번 주에서 볼 수 있어요 · 다음 발표는 월요일 0시'; b.appendChild(t); }); }
+setTimeout(wkRefresh, 6000); setInterval(wkRefresh, 60000);
+{ const be = boardExtra; boardExtra = function () { let s = ''; try { const C = wkChamps(), L = GAMES.filter(gd => C[gd.id]).slice(0, 6).map(gd => `${gd.short} ${Rank.name(C[gd.id].id)}`); if (L.length) s = '👑 지난주 주간 챔피언  ' + L.join(' · ') + '        '; } catch (e) {} return s + be(); }; }
+{ const od = openDay; openDay = function () { od(); const b = document.querySelector('.sxov .sxbody'); if (!b) return; const a = document.createElement('button'); a.className = 'witem'; a.innerHTML = '<b>🏆 지난주 주간 챔피언 보기</b><span>종목별 1등 · 👑 주간 칭호</span>'; a.onclick = () => openWk(); b.appendChild(a); }; }
+/* 랭킹 표에 칭호 */
+{ const rn = Rank.name; let inRank = false; Rank.name = function (id) { const n = rn.call(this, id); if (!inRank) return n; const d = this.merged().find(x => x.id === id), ti = d && typeof d.ti === 'string' ? d.ti.slice(0, 16) : ''; return ti ? `[${ti}] ${n}` : n; };
+  const rr0 = renderRank; renderRank = function () { inRank = true; try { rr0(); } finally { inRank = false; } }; }
+
+/* ---------- 📣 관리자 공지 ---------- */
+const NT = { admin: null, cur: null, closed: (() => { try { return localStorage.getItem('osanNtClosed') || ''; } catch (e) { return ''; } })(), seen: {} };
+const isAdmin = () => !!NT.admin && (NT.admin === Office.O.uid || NT.admin === SY.acct);
+const ntBar = document.createElement('div'); ntBar.id = 'ntBar'; ntBar.className = 'ntbar hidden'; ntBar.innerHTML = '<span class="ni">📣</span><div class="nm"><span></span></div><button class="nx">✕</button>'; document.body.appendChild(ntBar);
+ntBar.querySelector('.nx').onclick = () => { if (NT.cur) { NT.closed = NT.cur.id; try { localStorage.setItem('osanNtClosed', NT.closed); } catch (e) {} } ntBar.classList.add('hidden'); };
+function ntShow() { const c = NT.cur; if (!c || Office.now() > (c.until || 0) || NT.closed === c.id) { ntBar.classList.add('hidden'); return; } const sp = ntBar.querySelector('.nm span'); if (sp.textContent !== c.m) sp.textContent = c.m; ntBar.classList.toggle('ev', c.k === 'ev'); ntBar.classList.remove('hidden'); ntBar.querySelector('.nm').classList.toggle('scroll', sp.scrollWidth > ntBar.querySelector('.nm').clientWidth + 4); }
+setInterval(ntShow, 5000);
+{ const w = setInterval(() => { const db = Office.O.db; if (!db || !Office.O.uid) return; clearInterval(w);
+    db.ref('admin').on('value', s => { NT.admin = s.val() || null; adminBtn(); }, () => {});
+    db.ref('notice').limitToLast(1).on('child_added', s => { const v = s.val() || {}; if (!v.m) return; NT.cur = { id: s.key, m: String(v.m).slice(0, 80), k: v.k === 'ev' ? 'ev' : '', until: +v.until || 0 }; if (Office.now() < NT.cur.until && !NT.seen[s.key]) { NT.seen[s.key] = 1; Office.log({ sys: '📣 공지 · ' + NT.cur.m, medal: 1 }); if (NT.closed !== s.key) { Snd.tone && Snd.tone(880, .12, 'square', .06); Snd.tone && Snd.tone(1320, .16, 'square', .06, null, .12); } } ntShow(); }, () => {});
+    db.ref('notice').on('child_removed', s => { if (NT.cur && NT.cur.id === s.key) { NT.cur = null; ntShow(); } }, () => {}); }, 600); }
+function adminBtn() { let b = $('ntBtn'); if (!isAdmin()) { if (b) b.remove(); return; } if (b) return; b = document.createElement('button'); b.className = 'pbtn'; b.id = 'ntBtn'; b.innerHTML = '📣<span class="lb"> 공지</span>'; b.onclick = () => { Snd.init(); openNotice(); }; $('dayBtn').before(b); }
+function openNotice() { sxPanel('📣 공지 보내기 (관리자)', b => { const n = document.createElement('div'); n.className = 'wnote'; n.textContent = '접속한 모든 사람 화면 위에 배너로 떠요 · 나중에 들어온 사람도 표시 시간 안이면 보여요'; b.appendChild(n);
+    const ta = document.createElement('textarea'); ta.className = 'ntin'; ta.maxLength = 80; ta.placeholder = '예: 오늘 오후 3시 알까기 대회! 3층 체육과 집합 🀄'; ta.addEventListener('keydown', e => e.stopPropagation()); b.appendChild(ta);
+    const mkSel = (lab, opts, def) => { const r = document.createElement('div'); r.className = 'ntrow'; r.innerHTML = `<span>${lab}</span>`; let val = def; opts.forEach(([v, l]) => { const bt = document.createElement('button'); bt.className = 'ntopt' + (v === def ? ' on' : ''); bt.textContent = l; bt.onclick = () => { val = v; r.querySelectorAll('.ntopt').forEach(x => x.classList.toggle('on', x === bt)); }; r.appendChild(bt); }); b.appendChild(r); return () => val; };
+    const dur = mkSel('표시 시간', [[10, '10분'], [60, '1시간'], [180, '3시간'], [-1, '오늘 하루']], 60), kind = mkSel('모양', [['', '📣 일반'], ['ev', '🎉 이벤트']], '');
+    const msg = document.createElement('div'); msg.className = 'wnote'; const row = document.createElement('div'); row.className = 'row'; const go = document.createElement('button'); go.className = 'big'; go.textContent = '📣 보내기'; const del = document.createElement('button'); del.className = 'big alt'; del.textContent = '지금 공지 내리기'; row.append(go, del); b.append(row, msg);
+    go.onclick = async () => { const m = ta.value.replace(/\s+/g, ' ').trim(); if (!m) { msg.textContent = '공지 내용을 적어 주세요'; Snd.bad(); return; } const d = dur(), now = Office.now(), until = d < 0 ? Office.dayStart() + DAYMS : now + d * 60000;
+      try { await Office.O.db.ref('notice').push({ m, k: kind(), until, by: Office.O.uid, t: TS() }); msg.textContent = '✅ 보냈어요!'; Snd.good(); setTimeout(sxClose, 700); } catch (e) { msg.textContent = '보내지 못했어요 (Firebase 규칙 업데이트 확인)'; Snd.bad(); } };
+    del.onclick = async () => { if (!NT.cur) { msg.textContent = '지금 떠 있는 공지가 없어요'; return; } try { await Office.O.db.ref('notice/' + NT.cur.id).remove(); NT.cur = null; ntShow(); msg.textContent = '공지를 내렸어요'; } catch (e) { msg.textContent = '내리지 못했어요'; } }; }); }
+/* 숨은 관리자 등록: 프로필 맨 아래 버전 글씨 5번 */
+{ const v = document.createElement('div'); v.className = 'vertap'; v.textContent = 'v40 · 오산시 홍보담당관'; const box = $('onbOv').querySelector('.rpanel'); box.appendChild(v); let n = 0, tm = 0;
+  v.onclick = () => { n++; clearTimeout(tm); tm = setTimeout(() => n = 0, 1500); if (n < 5) return; n = 0; if (isAdmin()) { sxToast('이미 관리자예요 📣'); return; } if (NT.admin) { sxToast('관리자가 이미 등록되어 있어요'); return; }
+    sxPanel('🔐 관리자 등록', b => { const t = document.createElement('div'); t.className = 'wnote'; t.innerHTML = '이 계정을 <b>공지 관리자</b>로 등록할까요?<br>관리자는 딱 한 명만 등록할 수 있어요. 연결한 내 다른 기기도 관리자가 돼요.'; b.appendChild(t);
+      const go = document.createElement('button'); go.className = 'big'; go.textContent = '✅ 관리자로 등록'; const m = document.createElement('div'); m.className = 'wnote'; b.append(go, m);
+      go.onclick = async () => { const db = Office.O.db; if (!db) { m.textContent = '서버 연결 후 다시 시도해 주세요'; return; } try { if (!SY.acct) { SY.acct = Office.O.uid; localStorage.setItem('osanAcct', SY.acct); } await db.ref('admin').set(SY.acct); m.textContent = '✅ 등록 완료! 위쪽에 📣 공지 버튼이 생겨요'; Snd.fanfare ? Snd.fanfare() : Snd.good(); setTimeout(sxClose, 1200); } catch (e) { m.textContent = '등록하지 못했어요 (이미 관리자가 있거나 Firebase 규칙 업데이트가 필요해요)'; Snd.bad(); } }; }); }; }
+window.__S40 = { ACH, achCheck, titleList, myTitleTxt, wkChamps, wkRefresh, openWk, openAch, NT, isAdmin, adminBtn, openNotice, drawTitlePlate, get WKCH() { return WKCH; }, set WKCH(v) { WKCH = v; } };
+Office.log({ sys: '🆕 업데이트! 🎖️ 업적·칭호(내 프로필) · 🖼️ 칭호 틀(상점) · 🏆 주간 종목 챔피언 · 📅 평일 출석 · 📱 기기 연결 · 💬 오늘 대화 유지', medal: 1 });
 
 }
 </script>
