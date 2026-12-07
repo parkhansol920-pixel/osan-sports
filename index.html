@@ -380,7 +380,7 @@ button{font:inherit;color:inherit}
 .nbadge{font-style:normal;font-size:10px;font-weight:700;background:#e5484d;color:#fff;border-radius:6px;padding:1px 5px;margin-left:4px}.nbadge.ok{background:#2fbf71}.nbadge:empty{display:none}
 .witem.off{opacity:.45;cursor:default}
 .atth{text-align:center;margin:4px 0 10px}.atth .big1{font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-.02em}.atth .sub1{font-size:13px;color:var(--sub);margin-top:4px}
-.attg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:4px 0 8px}
+.attg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:4px 0 8px}
 .attc{background:#1a2347;border:1px solid var(--line);border-radius:8px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:62px;position:relative}
 .attc b{font-size:11px;color:var(--sub);font-weight:600}.attc span{font-size:10.5px;color:var(--ink);text-align:center;line-height:1.2}.attc i{font-style:normal;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;color:#5ad18a;opacity:.85}
 .attc.on{background:rgba(90,209,138,.12);border-color:#3c8a62}.attc.now{box-shadow:0 0 0 2px var(--gold)}
@@ -557,6 +557,11 @@ button{font-family:inherit!important}
 .rb{font-family:inherit;font-size:26px;font-weight:900;line-height:1.05;padding:12px 0;border-radius:14px;border:2px solid #5c86ff;background:#22306a;color:#fff;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
 .rb small{font-size:13px;font-weight:700;color:#bcd0ff}.rb.rj{background:#3a2a6a;border-color:#a68cff}.rb.on{transform:scale(.94);background:#3b6cf6}
 @media (max-width:640px){.rb{font-size:24px;padding:16px 0}}
+
+/* ---- 기기 연결 ---- */
+.sybox{text-align:center;margin:4px 0}.sycode{font-size:40px;font-weight:900;letter-spacing:6px;color:#ffd23f;background:#1a2347;border:2px dashed #ffb020;border-radius:14px;padding:10px 0;margin:6px 0}
+.syrow{display:flex;gap:8px;margin:6px 0}.syin{flex:1;min-width:0;font-family:inherit;font-size:24px;font-weight:900;letter-spacing:4px;text-align:center;padding:10px;border-radius:12px;border:2px solid var(--line);background:#0f1630;color:#fff}
+.syrow .big{flex:none;padding:10px 16px}
 </style>
 </head>
 <body oncontextmenu="return false">
@@ -3478,13 +3483,13 @@ function renderShop() {
     b.innerHTML = '<span class="rb"></span><span class="ic"></span><span class="nm"></span><span class="pr"></span>';
     if (shopTab === 'color') b.querySelector('.ic').replaceWith(swatchEl(ic)); else b.querySelector('.ic').textContent = ic;
     b.querySelector('.rb').textContent = k ? RAR[rar || 'c'][0] : ''; b.querySelector('.nm').textContent = nm;
-    b.querySelector('.pr').textContent = eqd ? '사용 중' : has ? '보유 · 사용' : tag === 'xmas' ? '🎁 12/25까지 무료 지급' : tag === 'att' ? '📅 30일 연속 출석 보상' : tag === 'ltd' ? `🎄 12/25까지 · 🪙 ${pr}` : boxOnly ? '🎁 박스 전용' : `🪙 ${pr}`;
+    b.querySelector('.pr').textContent = eqd ? '사용 중' : has ? '보유 · 사용' : tag === 'xmas' ? '🎁 12/25까지 무료 지급' : tag === 'att' ? '📅 평일 20일 연속 출석 보상' : tag === 'ltd' ? `🎄 12/25까지 · 🪙 ${pr}` : boxOnly ? '🎁 박스 전용' : `🪙 ${pr}`;
     b.onclick = () => { if (has) { if (shopTab === 'color') Save.eq.color = k; else Save.eq[shopTab] = k; persist(); Snd.click(); shopSel = null; }
       else if (sel && !boxOnly) { if (Save.coins < pr) { Snd.bad(); return; } Save.coins -= pr; own.push(k); if (shopTab === 'color') Save.eq.color = k; else Save.eq[shopTab] = k; persist(); buyFx(); shopSel = null; }
       else { shopSel = [shopTab, k]; Snd.click(); } renderShop(); };
     gr.appendChild(b); }
   const s0 = shopSel && catOf(shopSel[0])[shopSel[1]];
-  $('prevN').textContent = s0 ? (s0[5] === 'xmas' ? '미리보기 · 12/25까지 접속하면 자동 지급!' : s0[5] === 'att' ? '미리보기 · 30일 연속 출석하면 받아요' : s0[4] ? `미리보기 · 🎁 랜덤박스에서만 나와요` : `미리보기 · 한 번 더 누르면 구매 (🪙 ${s0[2]})`) : `지금 내 ${CHARS[curChar()].name}`;
+  $('prevN').textContent = s0 ? (s0[5] === 'xmas' ? '미리보기 · 12/25까지 접속하면 자동 지급!' : s0[5] === 'att' ? '미리보기 · 평일 20일 연속 출석하면 받아요' : s0[4] ? `미리보기 · 🎁 랜덤박스에서만 나와요` : `미리보기 · 한 번 더 누르면 구매 (🪙 ${s0[2]})`) : `지금 내 ${CHARS[curChar()].name}`;
 }
 function prevState() { let peq = Object.assign({}, Save.eq), pcol = Save.eq.color; if (shopSel) { const [t, k] = shopSel; if (t === 'color') pcol = k; else peq[t] = k; } return [peq, pcol]; }
 function drawPrevNow() { const [peq, pcol] = prevState(); drawPrevOn($('prevC'), curChar(), pcol, peq); }
@@ -3791,17 +3796,22 @@ function sxPanel(title, build, cls = '') { sxClose(); const ov = document.create
 function sxClose() { document.querySelectorAll('.sxov:not(.sxkeep)').forEach(e => e.remove()); }
 
 /* ---------- 출석 ---------- */
-DECO.hat.attcrown = ['개근 왕관 (30일 출석)', '👑', 0, 'l', 1, 'att'];
+DECO.hat.attcrown = ['개근 왕관 (평일 20일 연속 출석)', '👑', 0, 'l', 1, 'att'];
 { const rb = rollBox; rollBox = function () { let r; for (let i = 0; i < 20; i++) { r = rb(); if (r[1] !== 'attcrown') break; } return r; }; }
 Save.att = Object.assign({ last: '', streak: 0, total: 0 }, Save.att); Save.inv.fbox = Save.inv.fbox || 0;
-const ATT_REWARD = n => n === 30 ? ['👑 개근 왕관 (전설)', 0, 'crown'] : n % 7 === 0 ? ['🎟️ 무료 랜덤박스 쿠폰', 0, 'box'] : n === 14 ? ['🪙 300', 300] : n % 3 === 0 ? ['🪙 60', 60] : ['🪙 30', 30];
-function checkAtt() { const today = kday(); if (Save.att.last === today) return false; Save.att.streak = Save.att.last === kday(-1) ? Save.att.streak + 1 : 1; Save.att.last = today; Save.att.total++;
+/* 출석: 평일만 · 주말/공휴일은 쉬어도 연속 유지 */
+const ATT_OFF = new Set(['2026-12-25', '2027-01-01', '2027-02-08', '2027-02-09', '2027-03-01', '2027-05-03', '2027-05-05', '2027-05-13', '2027-07-19', '2027-08-16', '2027-09-14', '2027-09-15', '2027-09-16', '2027-10-04', '2027-10-11', '2027-12-27']);
+const attOff = d => { const w = new Date(d + 'T00:00:00Z').getUTCDay(); return w === 0 || w === 6 || ATT_OFF.has(d); };
+const attPrev = d => { let t = Date.parse(d + 'T00:00:00Z'); do { t -= DAYMS; } while (attOff(new Date(t).toISOString().slice(0, 10))); return new Date(t).toISOString().slice(0, 10); };
+const ATT_REWARD = n => n === 20 ? ['👑 개근 왕관 (전설)', 0, 'crown'] : n % 5 === 0 ? ['🎟️ 무료 랜덤박스 쿠폰', 0, 'box'] : n % 5 === 3 ? ['🪙 60', 60] : ['🪙 30', 30];
+function checkAtt() { const today = kday(); if (attOff(today)) { if (Save.att.wk === today) return false; Save.att.wk = today; Save.coins += 30; persist(); setCoins(); setTimeout(() => sxToast('🌴 주말·공휴일 보너스 +30🪙 · 출석은 평일에 이어져요'), 1200); return false; }
+  if (Save.att.last === today) return false; Save.att.streak = Save.att.last === attPrev(today) ? Save.att.streak + 1 : 1; Save.att.last = today; Save.att.total++;
   const [lab, coin, kind] = ATT_REWARD(Save.att.streak); Save.coins += coin; if (kind === 'box') Save.inv.fbox++; if (kind === 'crown' && !Save.own.hat.includes('attcrown')) Save.own.hat.push('attcrown'); persist(); setCoins(); Rank.push && Rank.push();
   showAtt(lab); Snd.fanfare ? Snd.fanfare() : Snd.good(); return true; }
-function attGrid(el) { const s = Save.att.streak, wk = Math.floor((s - 1) / 7) * 7; const g = document.createElement('div'); g.className = 'attg';
-  for (let i = 1; i <= 7; i++) { const n = wk + i, c = document.createElement('div'); c.className = 'attc' + (n <= s ? ' on' : '') + (n === s ? ' now' : ''); const [lab] = ATT_REWARD(n); c.innerHTML = `<b>${n}일</b><span></span><i>${n <= s ? '✔' : ''}</i>`; c.querySelector('span').textContent = lab.replace('🪙 ', '🪙'); g.appendChild(c); } el.appendChild(g); }
+function attGrid(el) { const s = Save.att.streak, wk = Math.floor((Math.max(1, s) - 1) / 5) * 5; const g = document.createElement('div'); g.className = 'attg';
+  for (let i = 1; i <= 5; i++) { const n = wk + i, c = document.createElement('div'); c.className = 'attc' + (n <= s ? ' on' : '') + (n === s ? ' now' : ''); const [lab] = ATT_REWARD(n); c.innerHTML = `<b>${n}일</b><span></span><i>${n <= s ? '✔' : ''}</i>`; c.querySelector('span').textContent = lab.replace('🪙 ', '🪙'); g.appendChild(c); } el.appendChild(g); }
 function showAtt(lab) { sxPanel('📅 출석 완료!', b => { const h = document.createElement('div'); h.className = 'atth'; h.innerHTML = `<div class="big1">${Save.att.streak}일 연속 출석 🔥</div><div class="sub1"></div>`; h.querySelector('.sub1').textContent = `오늘 보상: ${lab}` + (lab.includes('쿠폰') ? ' (상점 랜덤박스에서 사용)' : lab.includes('왕관') ? ' (모자에서 착용)' : '');
-    b.appendChild(h); attGrid(b); const n = document.createElement('div'); n.className = 'wnote'; n.textContent = '하루라도 빠지면 1일부터 다시 시작해요 · 7일마다 무료 박스, 30일 개근 왕관!'; b.appendChild(n);
+    b.appendChild(h); attGrid(b); const n = document.createElement('div'); n.className = 'wnote'; n.textContent = '평일만 출석 · 주말·공휴일은 쉬어도 연속이 이어져요 · 5일마다 무료 박스, 20일 개근 왕관! (평일에 빠지면 1일부터)'; b.appendChild(n);
     const go = document.createElement('button'); go.className = 'big'; go.textContent = '✅ 오늘의 미션 보기'; go.onclick = () => openDay(); b.appendChild(go); }); }
 
 /* ---------- 오늘의 미션 ---------- */
@@ -4459,6 +4469,62 @@ function rDraw() { const c = R.cv, v = R.data; if (!c || !v) return; const g = c
 const runPractice = () => { sxClose(); openRun(null, 'ai'); };
 window.__S38 = { R, openRun, closeRun, rTap, rJump, Save };
 Office.log({ sys: '🆕 1:1 🏃 100m 달리기 대결 오픈! 광장에서 동료를 눌러 도전하거나 까산이랑 연습해요 · 🀄 알까기 배치도 새로 바뀌었어요', medal: 1 });
+
+/* ===================== 📱 기기 연결 · 진행 자동 동기화 ===================== */
+const SY = { acct: (() => { try { return localStorage.getItem('osanAcct') || ''; } catch (e) { return ''; } })(), k: (() => { try { return localStorage.getItem('osanAcctK') || ''; } catch (e) { return ''; } })(), t: 0, ready: false, cb: null, mref: null };
+const syDb = () => Office.O.db, syUid = () => Office.O.uid, syOn = () => !!(syDb() && syUid());
+const syNow = () => Office.now();
+function syLocal(d, nick) { try { localStorage.setItem(SKEY, d); if (nick) localStorage.setItem('osanNick', nick); } catch (e) {} }
+/* 저장할 때마다 서버에 (2.5초 모아서) */
+const syJs = () => { const t0 = Save.syncT; delete Save.syncT; const js = JSON.stringify(Save); if (t0 !== undefined) Save.syncT = t0; return js; }; SY.last = syJs();
+{ const p0 = persist; persist = function () { if (SY.acct && !SY.adopting) { const js = syJs(); if (js !== SY.last) { SY.last = js; Save.syncT = syNow(); } } p0(); if (SY.acct && SY.ready && SY.dirty !== Save.syncT) { SY.dirty = Save.syncT; clearTimeout(SY.t); SY.t = setTimeout(syPush, 2500); } }; }
+function syPush() { if (!SY.acct || !syOn()) return; syDb().ref(`acct/${SY.acct}/save`).set({ d: JSON.stringify(Save), nick: Rank.nick || '', t: Save.syncT || syNow(), by: syUid() }).catch(e => console.warn('sync push', e && e.code)); }
+/* 서버가 더 최신이면 받아오기 (시작할 때 · 다시 이 탭으로 돌아올 때) */
+async function syPull(why) { if (!SY.acct || !syOn()) return; try { const s = await syDb().ref(`acct/${SY.acct}/save`).once('value'), v = s.val(); SY.ready = true;
+    if (v && v.d && v.by !== syUid() && (v.t || 0) > (Save.syncT || 0) + 500) { if (state === 'play') { SY.later = true; return; } SY.adopting = true; syLocal(v.d, v.nick); sxToast('📱 다른 기기의 진행을 불러왔어요'); setTimeout(() => location.reload(), 700); return; }
+    if (!v || (Save.syncT || 0) > (v.t || 0)) syPush(); } catch (e) { SY.ready = true; console.warn('sync pull', e && e.code); } }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syPull('focus'); else if (SY.acct && SY.ready) { clearTimeout(SY.t); syPush(); } });
+setInterval(() => { if (SY.later && state !== 'play') { SY.later = false; syPull('later'); } }, 2000);
+{ const w = setInterval(() => { if (!syOn()) return; clearInterval(w); if (SY.acct) { syPull('start'); syWatchMembers(); } }, 500); }
+function syWatchMembers() { if (!SY.acct || SY.mref || !syOn() || SY.acct !== syUid()) return; let first = true; SY.mref = syDb().ref(`acct/${SY.acct}/m`); SY.mref.on('child_added', () => { if (!first) { sxToast('📱 새 기기가 연결됐어요!'); Snd.good(); } }); setTimeout(() => first = false, 3000); }
+/* 랭킹: 같은 계정은 한 명으로 */
+{ const sm = Rank.summary; Rank.summary = function () { const o = sm.call(this); if (SY.acct) o.acct = SY.acct; return o; }; }
+{ const mg = Rank.merged; Rank.merged = function () { const L = mg.call(this), by = {}, out = [];
+    for (const d of L) { const a = typeof d.acct === 'string' && d.acct ? d.acct : null; if (!a) { out.push(d); continue; } const cur = by[a]; if (!cur) { by[a] = d; continue; } const mine = d.id === this.me, curMine = cur.id === this.me;
+      if (mine || (!curMine && (this.num(d.pts) ? d.pts : 0) > (this.num(cur.pts) ? cur.pts : 0))) by[a] = d; }
+    return out.concat(Object.values(by)); }; }
+/* 코드 만들기 (이미 하던 기기) */
+async function syMakeCode(box) { if (!syOn()) { box.textContent = '서버에 연결된 뒤에 다시 눌러 주세요 (인터넷 확인)'; return; } const db = syDb(), me = syUid(); box.textContent = '코드 만드는 중…';
+  try { if (!SY.acct) { SY.acct = me; localStorage.setItem('osanAcct', me); }
+    if (!SY.k) { const kr = await db.ref(`acct/${SY.acct}/k`).once('value'); SY.k = kr.val() || ''; if (!SY.k && SY.acct === me) { SY.k = Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10); await db.ref(`acct/${me}/k`).set(SY.k); } localStorage.setItem('osanAcctK', SY.k); }
+    Save.syncT = syNow(); try { localStorage.setItem(SKEY, JSON.stringify(Save)); } catch (e) {} SY.ready = true; await db.ref(`acct/${SY.acct}/save`).set({ d: JSON.stringify(Save), nick: Rank.nick || '', t: Save.syncT, by: me });
+    const code = String(100000 + Math.floor(Math.random() * 900000)); await db.ref(`link/${code}`).set({ a: SY.acct, k: SY.k, t: TS() }); syWatchMembers();
+    const end = Date.now() + 600000; box.innerHTML = `<div class="sycode">${code.slice(0, 3)} ${code.slice(3)}</div><div class="wnote sytime"></div><div class="wnote">새 기기에서 시작 화면(또는 내 프로필) › <b>코드로 이어하기</b>에 입력하세요</div>`;
+    const tm = box.querySelector('.sytime'), iv = setInterval(() => { if (!tm.isConnected) { clearInterval(iv); return; } const l = Math.max(0, Math.round((end - Date.now()) / 1000)); tm.textContent = l ? `⏱ ${Math.floor(l / 60)}:${String(l % 60).padStart(2, '0')} 동안 쓸 수 있어요` : '시간이 지났어요. 새 코드를 만들어 주세요'; if (!l) clearInterval(iv); }, 500);
+  } catch (e) { console.warn(e); box.innerHTML = '<div class="wnote">코드를 만들지 못했어요. 관리자에게 <b>Firebase 규칙 업데이트</b>가 필요하다고 알려 주세요.</div>'; } }
+/* 코드 입력 (새 기기) */
+async function syJoin(code, msg) { code = String(code || '').replace(/\D/g, ''); if (code.length !== 6) { msg.textContent = '숫자 6자리를 입력해 주세요'; Snd.bad(); return; } if (!syOn()) { msg.textContent = '서버에 연결 중이에요. 잠시 후 다시 눌러 주세요'; return; }
+  const db = syDb(), me = syUid(); msg.textContent = '확인 중…';
+  try { const v = (await db.ref(`link/${code}`).once('value')).val(); if (!v || !v.a || !v.k) { msg.textContent = '코드를 찾을 수 없어요. 다시 확인해 주세요'; Snd.bad(); return; } if (syNow() - (v.t || 0) > 600000) { msg.textContent = '10분이 지난 코드예요. 새 코드를 만들어 주세요'; Snd.bad(); return; }
+    if (v.a === SY.acct) { msg.textContent = '이미 연결된 기기예요 ✅'; return; }
+    await db.ref(`acct/${v.a}/m/${me}`).set(v.k); const sv = (await db.ref(`acct/${v.a}/save`).once('value')).val(); if (!sv || !sv.d) { msg.textContent = '저장된 진행이 없어요. 원래 기기에서 코드를 다시 만들어 주세요'; return; }
+    localStorage.setItem('osanAcct', v.a); localStorage.setItem('osanAcctK', v.k); SY.adopting = true; syLocal(sv.d, sv.nick); msg.textContent = `✅ 연결 완료! ${sv.nick || ''}님의 진행을 불러와요…`; Snd.fanfare ? Snd.fanfare() : Snd.good(); setTimeout(() => location.reload(), 900);
+  } catch (e) { console.warn(e); msg.textContent = '연결하지 못했어요. 관리자에게 Firebase 규칙 업데이트를 요청해 주세요'; Snd.bad(); } }
+function openSync(tab) { sxPanel('📱 다른 기기에서 이어하기', b => {
+    const intro = document.createElement('div'); intro.className = 'wnote'; intro.innerHTML = 'PC와 휴대폰을 연결하면 <b>캐릭터 · 닉네임 · 코인 · 아이템 · 펫 · 출석</b>이 어느 기기에서든 똑같이 이어져요.'; b.appendChild(intro);
+    const mk = (t, s, fn) => { const a = document.createElement('button'); a.className = 'witem'; a.innerHTML = '<b></b><span></span>'; a.querySelector('b').textContent = t; a.querySelector('span').textContent = s; a.onclick = fn; b.appendChild(a); return a; };
+    const out = document.createElement('div'); out.className = 'sybox';
+    if (tab !== 'join') { const h = document.createElement('div'); h.className = 'whead'; h.textContent = '① 지금 이 기기의 진행을 다른 기기로'; b.appendChild(h); mk('🔢 연결 코드 만들기', '새 기기에 입력할 6자리 코드가 나와요 (10분)', () => syMakeCode(out)); b.appendChild(out); }
+    const h2 = document.createElement('div'); h2.className = 'whead'; h2.textContent = tab === 'join' ? '다른 기기에서 받은 코드 입력' : '② 다른 기기의 진행을 이 기기로'; b.appendChild(h2);
+    const row = document.createElement('div'); row.className = 'syrow'; row.innerHTML = '<input class="syin" inputmode="numeric" maxlength="7" placeholder="123 456" autocomplete="off"><button class="big">이어하기</button>'; b.appendChild(row);
+    const msg = document.createElement('div'); msg.className = 'wnote'; msg.textContent = (Save.onb ? '⚠️ 이 기기의 지금 진행은 연결한 기기의 진행으로 바뀌어요' : ''); b.appendChild(msg);
+    const inp = row.querySelector('input'); inp.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') go(); }); let armed = false;
+    const go = () => { if (Save.onb && !armed && !SY.acct) { armed = true; msg.textContent = '⚠️ 이 기기 진행이 덮어써져요. 한 번 더 누르면 연결해요'; Snd.bad(); return; } syJoin(inp.value, msg); }; row.querySelector('button').onclick = go;
+    if (SY.acct) { const st = document.createElement('div'); st.className = 'wnote'; st.textContent = '✅ 이 기기는 연결되어 있어요 · 진행이 자동으로 맞춰져요'; b.appendChild(st); } }); }
+/* 첫 화면 · 프로필에 버튼 */
+{ const box = document.createElement('div'); box.id = 'syOnb'; box.style.cssText = 'width:100%;text-align:center;margin-top:8px'; box.innerHTML = '<button class="ibtn" id="syOnbBtn" style="white-space:normal;line-height:1.35;padding:8px 12px;max-width:100%"></button>'; const go = $('onbGo'); go.parentNode.insertBefore(box, go.nextSibling);
+  const oo = openOnb; openOnb = function (mode) { oo(mode); $('syOnbBtn').textContent = mode === 'first' ? '📱 다른 기기에서 하던 게 있어요 → 코드로 이어하기' : '📱 다른 기기 연결 (PC ↔ 휴대폰)'; $('syOnbBtn').onclick = () => { Snd.init(); openSync(mode === 'first' ? 'join' : ''); }; }; }
+window.__S39 = { attPrev, attOff, attGrid, checkAtt: () => checkAtt(), SY, syMakeCode, syJoin, syPull, syPush, openSync };
 
 }
 </script>
