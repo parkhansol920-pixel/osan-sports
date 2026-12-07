@@ -2974,21 +2974,61 @@ const PX = (() => {
   { const m = mk('yard', '오산시청 앞마당', '앞마당', 36, 24); m.out = true;
     fill(m, 0, 0, 36, 24, 'r'); fill(m, 0, 0, 36, 7, '#'); fill(m, 17, 6, 2, 1, 'D');
     fill(m, 12, 7, 12, 10, 'p'); fill(m, 0, 15, 36, 2, 'p'); fill(m, 16, 17, 4, 7, 'p');
-    build(m); room(m, '앞마당', 0, 0, 36, 24);
+    build(m); room(m, '도체전 광장', 0, 0, 36, 24);
     m.decals.push(g => { const W2 = 36 * A, H2 = 7 * A; R(g, 0, 0, W2, H2, '#efe6d6'); R(g, 0, 0, W2, 8, '#8f7a6a'); R(g, 0, 8, W2, 2, '#b5a491'); R(g, 0, H2 - 4, W2, 4, '#b5a491');
       for (let r = 0; r < 3; r++) for (let i = 0; i < 17; i++) { const x = 6 + i * 34; if (x > 230 && x < 340) continue; const y = 14 + r * 28; R(g, x, y, 22, 18, '#fff'); R(g, x + 1, y + 1, 20, 16, '#8fd3ff'); R(g, x + 1, y + 1, 20, 5, '#bfe8ff'); R(g, x + 10, y + 1, 2, 16, '#fff'); R(g, x + 3, y + 7, 1, 6, '#e8f8ff'); }
       R(g, 232, 12, 112, 22, '#2a2233'); R(g, 234, 14, 108, 18, '#2f5aa8'); R(g, 234, 14, 108, 3, '#5a86d6');
-      R(g, 248, 40, 80, 8, '#5a6478'); R(g, 252, 48, 6, 64, '#e8dccb'); R(g, 318, 48, 6, 64, '#e8dccb'); R(g, 262, 50, 52, 62, '#3a4266'); R(g, 264, 52, 22, 60, '#9fdcff'); R(g, 290, 52, 22, 60, '#9fdcff'); R(g, 268, 56, 3, 30, '#e8f8ff'); R(g, 294, 56, 3, 30, '#e8f8ff'); });
-    label(m, 18 * TS, 1.45 * TS, '오산시청', '#2f5aa8', 20); label(m, 18 * TS, 6.5 * TS, '▲ 들어가기', '#ff7a3d', 13); label(m, 2.2 * TS, 14.4 * TS, '◀ 오산천', '#2f8de0', 14); label(m, 33.8 * TS, 14.4 * TS, '운동장 ▶', '#2fbf71', 14);
+      R(g, 248, 40, 80, 8, '#5a6478'); R(g, 252, 48, 6, 64, '#e8dccb'); R(g, 318, 48, 6, 64, '#e8dccb'); R(g, 262, 50, 52, 62, '#3a4266'); R(g, 264, 52, 22, 60, '#9fdcff'); R(g, 290, 52, 22, 60, '#9fdcff'); R(g, 268, 56, 3, 30, '#e8f8ff'); R(g, 294, 56, 3, 30, '#e8f8ff');
+      /* 육상 트랙 원형 광장 */ const cx = 18 * A, cy = 11.7 * A, el = (rx, ry, c) => { g.fillStyle = c; g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, 7); g.fill(); };
+      el(6.1 * A, 4.15 * A, '#f3ead8'); el(5.9 * A, 3.95 * A, '#d8573c'); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1; for (const k of [.55, 1.1]) { g.beginPath(); g.ellipse(cx, cy, 5.9 * A - k * A, 3.95 * A - k * A, 0, 0, 7); g.stroke(); }
+      el(4.2 * A, 2.3 * A, '#f3ead8'); el(4.05 * A, 2.15 * A, '#e6d8bd'); for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; R(g, Math.round(cx + Math.cos(a) * 3.2 * A), Math.round(cy + Math.sin(a) * 1.65 * A), 2, 2, i % 2 ? '#ffb020' : '#2ab0c0'); }
+      R(g, cx - 1, cy + 2.2 * A, 2, 1.7 * A, '#fff'); for (let j = 0; j < 4; j++) for (let i = 0; i < 2; i++) R(g, cx + 2 + i * 3, cy + 2.25 * A + j * 6, 3, 3, (i + j) % 2 ? '#fff' : '#1d2a5c'); });
+    /* 성화대 (받침 + 그릇) · 불꽃은 위에서 따로 */
+    obj(m, 17, 11, 2, 1, 2, (g, w, h) => { R(g, 1, h - 7, w - 2, 6, '#b5a491'); R(g, 1, h - 7, w - 2, 2, '#d9cbb8'); R(g, 4, h - 13, w - 8, 6, '#9a8a78'); R(g, 4, h - 13, w - 8, 1, '#c8b8a4'); R(g, 11, h - 30, w - 22, 17, '#8a7a6a'); R(g, 11, h - 30, 2, 17, '#a8988a');
+      R(g, 5, h - 36, w - 10, 6, '#ffcc33'); R(g, 3, h - 38, w - 6, 3, '#ffe27a'); R(g, 5, h - 36, w - 10, 1, '#fff3a0'); R(g, 7, h - 31, w - 14, 2, '#c48a00'); });
+    m.fx = m.fx || [];
+    const ddMain = () => Math.max(0, Math.round((Date.parse('2027-05-07') - Date.parse(kToday())) / 864e5));
+    m.fx.push((g, t) => { const cx = 18 * TS, by = 9 * TS + 6, k = 1.25 + (1 - Math.min(160, ddMain()) / 160) * .7; g.save(); g.globalCompositeOperation = 'lighter'; const gl = g.createRadialGradient(cx, by - 20, 4, cx, by - 20, 90 * k); gl.addColorStop(0, 'rgba(255,170,60,.45)'); gl.addColorStop(1, 'rgba(255,120,30,0)'); g.fillStyle = gl; g.fillRect(cx - 100 * k, by - 120 * k, 200 * k, 200 * k); g.restore();
+      for (let i = 0; i < 4; i++) { const s = (1 - i * .22) * k, f = Math.round(Math.sin(t * 9 + i * 2) * 2) * 2; g.fillStyle = ['#e5301f', '#ff7a1a', '#ffc830', '#fff3a0'][i]; const w = Math.round(17 * s) * 2, h = Math.round((34 - i * 7 + Math.sin(t * 13 + i) * 4) * k / 2) * 2; g.fillRect(cx - w / 2 + f, by - h, w, h); g.fillRect(cx - w / 4 + f, by - h - 8 * s, w / 2, 8 * s); }
+      for (let i = 0; i < 8; i++) { const p = (t * .7 + i / 8) % 1, x = cx + Math.sin(i * 5.1 + t * 2) * 16 * k * (1 - p), y = by - 40 * k - p * 90; g.fillStyle = `rgba(255,${180 + i * 8},80,${1 - p})`; g.fillRect(Math.round(x), Math.round(y), 3, 3); } });
+    /* 시청 간판: 오산시청 ↔ 도체전 D-day */
+    m.anim.push((g, t) => { const x = 468, y = 28, w = 216, h = 36; g.fillStyle = '#16204a'; g.fillRect(x, y, w, h); g.fillStyle = 'rgba(80,140,255,.12)'; for (let i = 0; i < w; i += 4) g.fillRect(x + i, y, 1, h); const ph = Math.floor(t / 3) % 2;
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `900 ${ph ? 19 : 21}px ${FONT}`; g.fillStyle = ph ? (Math.sin(t * 6) > -.5 ? '#ffb020' : '#ff6a2a') : '#ffffff'; g.fillText(ph ? `🔥 도체전 D-${ddMain()}` : '오산시청', x + w / 2, y + h / 2 + 1); });
+    /* 건물 벽 슬로건 현수막 */
+    m.anim.push(g => { for (const [k, x0] of [['slogan_l', 1.3 * TS], ['slogan_r', 25.3 * TS]]) { const im = IM[k]; if (!im || !im.naturalWidth) continue; const w = 9.4 * TS, h = w * im.naturalHeight / im.naturalWidth, y0 = .75 * TS;
+        g.fillStyle = '#6a4a2a'; g.fillRect(x0 - 6, y0 - 6, w + 12, 5); g.strokeStyle = '#6a4a2a'; g.lineWidth = 2; g.beginPath(); g.moveTo(x0 + 10, y0 - 6); g.lineTo(x0 + 30, y0 - 22); g.moveTo(x0 + w - 10, y0 - 6); g.lineTo(x0 + w - 30, y0 - 22); g.stroke();
+        g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(x0 + 4, y0 + 4, w, h); g.fillStyle = '#fff'; g.fillRect(x0, y0, w, h); g.drawImage(im, x0, y0, w, h); g.fillStyle = '#6a4a2a'; g.fillRect(x0 - 4, y0 + h, w + 8, 4); } });
+    /* 만국기 기둥 */ const POLES = [1.2, 7.6, 13.6, 22.4, 28.4, 34.8];
+    m.anim.push(g => { for (const px of POLES) { const x = px * TS, y = 14.85 * TS; g.fillStyle = '#5a6478'; g.fillRect(x - 2, y - 74, 4, 74); g.fillStyle = '#ffcc33'; g.fillRect(x - 4, y - 80, 8, 7); g.fillStyle = 'rgba(0,0,0,.15)'; g.fillRect(x - 6, y - 2, 12, 3); } });
+    m.fx.push((g, t) => { const C = ['#e5484d', '#ffb020', '#2fbf71', '#2f7bff', '#8a5cf6', '#ff5a9c', '#2ab0c0', '#ffffff']; let ci = 0; for (let i = 0; i < POLES.length - 1; i++) { const x0 = POLES[i] * TS, x1 = POLES[i + 1] * TS, y = 14.85 * TS - 72, sag = 22 + Math.sin(t * 1.5 + i) * 2;
+        g.strokeStyle = 'rgba(60,60,80,.8)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x0, y); g.quadraticCurveTo((x0 + x1) / 2, y + sag * 2, x1, y); g.stroke();
+        const n = Math.round((x1 - x0) / 18); for (let j = 1; j < n; j++) { const u = j / n, x = x0 + (x1 - x0) * u, yy = y + 4 * sag * u * (1 - u), sw = Math.sin(t * 3 + j + i) * 1.5; g.fillStyle = C[ci++ % C.length]; g.beginPath(); g.moveTo(x - 6, yy); g.lineTo(x + 6, yy); g.lineTo(x + sw, yy + 13); g.closePath(); g.fill(); } } });
+    label(m, 18 * TS, 6.5 * TS, '▲ 들어가기', '#ff7a3d', 13); label(m, 2.2 * TS, 14.1 * TS, '◀ 오산천', '#2f8de0', 14); label(m, 33.8 * TS, 14.1 * TS, '운동장 ▶', '#2fbf71', 14);
     for (const [x, c] of [[12, '#2f7bff'], [13, '#ff4d4d'], [22, '#2fbf71'], [23, '#ffcc33']]) obj(m, x, 7, 1, 1, 2, PROP.flag(c), { box: [0, .5, 1, .5] });
-    obj(m, 17, 10, 2, 1, 2, PROP.torch);
-    m.anim.push((g, t) => { const cx = 18 * TS, by = 10 * TS - 46; for (let i = 0; i < 3; i++) { const s = 1 - i * .28, f = Math.round(Math.sin(t * 9 + i * 2) * 2) * 2; g.fillStyle = ['#ff5a1f', '#ffb020', '#fff3a0'][i]; const w = Math.round(14 * s) * 2, h = Math.round((26 - i * 6 + Math.sin(t * 13 + i) * 3) / 2) * 2; g.fillRect(cx - w / 2 + f, by - h, w, h); g.fillRect(cx - w / 4 + f, by - h - 6, w / 2, 6); } });
-    npc(m, 21, 11, { name: '성화 봉송 주자', gid: 'fly', look: { hair: '#2a1a10', shirt: '#ff7a00', tie: '#ffcc33' }, say: '2027 경기도체육대회 성화를 들고 오산 하늘을 날아볼까요? 🔥' });
-    for (const [x, y, k] of [[1, 9, 'tree'], [5, 11, 'tree2'], [9, 9, 'tree'], [26, 9, 'tree'], [30, 11, 'tree2'], [33, 9, 'tree'], [1, 20, 'tree'], [5, 22, 'tree'], [10, 20, 'tree2'], [24, 21, 'tree'], [29, 20, 'tree2'], [33, 22, 'tree']]) obj(m, x, y, 2, 1, 2, PROP[k], { box: [.5, 0, 1, 1] });
-    for (const [x, y] of [[12, 13], [21, 13]]) obj(m, x, y, 3, 1, 0, PROP.flowerbed); for (const [x, y] of [[13, 18], [21, 18]]) obj(m, x, y, 2, 1, 0, PROP.bench); for (const [x, y] of [[15, 19], [20, 19]]) obj(m, x, y, 1, 1, 2, PROP.lamppost, { box: [0, .5, 1, .5] });
-    for (const [x, y] of [[7, 13], [27, 13], [3, 17], [32, 17]]) obj(m, x, y, 1, 1, 0, PROP.bush);
+    npc(m, 22, 11, { name: '성화 봉송 주자', gid: 'fly', look: { hair: '#2a1a10', shirt: '#ff7a00', tie: '#ffcc33' }, say: '2027 경기도체육대회 성화를 들고 오산 하늘을 날아볼까요? 🔥' });
+    /* 줄 맞춘 나무 */
+    for (const [x, y, k] of [[1, 8, 'tree'], [4, 8, 'tree2'], [7, 8, 'tree'], [27, 8, 'tree'], [30, 8, 'tree2'], [33, 8, 'tree'], [1, 12, 'tree2'], [33, 12, 'tree2'], [1, 22, 'tree'], [12, 22, 'tree2'], [22, 22, 'tree2'], [33, 22, 'tree']]) obj(m, x, y, 2, 1, 2, PROP[k], { box: [.5, 0, 1, 1] });
+    /* 주황·청록 화단 */ const bed = (cA, cB) => (g, w, h) => { R(g, 0, 4, w, h - 5, '#a8743f'); R(g, 1, 5, w - 2, h - 7, '#5a3a22'); for (let i = 2; i < w - 2; i += 3) { R(g, i, 6 + (i % 2) * 3, 2, 2, (i / 3 | 0) % 2 ? cA : cB); R(g, i, 8 + (i % 2) * 3, 1, 1, '#3c8a52'); } };
+    for (const [x, y] of [[12, 13.5], [21, 13.5]]) obj(m, x, Math.floor(y), 3, 1, 0, bed('#ff8a1a', '#2ab0c0')); for (const [x, y] of [[9, 10], [25, 10]]) obj(m, x, y, 2, 1, 0, bed('#ffcc33', '#ff5a7a'));
+    for (const [x, y] of [[13, 18], [21, 18]]) obj(m, x, y, 2, 1, 0, PROP.bench); for (const [x, y] of [[15, 19], [20, 19]]) obj(m, x, y, 1, 1, 2, PROP.lamppost, { box: [0, .5, 1, .5] });
+    /* 홍보 부스 천막 2동 */ const tent = (cA, cB, sign) => (g, w, h) => { const top = 4, roof = 14; for (let i = 0; i < w; i += 8) R(g, i, top, 8, roof, (i / 8) % 2 ? cA : cB); for (let i = 0; i < w; i += 8) { R(g, i + 1, top + roof, 6, 3, (i / 8) % 2 ? cA : cB); } R(g, 0, top, w, 2, '#ffffff'); R(g, 2, top + roof + 3, 2, h - top - roof - 4, '#7a7a8a'); R(g, w - 4, top + roof + 3, 2, h - top - roof - 4, '#7a7a8a');
+      R(g, 6, h - 12, w - 12, 10, '#f4efe4'); R(g, 6, h - 12, w - 12, 2, '#fff'); R(g, 6, h - 3, w - 12, 2, '#c8bfae'); R(g, w / 2 - 22, top + 3, 44, 9, '#ffffff'); R(g, w / 2 - 21, top + 4, 42, 7, sign); };
+    obj(m, 3, 19, 7, 2, 2, tent('#ff8a1a', '#ffffff', '#2f5aa8'), { box: [0, 1, 7, 1] }); obj(m, 26, 19, 7, 2, 2, tent('#2ab0c0', '#ffffff', '#c0392b'), { box: [0, 1, 7, 1] });
+    label(m, 6.5 * TS, 18.55 * TS, '📣 도체전 홍보관', '#2f5aa8', 12); label(m, 29.5 * TS, 18.55 * TS, '📸 까산이 포토존', '#c0392b', 12);
+    m.anim.push(g => { if (typeof img !== 'function') return; const x = 29.5 * TS, by = 21 * TS - 4; g.fillStyle = '#6a4a2a'; g.fillRect(x - 32, by - 74, 64, 70); g.fillStyle = '#fffaf0'; g.fillRect(x - 29, by - 71, 58, 64); img(g, 'plain', x, by - 8, 58, { ch: 'kasan' }); g.fillStyle = '#6a4a2a'; g.fillRect(x - 3, by - 6, 6, 8); });
+    npc(m, 8, 21, { name: '홍보관 주무관', look: { hair: '#2a1a10', shirt: '#2f5aa8', tie: '#ffb020' }, lines: ['도체전 홍보관에 오신 걸 환영해요! 🏅', '3층 체육과 도체전TF에 가면 대회 안내판이 있어요', '성화대 불꽃은 대회가 가까워질수록 더 커져요 🔥', '"경기도의 열정! 화합으로 빛나는 오산" 우리 슬로건이에요'] });
+    for (const [x, y] of [[10, 13], [25, 13], [3, 17], [32, 17]]) obj(m, x, y, 1, 1, 0, PROP.bush);
     if (IS_WINTER) npc(m, 11, 11, { name: '눈사람 대장 ⛄', gid: 'snowball', look: { snowman: true }, say: '겨울 한정! 눈싸움 한판 어때요? ❄️ 숙이는 타이밍이 생명이에요!' });
-    npc(m, 25, 17, { name: '산책하는 시민', look: { hair: '#8a8a8a', shirt: '#7ab88a' }, lines: ['오늘 날씨 좋네요~ ☀️', '시청 안 부서마다 게임이 있대요!', '오산천 쪽에서 수영 대회도 한대요 🏊'] });
+    npc(m, 24, 17, { name: '산책하는 시민', look: { hair: '#8a8a8a', shirt: '#7ab88a' }, lines: ['광장이 새로 단장했네요! 성화대 멋지다 🔥', '시청 안 부서마다 게임이 있대요!', '오산천 쪽에서 수영 대회도 한대요 🏊'] });
+    /* 🌅 시간대별 분위기 (실제 시각) */
+    m.fx.push((g, t, cx, cy, VW, VH) => { const hh = window.__YARD_H != null ? window.__YARD_H : (new Date(Date.now() + 9 * 3600e3)).getUTCHours() + (new Date(Date.now() + 9 * 3600e3)).getUTCMinutes() / 60;
+      const ph = hh >= 6 && hh < 9.5 ? ['rgba(255,214,150,.10)', 0] : hh >= 9.5 && hh < 16 ? null : hh >= 16 && hh < 17.3 ? ['rgba(255,170,80,.16)', 0] : hh >= 17.3 && hh < 19.3 ? ['rgba(255,110,90,.30)', .35] : ['rgba(20,30,90,.55)', 1];
+      if (!ph) return; g.save(); g.globalCompositeOperation = ph[1] >= 1 ? 'multiply' : 'source-over'; g.fillStyle = ph[0]; g.fillRect(cx - 50, cy - 50, VW + 100, VH + 100); g.restore();
+      if (ph[1] > 0) { const a = ph[1]; g.save(); g.globalCompositeOperation = 'lighter';
+        for (let r = 0; r < 3; r++) for (let i = 0; i < 17; i++) { const x = 6 + i * 34; if (x > 230 && x < 340) continue; if ((i * 7 + r * 3) % 5 === 0) continue; g.fillStyle = `rgba(255,214,120,${.55 * a})`; g.fillRect(x * 2 + 2, (14 + r * 28) * 2 + 2, 40, 32); }
+        for (const [x, y] of [[15.5, 19.2], [20.5, 19.2]]) { const gl = g.createRadialGradient(x * TS, y * TS, 2, x * TS, y * TS, 90); gl.addColorStop(0, `rgba(255,230,150,${.75 * a})`); gl.addColorStop(1, 'rgba(255,230,150,0)'); g.fillStyle = gl; g.fillRect(x * TS - 90, y * TS - 90, 180, 180); }
+        for (const px of POLES) { const gl = g.createRadialGradient(px * TS, 14.85 * TS - 78, 1, px * TS, 14.85 * TS - 78, 26); gl.addColorStop(0, `rgba(255,220,120,${.8 * a})`); gl.addColorStop(1, 'rgba(255,220,120,0)'); g.fillStyle = gl; g.fillRect(px * TS - 26, 14.85 * TS - 104, 52, 52); }
+        const gl2 = g.createRadialGradient(18 * TS, 9 * TS, 10, 18 * TS, 9 * TS, 220); gl2.addColorStop(0, `rgba(255,150,60,${.5 * a})`); gl2.addColorStop(1, 'rgba(255,150,60,0)'); g.fillStyle = gl2; g.fillRect(18 * TS - 220, 9 * TS - 220, 440, 440); g.restore(); } });
     portal(m, 17, 6, 2, 1, 'f1', 15 * TS, 15.3 * TS); portal(m, 0, 15, 1, 2, 'river', 34 * TS, 6.5 * TS); portal(m, 35, 15, 1, 2, 'field', 1.8 * TS, 12.5 * TS);
     portal(m, 16, 23, 4, 1, 'fortress', 16 * TS, 17.3 * TS); label(m, 18 * TS, 22.4 * TS, '▼ 독산성 (산악)', '#5aa06a', 13);
     m.spawn = [19.5 * TS, 8.6 * TS]; }
