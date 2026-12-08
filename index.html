@@ -3199,16 +3199,19 @@ const Office = (() => {
       db.ref('.info/serverTimeOffset').on('value', s => { O.off = s.val() || 0; });
       db.ref('.info/connected').on('value', s => { O.on = !!s.val(); if (O.on) { O.ref = db.ref('office/' + uid); O.ref.onDisconnect().remove(); O.ref.set(Object.assign(payload(), { t: firebase.database.ServerValue.TIMESTAMP })).catch(e => { O.err = 'rules'; }); } });
       const room = db.ref('office');
-      const upd = s => { const id = s.key; if (id === uid) return; const d = s.val() || {}; let p = O.others[id]; const mp = World.maps[d.m] ? d.m : 'yard';
+      const STALE = 180000, snow = () => Date.now() + (O.off || 0);
+      const upd = s => { const id = s.key; if (id === uid) return; const d = s.val() || {}; if (d.t && snow() - d.t > STALE) { if (O.others[id]) { delete O.others[id]; countHere(); } return; } let p = O.others[id]; const mp = World.maps[d.m] ? d.m : 'yard';
         if (!p) { if (O.ready) log({ sys: `${String(d.n || '친구').slice(0, 12)}님이 시청에 들어왔어요 👋` }); p = O.others[id] = { x: +d.x || 700, y: +d.y || 760, walk: 0, dir: 1, msg: '', msgT: 0, em: '', emT: 0, pop: .6, m: mp }; }
-        p.id = id; p.ti = typeof d.ti === 'string' ? d.ti.slice(0, 16) : ''; p.fr = typeof d.fr === 'string' ? d.fr.slice(0, 12) : ''; p.du = typeof d.du === 'string' ? d.du.slice(0, 40) : ''; p.n = String(d.n || '친구').slice(0, 12); p.c = CHARS[d.c] ? d.c : 'kasan'; p.eq = decEq(d.e); const M2 = World.maps[mp]; [p.tx, p.ty] = [clamp(+d.x || p.x, 0, M2.w), clamp(+d.y || p.y, 0, M2.h)];
+        p.id = id; p.t = +d.t || 0; p.ti = typeof d.ti === 'string' ? d.ti.slice(0, 16) : ''; p.fr = typeof d.fr === 'string' ? d.fr.slice(0, 12) : ''; p.du = typeof d.du === 'string' ? d.du.slice(0, 40) : ''; p.n = String(d.n || '친구').slice(0, 12); p.c = CHARS[d.c] ? d.c : 'kasan'; p.eq = decEq(d.e); const M2 = World.maps[mp]; [p.tx, p.ty] = [clamp(+d.x || p.x, 0, M2.w), clamp(+d.y || p.y, 0, M2.h)];
         if (p.m !== mp) { p.m = mp; p.x = p.tx; p.y = p.ty; p.pop = .6; }
         if (d.m2 && d.mt && d.mt !== p.mt) { p.mt = d.mt; }
         if (d.att && d.att !== p.att) { const fresh = !p.att0 || now() - d.att < 3000; p.att = d.att; if (fresh && p.att0 && p.m === O.map) { p.swing = { kind: d.at === 'punch' ? 'punch' : 'hammer', t: 0 }; const tg = d.tg, kind = p.swing.kind; setTimeout(() => { if (tg === uid) boing(O.me, p, kind, true); else if (O.others[tg]) boing(O.others[tg], p, kind, false); }, 140); } }
         p.att0 = 1;
         if (d.em && d.et && d.et !== p.et) { p.et = d.et; if (now() - d.et < 4000) { p.em = String(d.em).slice(0, 4); p.emT = 2.5; } }
         countHere(); };
-      room.on('child_added', upd); room.on('child_changed', upd); setTimeout(() => { O.ready = true; }, 2500);
+      room.on('child_added', upd); room.on('child_changed', upd);
+      setInterval(() => { if (O.on && O.ref) O.ref.update({ t: firebase.database.ServerValue.TIMESTAMP }).catch(() => {}); }, 60000);
+      setInterval(() => { let ch = 0; for (const id in O.others) { const q = O.others[id]; if (q.t && snow() - q.t > STALE) { delete O.others[id]; ch = 1; } } if (ch) countHere(); }, 15000); setTimeout(() => { O.ready = true; }, 2500);
       db.ref('chat').limitToLast(200).on('child_added', s => { const d = s.val() || {}; if (!d.m) return; if (d.t && d.t < dayStart()) { if (d.u === uid) s.ref.remove().catch(() => {}); return; } const m = String(d.m).slice(0, 40), mine = d.u === uid; log({ id: s.key, u: d.u, ti: typeof d.ti === 'string' ? d.ti.slice(0, 16) : '', n: String(d.n || '친구').slice(0, 12), c: CHARS[d.c] ? d.c : 'kasan', m, t: d.t || now(), me: mine });
         if (now() - (d.t || 0) < 5500) { const p = mine ? O.me : O.others[d.u]; if (p && !(mine && O.me.msgT > 0 && O.me.msg === m)) { p.msg = m; p.msgT = 5; } } });
       room.on('child_removed', s => { const p = O.others[s.key]; if (p) log({ sys: `${p.n}님이 나갔어요` }); delete O.others[s.key]; countHere(); });
