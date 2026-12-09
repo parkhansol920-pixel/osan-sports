@@ -3392,11 +3392,11 @@ const Office = (() => {
     const sp = PX.npcSprite(lk, 0), P = PX.P, bob = Math.round((Math.sin(t * 3 + n.x) > .6 ? 1 : 0)) * P, face = Math.abs(O.me.x - n.x) > 6 ? (O.me.x > n.x ? 1 : -1) : 1;
     const wob = ht > 0 ? Math.sin(hk * 28) * .22 * (1 - hk) : 0, hop = ht > 0 && n.hfx === 'hop' ? Math.abs(Math.sin(hk * 14)) * 16 * (1 - hk * .6) : ht > 0 ? Math.abs(Math.sin(hk * 20)) * 4 * (1 - hk) : 0;
     const HL = n.hl ? n.hl() : null; if (HL) { const pu = .5 + .5 * Math.sin(t * 4); g.save(); g.fillStyle = HL.col; g.globalAlpha = .28 + pu * .18; g.beginPath(); g.ellipse(n.x, n.y, 30 + pu * 4, 10 + pu * 1.5, 0, 0, 7); g.fill(); g.globalAlpha = 1; g.strokeStyle = HL.col; g.lineWidth = 2.5; g.setLineDash([7, 5]); g.lineDashOffset = -t * 18; g.beginPath(); g.ellipse(n.x, n.y, 36 + pu * 5, 13 + pu * 2, 0, 0, 7); g.stroke(); g.setLineDash([]); g.restore(); }
-    g.fillStyle = 'rgba(40,20,60,.22)'; g.fillRect(n.x - 14, n.y - 3, 28, 6); g.save(); g.translate(n.x, n.y - hop); g.rotate(wob); g.scale(lk.img ? 1 : face, 1); g.imageSmoothingEnabled = false; { const [sw, sh] = lk.sz || [36, 56]; g.drawImage(sp, -sw / 2, -sh - (lk.img ? 0 : bob), sw, sh); } g.imageSmoothingEnabled = true;
+    g.fillStyle = 'rgba(40,20,60,.22)'; g.fillRect(n.x - 14, n.y - 3, 28, 6); g.save(); g.translate(n.x, n.y - hop); g.rotate(wob); g.scale(lk.img ? 1 : face, 1); g.imageSmoothingEnabled = false; { const [sw, sh] = lk.sz || [44, 68]; g.drawImage(sp, -sw / 2, -sh - (lk.img ? 0 : bob), sw, sh); } g.imageSmoothingEnabled = true;
     if (ht > 0 && n.hfx === 'glasses') { g.strokeStyle = '#2a2233'; g.lineWidth = 2; g.save(); g.translate(2, -40); g.rotate(.45); g.strokeRect(-9, -3, 7, 6); g.strokeRect(2, -3, 7, 6); g.restore(); }
     if (ht > 0 && n.hfx === 'tie') { g.fillStyle = '#ff4d4d'; g.save(); g.translate(0, -28); g.rotate(-1.2 + Math.sin(t * 30) * .5); g.fillRect(-2, 0, 4, 12); g.restore(); }
     g.restore();
-    if (ht > 0) { const hx = n.x, hy0 = n.y - 66 - hop;
+    if (ht > 0) { const hx = n.x, hy0 = n.y - ((n.look && n.look.sz) ? n.look.sz[1] + 10 : 78) - hop;
       for (let i = 0; i < 3; i++) { const a = t * 7 + i * 2.09; World.T2(g, '★', hx + Math.cos(a) * 15, hy0 + Math.sin(a) * 5, 11, '#ffd23f', 'center', '800 '); }
       g.font = `16px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle';
       if (n.hfx === 'anger') g.fillText('💢', hx + 16, n.y - 54 - hop - Math.sin(t * 12) * 2);
@@ -3405,7 +3405,7 @@ const Office = (() => {
       const msg = n.hitTxt || '으악!'; g.font = `800 13px ${FONT}`; const mw = g.measureText(msg).width + 16, my = n.y - 96 - hop - (1 - Math.min(1, hk * 5)) * -6;
       g.globalAlpha = Math.min(1, ht * 2.5); g.fillStyle = '#fff'; rr(g, hx - mw / 2, my - 13, mw, 26, 9); g.fill(); g.strokeStyle = '#ff5a5a'; g.lineWidth = 2; g.stroke(); World.T2(g, msg, hx, my, 13, '#e5484d', 'center', '800 '); g.globalAlpha = 1;
       g.font = `600 11.5px ${FONT}`; const nw0 = g.measureText(n.name).width + 12; g.fillStyle = 'rgba(16,22,44,.8)'; rr(g, n.x - nw0 / 2, n.y + 6, nw0, 17, 4); g.fill(); World.T2(g, n.name, n.x, n.y + 15, 11.5, '#e8ecf6', 'center', '600 '); return; }
-    const hy = n.y - 70 - Math.round(Math.abs(Math.sin(t * 3 + n.x)) * 3);
+    const hy = n.y - ((n.look && n.look.sz) ? n.look.sz[1] + 14 : 82) - Math.round(Math.abs(Math.sin(t * 3 + n.x)) * 3);
     if (HL) { const by2 = hy - 14 - Math.abs(Math.sin(t * 3.2)) * 7; g.font = `800 17px ${FONT}`; const bw = g.measureText(HL.badge).width + 26; g.fillStyle = HL.col; rr(g, n.x - bw / 2, by2 - 17, bw, 34, 17); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2.5; g.stroke(); g.beginPath(); g.moveTo(n.x - 7, by2 + 14); g.lineTo(n.x, by2 + 22); g.lineTo(n.x + 7, by2 + 14); g.fill(); World.T2(g, HL.badge, n.x, by2, 17, '#fff', 'center', '800 ');
       g.font = `700 14px ${FONT}`; const nw2 = g.measureText(HL.name).width + 18; g.fillStyle = 'rgba(16,22,44,.9)'; rr(g, n.x - nw2 / 2, n.y + 6, nw2, 22, 6); g.fill(); g.fillStyle = HL.col; g.fillRect(n.x - nw2 / 2 + 6, n.y + 26, nw2 - 12, 2); World.T2(g, HL.name, n.x, n.y + 17, 14, '#fff', 'center', '700 ');
       if (near) { const msg = O.touch ? '👆 눌러서 말 걸기' : 'Space · 클릭  말 걸기'; g.font = `700 16px ${FONT}`; const w = g.measureText(msg).width + 28, y = n.y + 48; g.fillStyle = '#3b6cf6'; rr(g, n.x - w / 2, y - 16, w, 32, 8); g.fill(); World.T2(g, msg, n.x, y, 16, '#fff', 'center', '700 '); } return; }
@@ -3432,7 +3432,7 @@ const Office = (() => {
     for (const id in O.others) { const p = O.others[id]; if (p.m !== m.id) continue; const px = x0 + p.x * s, py = y0 + p.y * s; g.fillStyle = '#2a2233'; g.beginPath(); g.arc(px, py, 4, 0, 7); g.fill(); g.fillStyle = '#7fd3ff'; g.beginPath(); g.arc(px, py, 3, 0, 7); g.fill(); }
     const mx = x0 + O.me.x * s, my = y0 + O.me.y * s, pu = (t * 1.6) % 1; g.strokeStyle = `rgba(255,210,63,${1 - pu})`; g.lineWidth = 2; g.beginPath(); g.arc(mx, my, 4 + pu * 9, 0, 7); g.stroke();
     g.fillStyle = '#2a2233'; g.beginPath(); g.arc(mx, my, 5.5, 0, 7); g.fill(); g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(mx, my, 4.2, 0, 7); g.fill(); g.restore(); }
-  function draw(g, t) { const cwid = g.canvas.clientWidth; const m = MP(); setZ(m.img ? Math.max(cwid && cwid < 600 ? .88 : .7, OH / m.h, OW / m.w) : cwid && cwid < 600 ? 1.05 : .76); const P = PX.P, sc = g.getTransform().a > 1.25 ? 2 : 1, bgc = World.bg(m.id, sc);
+  function draw(g, t) { const cwid = g.canvas.clientWidth; const m = MP(); setZ(m.img ? (m.out ? Math.max(cwid && cwid < 600 ? .88 : .7, OH / m.h, OW / m.w) : cwid && cwid < 600 ? .9 : .74) : cwid && cwid < 600 ? 1.05 : .76); const P = PX.P, sc = g.getTransform().a > 1.25 ? 2 : 1, bgc = World.bg(m.id, sc);
     let cx, cy; if (m.pixel) { cx = Math.round(O.cam.x / P) * P; cy = Math.round(O.cam.y / P) * P; } else { cx = Math.round(O.cam.x * sc) / sc; cy = Math.round(O.cam.y * sc) / sc; }
     g.fillStyle = m.pixel ? '#262b45' : '#cfe3f7'; g.fillRect(0, 0, OW, OH);
     if (m.img && m.img.complete && m.img.naturalWidth) { const k = m.img.naturalWidth / m.w; g.drawImage(m.img, cx * k, cy * k, VW * k, VH * k, 0, 0, OW, OH); } else if (m.pixel) { g.imageSmoothingEnabled = false; g.drawImage(bgc, cx / P, cy / P, VW / P, VH / P, 0, 0, OW, OH); g.imageSmoothingEnabled = true; } else g.drawImage(bgc, cx * sc, cy * sc, VW * sc, VH * sc, 0, 0, OW, OH);
@@ -4894,13 +4894,13 @@ const MVIMG = {"yard": "data:image/webp;base64,UklGRpZNAwBXRUJQVlA4IIpNAwDQNgudA
       npc: [['cheer', 420, 444, 'cheer'], ['baseball', 1785, 488, 'coach'], [{ name: '운동장 관리인', lines: ['눈 오는 날은 트랙이 미끄러워요! 조심조심 🧹', '도체전 때는 이 운동장이 선수들로 꽉 찬대요!', '야구장 잔디는 제가 매일 다듬어요 😊'] }, 1306, 684, 'keeper', [64, 94]]],
       portal: [['yard', 0, 452, 22, 108, 2105, 385]],
       label: [[78, 430, '◀ 시청'], [1086, 640, '⚾ 오산 운동장']], room: [['운동장', 0, 0, 2172, 724]], fx: ['snow'] },
-    f1: { iw: 1448, ih: 1086, S: 1, elev: [725, 330],
+    f1: { iw: 1448, ih: 1086, S: .85, elev: [725, 330],
       block: [[0, 0, 1448, 205], [592, 205, 266, 78], [0, 0, 48, 1086], [1400, 0, 48, 1086], [0, 958, 590, 128], [860, 958, 588, 128], [108, 280, 204, 242], [300, 408, 52, 84], [388, 318, 240, 154], [988, 352, 166, 136], [958, 518, 234, 124], [284, 538, 210, 266], [952, 728, 266, 100]],
       npc: [['안내 데스크', 512, 500], ['매점 사장님', 1076, 680]],
       spot: { rank: [214, 548], elev: [725, 318] },
       portal: [['yard', 588, 935, 272, 26, 1020, 218], ['floors', 640, 284, 170, 20, 0, 0]],
       label: [[214, 268, '🏆 랭킹 전광판'], [1076, 500, '🛒 매점'], [725, 905, '▼ 앞마당']], room: [['로비', 0, 0, 1448, 1086]] },
-    f3: { iw: 941, ih: 1672, S: 1.08, elev: [472, 602],
+    f3: { iw: 941, ih: 1672, S: .85, elev: [472, 602],
       block: [[0, 0, 941, 172], [0, 0, 100, 690], [840, 0, 101, 690], [268, 108, 356, 204], [356, 352, 232, 214],
         [0, 690, 345, 30], [330, 690, 30, 150], [330, 962, 30, 213], [0, 1140, 345, 35], [330, 1175, 30, 135], [330, 1432, 30, 240],
         [600, 690, 341, 485], [580, 1175, 30, 135], [580, 1432, 30, 240], [0, 690, 22, 982], [915, 690, 26, 982], [0, 1652, 941, 20],
@@ -4912,7 +4912,7 @@ const MVIMG = {"yard": "data:image/webp;base64,UklGRpZNAwBXRUJQVlA4IIpNAwDQNgudA
       portal: [['floors', 398, 568, 150, 22, 0, 0], ['hongbo', 582, 856, 22, 96, 1022, 470]],
       label: [[472, 640, '🛗 엘리베이터 · 층 이동'], [530, 836, '◀ 홍보담당관'], [420, 700, '🏅 도체전TF']],
       room: [['대회의실', 100, 0, 740, 330], ['복도', 100, 330, 740, 360], ['복도', 360, 690, 220, 982], ['체육과', 22, 720, 308, 420], ['민생경제과', 22, 1175, 308, 477], ['기업일자리', 610, 1175, 305, 477]] },
-    hongbo: { iw: 2172, ih: 724, S: 1,
+    hongbo: { iw: 2172, ih: 724, S: .78,
       block: [[0, 0, 2172, 140], [0, 0, 545, 478], [545, 140, 260, 190], [818, 238, 276, 186], [1168, 238, 256, 186], [1526, 232, 280, 200], [556, 438, 308, 88], [1896, 372, 252, 140], [0, 540, 955, 184], [1092, 540, 1080, 184]],
       npc: [['과장님', 686, 360], ['유인동 주무관', 950, 470], ['soccer', 1296, 470], ['김아롬 주무관', 1130, 212], ['이기영 주무관', 1660, 470], ['강훈희 주무관', 1856, 330], ['안승민 주무관', 300, 520]],
       portal: [['f3', 958, 520, 128, 20, 545, 905]],
