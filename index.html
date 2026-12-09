@@ -3432,7 +3432,7 @@ const Office = (() => {
     for (const id in O.others) { const p = O.others[id]; if (p.m !== m.id) continue; const px = x0 + p.x * s, py = y0 + p.y * s; g.fillStyle = '#2a2233'; g.beginPath(); g.arc(px, py, 4, 0, 7); g.fill(); g.fillStyle = '#7fd3ff'; g.beginPath(); g.arc(px, py, 3, 0, 7); g.fill(); }
     const mx = x0 + O.me.x * s, my = y0 + O.me.y * s, pu = (t * 1.6) % 1; g.strokeStyle = `rgba(255,210,63,${1 - pu})`; g.lineWidth = 2; g.beginPath(); g.arc(mx, my, 4 + pu * 9, 0, 7); g.stroke();
     g.fillStyle = '#2a2233'; g.beginPath(); g.arc(mx, my, 5.5, 0, 7); g.fill(); g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(mx, my, 4.2, 0, 7); g.fill(); g.restore(); }
-  function draw(g, t) { const cwid = g.canvas.clientWidth; setZ(cwid && cwid < 600 ? 1.05 : .76); const m = MP(), P = PX.P, sc = g.getTransform().a > 1.25 ? 2 : 1, bgc = World.bg(m.id, sc);
+  function draw(g, t) { const cwid = g.canvas.clientWidth; const m = MP(); setZ(m.img ? Math.max(cwid && cwid < 600 ? .88 : .7, OH / m.h, OW / m.w) : cwid && cwid < 600 ? 1.05 : .76); const P = PX.P, sc = g.getTransform().a > 1.25 ? 2 : 1, bgc = World.bg(m.id, sc);
     let cx, cy; if (m.pixel) { cx = Math.round(O.cam.x / P) * P; cy = Math.round(O.cam.y / P) * P; } else { cx = Math.round(O.cam.x * sc) / sc; cy = Math.round(O.cam.y * sc) / sc; }
     g.fillStyle = m.pixel ? '#262b45' : '#cfe3f7'; g.fillRect(0, 0, OW, OH);
     if (m.img && m.img.complete && m.img.naturalWidth) { const k = m.img.naturalWidth / m.w; g.drawImage(m.img, cx * k, cy * k, VW * k, VH * k, 0, 0, OW, OH); } else if (m.pixel) { g.imageSmoothingEnabled = false; g.drawImage(bgc, cx / P, cy / P, VW / P, VH / P, 0, 0, OW, OH); g.imageSmoothingEnabled = true; } else g.drawImage(bgc, cx * sc, cy * sc, VW * sc, VH * sc, 0, 0, OW, OH);
@@ -4894,13 +4894,13 @@ const MVIMG = {"yard": "data:image/webp;base64,UklGRpZNAwBXRUJQVlA4IIpNAwDQNgudA
       npc: [['cheer', 420, 444, 'cheer'], ['baseball', 1785, 488, 'coach'], [{ name: '운동장 관리인', lines: ['눈 오는 날은 트랙이 미끄러워요! 조심조심 🧹', '도체전 때는 이 운동장이 선수들로 꽉 찬대요!', '야구장 잔디는 제가 매일 다듬어요 😊'] }, 1306, 684, 'keeper', [64, 94]]],
       portal: [['yard', 0, 452, 22, 108, 2105, 385]],
       label: [[78, 430, '◀ 시청'], [1086, 640, '⚾ 오산 운동장']], room: [['운동장', 0, 0, 2172, 724]], fx: ['snow'] },
-    f1: { iw: 1448, ih: 1086, S: 1.25, elev: [725, 330],
+    f1: { iw: 1448, ih: 1086, S: 1, elev: [725, 330],
       block: [[0, 0, 1448, 205], [592, 205, 266, 78], [0, 0, 48, 1086], [1400, 0, 48, 1086], [0, 958, 590, 128], [860, 958, 588, 128], [108, 280, 204, 242], [300, 408, 52, 84], [388, 318, 240, 154], [988, 352, 166, 136], [958, 518, 234, 124], [284, 538, 210, 266], [952, 728, 266, 100]],
       npc: [['안내 데스크', 512, 500], ['매점 사장님', 1076, 680]],
       spot: { rank: [214, 548], elev: [725, 318] },
       portal: [['yard', 588, 935, 272, 26, 1020, 218], ['floors', 640, 284, 170, 20, 0, 0]],
       label: [[214, 268, '🏆 랭킹 전광판'], [1076, 500, '🛒 매점'], [725, 905, '▼ 앞마당']], room: [['로비', 0, 0, 1448, 1086]] },
-    f3: { iw: 941, ih: 1672, S: 1.6, elev: [472, 602],
+    f3: { iw: 941, ih: 1672, S: 1.08, elev: [472, 602],
       block: [[0, 0, 941, 172], [0, 0, 100, 690], [840, 0, 101, 690], [268, 108, 356, 204], [356, 352, 232, 214],
         [0, 690, 345, 30], [330, 690, 30, 150], [330, 962, 30, 213], [0, 1140, 345, 35], [330, 1175, 30, 135], [330, 1432, 30, 240],
         [600, 690, 341, 485], [580, 1175, 30, 135], [580, 1432, 30, 240], [0, 690, 22, 982], [915, 690, 26, 982], [0, 1652, 941, 20],
@@ -4912,7 +4912,7 @@ const MVIMG = {"yard": "data:image/webp;base64,UklGRpZNAwBXRUJQVlA4IIpNAwDQNgudA
       portal: [['floors', 398, 568, 150, 22, 0, 0], ['hongbo', 582, 856, 22, 96, 1022, 470]],
       label: [[472, 640, '🛗 엘리베이터 · 층 이동'], [530, 836, '◀ 홍보담당관'], [420, 700, '🏅 도체전TF']],
       room: [['대회의실', 100, 0, 740, 330], ['복도', 100, 330, 740, 360], ['복도', 360, 690, 220, 982], ['체육과', 22, 720, 308, 420], ['민생경제과', 22, 1175, 308, 477], ['기업일자리', 610, 1175, 305, 477]] },
-    hongbo: { iw: 2172, ih: 724, S: 1.43,
+    hongbo: { iw: 2172, ih: 724, S: 1,
       block: [[0, 0, 2172, 140], [0, 0, 545, 478], [545, 140, 260, 190], [818, 238, 276, 186], [1168, 238, 256, 186], [1526, 232, 280, 200], [556, 438, 308, 88], [1896, 372, 252, 140], [0, 540, 955, 184], [1092, 540, 1080, 184]],
       npc: [['과장님', 686, 360], ['유인동 주무관', 950, 470], ['soccer', 1296, 470], ['김아롬 주무관', 1130, 212], ['이기영 주무관', 1660, 470], ['강훈희 주무관', 1856, 330], ['안승민 주무관', 300, 520]],
       portal: [['f3', 958, 520, 128, 20, 545, 905]],
