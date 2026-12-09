@@ -595,13 +595,14 @@ button{font-family:inherit!important}
 #splash .spcap{position:absolute;left:16px;bottom:14px;z-index:2;color:#fff;font-weight:800;font-size:min(3.6vw,15px);background:rgba(10,16,44,.6);padding:5px 12px;border-radius:999px;backdrop-filter:blur(4px)}
 @keyframes sptop{from{opacity:0;transform:translate(-50%,-20px)}to{opacity:1;transform:translate(-50%,0)}}
 .rar-h .rb{background:linear-gradient(90deg,#d4a017,#ffcc1f);color:#4a3200}.rar-h{border-color:#f2c230;border-width:2px;background:linear-gradient(180deg,#fffbea,#fff0b8);box-shadow:0 0 0 2px rgba(242,194,48,.25),0 4px 12px rgba(212,160,23,.25)}.hsep{grid-column:1/-1;font-weight:800;color:#a86a00;background:linear-gradient(90deg,#fff6d0,#fffdf4);border:2px dashed #f2c230;border-radius:12px;padding:8px 12px;margin-top:6px;font-size:14px}
+.emo.atk.sel{outline:3px solid #ffd23f;outline-offset:-3px;background:rgba(255,210,63,.25)!important;box-shadow:0 0 10px rgba(255,210,63,.6)}
 </style>
 </head>
 <body oncontextmenu="return false">
 <div id="hub" class="screen">
   <div class="topline"><button class="prof" id="profBtn"></button><div class="coinpill"><i>🪙</i><span id="coinT">0</span></div><div class="ddpill hidden" id="ddPill"></div><div class="sp"></div><button class="pbtn" id="dayBtn">📅<span class="lb"> 출석·미션</span><em id="dayBadge" class="nbadge"></em></button><button class="pbtn" id="travelBtn">🗺️<span class="lb"> 전체 지도</span></button><button class="pbtn y" id="shopBtn">🏪 상점</button><button class="pbtn p" id="heroRank">🏆 랭킹</button></div>
   <div class="officeRow">
-    <div class="officeL"><div class="hero"><canvas id="heroC" width="980" height="700"></canvas><div class="tapnote">👆 클릭 이동 · ⌨️ 방향키/WASD · Space 🔨 · F 👊 · G 🏏 · H 🩴 · Y 🐟 · M 전체 지도</div></div>
+    <div class="officeL"><div class="hero"><canvas id="heroC" width="980" height="700"></canvas><div class="tapnote">👆 클릭 이동 · ⌨️ 방향키/WASD · Space 고른 무기로 때리기 · 🔨👊🏏🩴🐟 눌러서 무기 바꾸기 · M 전체 지도</div></div>
       <div class="qbar" id="qbar"></div>
       <div class="emorow"><button class="emo atk" data-atk="hammer" title="뿅망치 (Space)">🔨</button><button class="emo atk" data-atk="punch" title="주먹 (F)">👊</button><button class="emo atk" data-atk="club" title="몽둥이 (G)">🏏</button><button class="emo atk" data-atk="slipper" title="슬리퍼 (H)">🩴</button><button class="emo atk" data-atk="fish" title="생선 (Y)">🐟</button><span class="esep"></span><button class="emo">👋</button><button class="emo">😆</button><button class="emo">🎉</button><button class="emo">👍</button><button class="emo">❤️</button><button class="emo">😢</button></div></div>
     <div class="chatP"><div class="chatH"><button class="ctab on" id="ctChat">💬 대화</button><button class="ctab" id="ctUsers">👥 접속자 <b id="userCnt">1</b></button><span id="chatCnt"></span></div><div class="chatL" id="chatL"></div><div class="userL hidden" id="userL"></div><button class="chatNew hidden" id="chatNew">⬇ 새 대화</button>
@@ -2206,21 +2207,22 @@ def({ id: 'boxing', name: '복싱 카운터', short: '복싱', img: 'plain', sce
     const need = a => a === 'L' ? 'R' : a === 'R' ? 'L' : 'D';
     const o = { _S: S, start() { S.go = true; fx.pop('ROUND 1 · FIGHT!', 360, 330, '#ffd23f', 46, 1.4); Snd.whistle(); },
       press(b) { if (!S.go || K.over) return;
-        if (b === 'L' || b === 'R' || b === 'D') { if (S.cool > 0) return; S.dodge = b; S.dodgeT = .42; S.cool = .14; Snd.noise(.06, .08, 1800); return; }
-        if (b !== 'A' || S.punchT > 0) return; S.punchT = .17;
+        if (b === 'L' || b === 'R' || b === 'D') { if (S.cool > 0) return; S.dodge = b; S.dodgeT = .5; S.cool = .1; Snd.noise(.06, .08, 1800); if (S.ph === 'wind' || S.ph === 'punch') S.dodged = b === need(S.atk); return; }
+        if (b !== 'A' || S.punchT > 0) return; S.punchT = .13;
+        if ((S.ph === 'punch' || S.ph === 'wind') && S.dodged) { S.buf = .45; return; }
         if (S.ph === 'open' && S.openHits < 3) { S.openHits++; S.hits++; S.combo++; S.foeHit = .28; Snd.hit(); Snd.tone(140, .12, 'square', .08); fx.burst(360 + S.vx, 430 + S.vy, ['#fff', '#ffd23f', '#ff7a5a'], 12, 320, 200, 5);
           fx.pop(pick(['퍽!', '빡!', '카운터!']), 360 + S.vx + rand(-60, 60), 360 + S.vy, '#ffd23f', 44, .7); if (S.combo % 5 === 0) S.coins += 2;
           if (S.hits % 10 === 0) { S.ph = 'ko'; S.t = 1.9; K.gain(3, 360, 520); fx.pop('K.O.!', 360, 300, '#ff3b5c', 96, 1.6); Snd.cheer(); } }
-        else { S.blockT = .3; fx.pop('막힘!', 360 + S.vx, 420, '#9aa6c4', 32, .5); Snd.tone(300, .05, 'square', .05); if (S.ph === 'idle') S.t = Math.min(S.t, .22); } },
+        else { S.blockT = .3; S.miss = (S.miss || 0) + 1; fx.pop(S.ph === 'open' ? '3방 끝!' : S.miss < 6 ? '먼저 피하고 때려요!' : '막힘!', 360 + S.vx, 420, '#9aa6c4', 32, .5); Snd.tone(300, .05, 'square', .05); } },
       release() {},
       pointer(type, x, y) { if (type !== 'down') return; if (y > 760) o.press('A'); else if (x < 240) o.press('L'); else if (x > 480) o.press('R'); else if (y > 560) o.press('D'); else o.press('A'); },
-      update(dt) { fx.update(dt); S.dodgeT = Math.max(0, S.dodgeT - dt); S.cool = Math.max(0, S.cool - dt); S.punchT = Math.max(0, S.punchT - dt); S.shake = Math.max(0, S.shake - dt); S.foeHit = Math.max(0, S.foeHit - dt); S.blockT = Math.max(0, S.blockT - dt);
+      update(dt) { fx.update(dt); S.dodgeT = Math.max(0, S.dodgeT - dt); S.cool = Math.max(0, S.cool - dt); S.punchT = Math.max(0, S.punchT - dt); S.buf = Math.max(0, (S.buf || 0) - dt); S.shake = Math.max(0, S.shake - dt); S.foeHit = Math.max(0, S.foeHit - dt); S.blockT = Math.max(0, S.blockT - dt);
         const tx = S.dodgeT > 0 ? (S.dodge === 'L' ? 120 : S.dodge === 'R' ? -120 : 0) : 0, ty = S.dodgeT > 0 && S.dodge === 'D' ? -90 : 0, k = Math.min(1, dt * 18); S.vx += (tx - S.vx) * k; S.vy += (ty - S.vy) * k;
         if (!S.go) return; K.tick(dt); endCheck(o, K, S); if (K.over) return; const el = K.el;
         S.t -= dt;
-        if (S.ph === 'idle' && S.t <= 0) { S.atk = Math.random() < (el < 15 ? .2 : .32) ? 'S' : pick(['L', 'R']); S.fake = el > 35 && Math.random() < .2; S.windT = Math.max(.38, .92 - el * .0055 - (S.round - 1) * .035); S.ph = 'wind'; S.t = S.windT; Snd.tone(190, .1, 'sawtooth', .04, 120); }
+        if (S.ph === 'idle' && S.t <= 0) { S.atk = Math.random() < (el < 15 ? .2 : .32) ? 'S' : pick(['L', 'R']); S.fake = el > 35 && Math.random() < .2; S.windT = Math.max(.38, .92 - el * .0055 - (S.round - 1) * .035); S.ph = 'wind'; S.t = S.windT; S.dodged = false; S.buf = 0; Snd.tone(190, .1, 'sawtooth', .04, 120); }
         else if (S.ph === 'wind' && S.t <= 0) { if (S.fake) { S.ph = 'idle'; S.t = .45; fx.pop('페이크~', 360, 300, '#c9d3ec', 30, .6); } else { S.ph = 'punch'; S.t = .16; Snd.noise(.12, .1, 900); } }
-        else if (S.ph === 'punch' && S.t <= 0) { if (S.dodgeT > 0 && S.dodge === need(S.atk)) { S.ph = 'open'; S.t = Math.max(.62, 1.08 - el * .004); S.openHits = 0; fx.pop('피했다!', 360, 250, '#7fe0a6', 34, .6); Snd.good(); }
+        else if (S.ph === 'punch' && S.t <= 0) { if (S.dodged || (S.dodgeT > 0 && S.dodge === need(S.atk))) { S.ph = 'open'; S.t = Math.max(.9, 1.35 - el * .004); S.openHits = 0; fx.pop('피했다! 지금 👊', 360, 250, '#7fe0a6', 34, .6); Snd.good(); if (S.buf > 0) { S.buf = 0; S.punchT = 0; o.press('A'); } }
           else { K.hurt(10, 360, 520); S.shake = .45; S.combo = 0; S.ph = 'idle'; S.t = rand(.7, 1.1); } }
         else if (S.ph === 'open' && S.t <= 0) { S.ph = 'idle'; S.t = rand(.35, .75) * Math.max(.6, 1 - el * .004); }
         else if (S.ph === 'ko' && S.t <= 0) { const prev = S.foe; S.foe = pick(others.filter(c => c !== prev)) || prev; S.round++; S.ph = 'idle'; S.t = 1.1; fx.pop(`ROUND ${S.round}`, 360, 330, '#ffd23f', 48, 1.2); Snd.whistle(); } },
@@ -2240,7 +2242,8 @@ def({ id: 'boxing', name: '복싱 카운터', short: '복싱', img: 'plain', sce
             if (S.ph === 'wind' && act) { x += (side === 'L' ? -1 : 1) * 46 * wk; y -= 40 * wk; r *= 1 - .18 * wk; if (Math.floor(t * 14) % 2) { g.fillStyle = 'rgba(255,60,80,.35)'; g.beginPath(); g.arc(x, y, r + 22, 0, 7); g.fill(); } }
             if (S.ph === 'punch' && act) { const p = 1 - S.t / .16; const ex = S.atk === 'S' ? 360 : side === 'L' ? 300 : 420; x = x + (ex - x) * p; y = y + (700 - y) * p; r = r + (210 - r) * p * p; }
             glove(g, x, y, r, '#ff5a5f', '#b81d2a', side === 'L' ? -.3 : .3); }
-          if (S.ph === 'wind' && (K.el < 22 || S.round === 1)) txt(g, S.atk === 'S' ? '▼ 숙여!' : S.atk === 'L' ? '▶ 피해!' : '◀ 피해!', 360, 170, 44, '#ffd23f', 'center', '#2a1030'); }
+          if (S.ph === 'wind' && (K.el < 22 || S.round === 1)) txt(g, S.dodged ? '✔ 피하기 준비 완료!' : S.atk === 'S' ? '▼ 숙여!' : S.atk === 'L' ? '▶ 피해!' : '◀ 피해!', 360, 170, 44, S.dodged ? '#7fe0a6' : '#ffd23f', 'center', '#2a1030'); }
+        if (S.ph === 'open' && S.openHits < 3) { const pu = 1 + Math.sin(t * 14) * .08; g.save(); g.translate(360, 210); g.scale(pu, pu); txt(g, `👊 지금 때려요! ${3 - S.openHits}`, 0, 0, 46, '#ff5a5a', 'center', '#fff'); g.restore(); }
         /* 내 장갑 */ const pk = S.punchT > 0 ? Math.sin((1 - S.punchT / .17) * Math.PI) : 0, bob = Math.sin(t * 6) * 6, gx = -vx * .35, gy = -vy * .5;
         glove(g, 200 + gx, 900 + bob + gy, 92, '#5a8dff', '#1f47b8', .35); glove(g, 520 + gx + (380 - 520) * pk, 900 - bob + gy + (560 - 900) * pk, 92 - 30 * pk, '#5a8dff', '#1f47b8', -.35 + pk * .3);
         if (S.blockT > 0) { g.strokeStyle = `rgba(200,210,240,${S.blockT * 3})`; g.lineWidth = 6; g.beginPath(); g.arc(360 + vx, 430, 80, 0, 7); g.stroke(); }
@@ -3232,6 +3235,8 @@ const Office = (() => {
   function refreshMe() { push(); }
   /* ---- attacks ---- */
   const WPN = { hammer: { nm: '뿅망치', ic: '🔨', txt: ['띠용~', '뿅!', '뿅망치!'] }, club: { nm: '몽둥이', ic: '🏏', txt: ['퍽!!', '아이고!', '쿵!'] }, slipper: { nm: '슬리퍼', ic: '🩴', txt: ['찰싹!', '아얏!', '슬리퍼라니!'] }, fish: { nm: '생선', ic: '🐟', txt: ['철퍼덕!', '비린내~', '생선이라니!'] }, punch: { nm: '주먹', ic: '👊', txt: ['퍽!', '띠용~', '아야!'] } };
+  try { O.wpn = WPN[localStorage.getItem('osanWpn')] ? localStorage.getItem('osanWpn') : 'hammer'; } catch (e) { O.wpn = 'hammer'; }
+  function setWpn(k) { if (!WPN[k]) return; O.wpn = k; try { localStorage.setItem('osanWpn', k); } catch (e) {} document.querySelectorAll('.emo.atk').forEach(b => b.classList.toggle('sel', b.dataset.atk === k)); }
   function wSnd(kind, swing) { if (swing) { if (kind === 'hammer') Snd.tone(900, .08, 'square', .06, 1600); else if (kind === 'club') Snd.noise(.1, .4, 500); else if (kind === 'slipper') Snd.noise(.05, .35, 3000); else if (kind === 'fish') Snd.tone(300, .1, 'sine', .07, 120); else Snd.noise(.08, .3, 1200); return; }
     if (kind === 'hammer') { Snd.tone(1500, .06, 'square', .08); Snd.tone(220, .35, 'sine', .1, 700, .05); } else if (kind === 'club') { Snd.tone(120, .18, 'square', .12, 60); Snd.noise(.12, .5, 300); } else if (kind === 'slipper') { Snd.noise(.06, .5, 4000); Snd.tone(900, .05, 'square', .05); } else if (kind === 'fish') { Snd.tone(500, .12, 'sine', .1, 150); Snd.noise(.1, .3, 800); } else { Snd.tone(500, .06, 'square', .08); Snd.tone(220, .35, 'sine', .1, 700, .05); } }
   function addBruise(o, kind) { const B = o.bruise || (o.bruise = []); const big = kind === 'club' ? 1.35 : kind === 'punch' ? 1.15 : 1; B.push({ x: (Math.random() - .5) * 16, y: (Math.random() - .5) * 8, r: (2.2 + Math.random() * 1.3) * big, t: now(), c: kind === 'fish' ? 1 : 0 }); if (B.length > 6) B.shift(); }
@@ -3308,8 +3313,8 @@ const Office = (() => {
     if (O.panel) { if (!down) return true; if (code === 'Escape') { closePanel(); return true; } const d = /^(Digit|Numpad)([1-9])$/.exec(code); if (d) { const it = O.panel.filter(x => !x.head)[+d[2] - 1]; if (it) it.fn(); return true; } return KEYS[code] || code === 'Space' ? true : false; }
     if (KEYS[code]) { O.held[code] = down; if (down) { O.me.path = []; O.me.pend = null; } return true; }
     if (!down) return false;
-    if (code === 'Space' || code === 'Enter') { if (O.near && !(code === 'Space' && O.near.npc && O.near.npc.ouch)) interact(O.near); else if (code === 'Space') attack('hammer'); return true; }
-    if (code === 'KeyJ') { attack('hammer'); return true; } if (code === 'KeyG') { attack('club'); return true; } if (code === 'KeyH') { attack('slipper'); return true; } if (code === 'KeyY') { attack('fish'); return true; } if (code === 'KeyF' || code === 'KeyK') { attack('punch'); return true; }
+    if (code === 'Space' || code === 'Enter') { if (O.near && !(code === 'Space' && O.near.npc && O.near.npc.ouch)) interact(O.near); else if (code === 'Space') attack(O.wpn); return true; }
+    if (code === 'KeyJ') { attack(O.wpn); return true; } if (code === 'KeyG') { setWpn('club'); attack('club'); return true; } if (code === 'KeyH') { setWpn('slipper'); attack('slipper'); return true; } if (code === 'KeyY') { setWpn('fish'); attack('fish'); return true; } if (code === 'KeyF' || code === 'KeyK') { attack('punch'); return true; }
     if (code === 'KeyM') { openTravel(); return true; } return false; }
   function clearKeys() { O.held = {}; }
   const JX = 92, JY = 446, JR = 52;
@@ -3423,7 +3428,7 @@ const Office = (() => {
     if (n.gid) { g.fillStyle = 'rgba(16,22,44,.9)'; rr(g, n.x - 13, hy - 14, 26, 24, 6); g.fill(); g.fillStyle = '#f2c94c'; g.fillRect(n.x - 13, hy + 8, 26, 2); g.fillStyle = '#000'; g.font = `14px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(World.GICON[n.gid] || '!', n.x, hy - 2); }
     else { g.fillStyle = 'rgba(16,22,44,.82)'; rr(g, n.x - 12, hy - 8, 24, 14, 5); g.fill(); for (let i = 0; i < 3; i++) { g.fillStyle = '#c9d3ec'; g.fillRect(n.x - 6 + i * 5, hy - 2, 2, 2); } }
     g.font = `600 11.5px ${FONT}`; const nw = g.measureText(n.name).width + 12; g.fillStyle = 'rgba(16,22,44,.8)'; rr(g, n.x - nw / 2, n.y + 6, nw, 17, 4); g.fill(); World.T2(g, n.name, n.x, n.y + 15, 11.5, '#e8ecf6', 'center', '600 ');
-    if (near) { const msg = O.touch ? '눌러서 대화' : n.ouch ? 'Enter · 클릭 대화  |  Space 🔨' : 'Space · 클릭  대화하기'; g.font = `600 13px ${FONT}`; const w = g.measureText(msg).width + 20, y = hy - 32; g.fillStyle = '#3b6cf6'; rr(g, n.x - w / 2, y - 12, w, 24, 6); g.fill(); World.T2(g, msg, n.x, y, 13, '#fff', 'center', '600 '); } }
+    if (near) { const msg = O.touch ? '눌러서 대화' : n.ouch ? `Enter · 클릭 대화  |  Space ${WPN[O.wpn].ic}` : 'Space · 클릭  대화하기'; g.font = `600 13px ${FONT}`; const w = g.measureText(msg).width + 20, y = hy - 32; g.fillStyle = '#3b6cf6'; rr(g, n.x - w / 2, y - 12, w, 24, 6); g.fill(); World.T2(g, msg, n.x, y, 13, '#fff', 'center', '600 '); } }
   const miniC = {};
   function thumb(m, sc, TW, TH) { const key = m.id; if (miniC[key]) return miniC[key]; const bgc = World.bg(m.id, sc); let src = bgc;
     if (m.pixel) { const A = PX.A, c = document.createElement('canvas'); c.width = bgc.width; c.height = bgc.height; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(bgc, 0, 0); for (const ob of m.objs) x.drawImage(PX.objCanvas(ob), ob.tx * A, (ob.ty - ob.up) * A); src = c; }
@@ -3476,7 +3481,7 @@ const Office = (() => {
     if (O.fade > 0) { g.fillStyle = `rgba(255,255,255,${O.fade})`; g.fillRect(0, 0, OW, OH); } }
   initMe();
   const placeOf = (mid, x, y) => { const m = World.maps[mid]; if (!m) return ''; const r = roomOf(m, x, y); return m.short + (r && r.name !== m.short && r.name !== '복도' && r.name !== '로비' ? ' · ' + r.name : ''); };
-  return { placeOf, now, DAY, dayStart, O, key, clearKeys, attack, log, connect, update, draw, tap, say, emote, brag, refreshMe, OW, OH, initMe, bind, go, openTravel, closePanel, interact };
+  return { setWpn, placeOf, now, DAY, dayStart, O, key, clearKeys, attack, log, connect, update, draw, tap, say, emote, brag, refreshMe, OW, OH, initMe, bind, go, openTravel, closePanel, interact };
 })();
 
 /* ===== records & coins ===== */
@@ -3868,7 +3873,8 @@ Office.log({ sys: '🆕 새 종목! 🏹 궁도 틀린그림 과녁(독산성) �
 setTimeout(() => Office.O.toasts.push({ txt: '🆕 새 종목! 🏹 궁도 · 📣 응원전 오픈!', t: 0 }), 5600);
 const chatSend = () => { if (Office.say($('chatIn').value)) $('chatIn').value = ''; };
 $('chatGo').onclick = () => { Snd.init(); chatSend(); }; $('chatIn').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter' && !e.isComposing) chatSend(); });
-document.querySelectorAll('.emo').forEach(b => b.onclick = () => { Snd.init(); if (b.dataset.atk) Office.attack(b.dataset.atk); else Office.emote(b.textContent); });
+document.querySelectorAll('.emo').forEach(b => b.onclick = () => { Snd.init(); if (b.dataset.atk) { Office.setWpn(b.dataset.atk); Office.attack(b.dataset.atk); } else Office.emote(b.textContent); });
+Office.setWpn(Office.O.wpn);
 if (!Save.ch) Save.ch = 'kasan';
 initRank();
 renderHub(); sizeHero(); requestAnimationFrame(frame);
