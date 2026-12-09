@@ -601,9 +601,9 @@ button{font-family:inherit!important}
 <div id="hub" class="screen">
   <div class="topline"><button class="prof" id="profBtn"></button><div class="coinpill"><i>🪙</i><span id="coinT">0</span></div><div class="ddpill hidden" id="ddPill"></div><div class="sp"></div><button class="pbtn" id="dayBtn">📅<span class="lb"> 출석·미션</span><em id="dayBadge" class="nbadge"></em></button><button class="pbtn" id="travelBtn">🗺️<span class="lb"> 전체 지도</span></button><button class="pbtn y" id="shopBtn">🏪 상점</button><button class="pbtn p" id="heroRank">🏆 랭킹</button></div>
   <div class="officeRow">
-    <div class="officeL"><div class="hero"><canvas id="heroC" width="980" height="700"></canvas><div class="tapnote">👆 클릭 이동 · ⌨️ 방향키/WASD · Space 시작/🔨 · F 👊 · M 전체 지도</div></div>
+    <div class="officeL"><div class="hero"><canvas id="heroC" width="980" height="700"></canvas><div class="tapnote">👆 클릭 이동 · ⌨️ 방향키/WASD · Space 🔨 · F 👊 · G 🏏 · H 🩴 · Y 🐟 · M 전체 지도</div></div>
       <div class="qbar" id="qbar"></div>
-      <div class="emorow"><button class="emo atk" data-atk="hammer" title="뿅망치 (Space)">🔨</button><button class="emo atk" data-atk="punch" title="주먹 (F)">👊</button><span class="esep"></span><button class="emo">👋</button><button class="emo">😆</button><button class="emo">🎉</button><button class="emo">👍</button><button class="emo">❤️</button><button class="emo">😢</button></div></div>
+      <div class="emorow"><button class="emo atk" data-atk="hammer" title="뿅망치 (Space)">🔨</button><button class="emo atk" data-atk="punch" title="주먹 (F)">👊</button><button class="emo atk" data-atk="club" title="몽둥이 (G)">🏏</button><button class="emo atk" data-atk="slipper" title="슬리퍼 (H)">🩴</button><button class="emo atk" data-atk="fish" title="생선 (Y)">🐟</button><span class="esep"></span><button class="emo">👋</button><button class="emo">😆</button><button class="emo">🎉</button><button class="emo">👍</button><button class="emo">❤️</button><button class="emo">😢</button></div></div>
     <div class="chatP"><div class="chatH"><button class="ctab on" id="ctChat">💬 대화</button><button class="ctab" id="ctUsers">👥 접속자 <b id="userCnt">1</b></button><span id="chatCnt"></span></div><div class="chatL" id="chatL"></div><div class="userL hidden" id="userL"></div><button class="chatNew hidden" id="chatNew">⬇ 새 대화</button>
       <div class="chatbar"><input id="chatIn" maxlength="40" placeholder="메시지 입력 (Enter)" autocomplete="off" enterkeyhint="send"><button id="chatGo" class="pbtn y">보내기</button></div></div>
   </div>
@@ -3205,7 +3205,7 @@ const Office = (() => {
         p.id = id; p.t = +d.t || 0; p.ti = typeof d.ti === 'string' ? d.ti.slice(0, 16) : ''; p.fr = typeof d.fr === 'string' ? d.fr.slice(0, 12) : ''; p.du = typeof d.du === 'string' ? d.du.slice(0, 40) : ''; p.n = String(d.n || '친구').slice(0, 12); p.c = CHARS[d.c] ? d.c : 'kasan'; p.eq = decEq(d.e); const M2 = World.maps[mp]; [p.tx, p.ty] = [clamp(+d.x || p.x, 0, M2.w), clamp(+d.y || p.y, 0, M2.h)];
         if (p.m !== mp) { p.m = mp; p.x = p.tx; p.y = p.ty; p.pop = .6; }
         if (d.m2 && d.mt && d.mt !== p.mt) { p.mt = d.mt; }
-        if (d.att && d.att !== p.att) { const fresh = !p.att0 || now() - d.att < 3000; p.att = d.att; if (fresh && p.att0 && p.m === O.map) { p.swing = { kind: d.at === 'punch' ? 'punch' : 'hammer', t: 0 }; const tg = d.tg, kind = p.swing.kind; setTimeout(() => { if (tg === uid) boing(O.me, p, kind, true); else if (O.others[tg]) boing(O.others[tg], p, kind, false); }, 140); } }
+        if (d.att && d.att !== p.att) { const fresh = !p.att0 || now() - d.att < 3000; p.att = d.att; if (fresh && p.att0 && p.m === O.map) { p.swing = { kind: WPN[d.at] ? d.at : 'hammer', t: 0 }; const tg = d.tg, kind = p.swing.kind; setTimeout(() => { if (tg === uid) boing(O.me, p, kind, true); else if (O.others[tg]) boing(O.others[tg], p, kind, false); }, 140); } }
         p.att0 = 1;
         if (d.em && d.et && d.et !== p.et) { p.et = d.et; if (now() - d.et < 4000) { p.em = String(d.em).slice(0, 4); p.emT = 2.5; } }
         countHere(); };
@@ -3231,17 +3231,24 @@ const Office = (() => {
   function brag(txt) { toast(txt); log({ sys: txt, medal: 1 }); if (!O.db || !O.uid) return; try { O.db.ref('news/' + O.uid).set({ txt: txt.slice(0, 40), t: firebase.database.ServerValue.TIMESTAMP }); } catch (e) {} }
   function refreshMe() { push(); }
   /* ---- attacks ---- */
+  const WPN = { hammer: { nm: '뿅망치', ic: '🔨', txt: ['띠용~', '뿅!', '뿅망치!'] }, club: { nm: '몽둥이', ic: '🏏', txt: ['퍽!!', '아이고!', '쿵!'] }, slipper: { nm: '슬리퍼', ic: '🩴', txt: ['찰싹!', '아얏!', '슬리퍼라니!'] }, fish: { nm: '생선', ic: '🐟', txt: ['철퍼덕!', '비린내~', '생선이라니!'] }, punch: { nm: '주먹', ic: '👊', txt: ['퍽!', '띠용~', '아야!'] } };
+  function wSnd(kind, swing) { if (swing) { if (kind === 'hammer') Snd.tone(900, .08, 'square', .06, 1600); else if (kind === 'club') Snd.noise(.1, .4, 500); else if (kind === 'slipper') Snd.noise(.05, .35, 3000); else if (kind === 'fish') Snd.tone(300, .1, 'sine', .07, 120); else Snd.noise(.08, .3, 1200); return; }
+    if (kind === 'hammer') { Snd.tone(1500, .06, 'square', .08); Snd.tone(220, .35, 'sine', .1, 700, .05); } else if (kind === 'club') { Snd.tone(120, .18, 'square', .12, 60); Snd.noise(.12, .5, 300); } else if (kind === 'slipper') { Snd.noise(.06, .5, 4000); Snd.tone(900, .05, 'square', .05); } else if (kind === 'fish') { Snd.tone(500, .12, 'sine', .1, 150); Snd.noise(.1, .3, 800); } else { Snd.tone(500, .06, 'square', .08); Snd.tone(220, .35, 'sine', .1, 700, .05); } }
+  function addBruise(o, kind) { const B = o.bruise || (o.bruise = []); const big = kind === 'club' ? 1.35 : kind === 'punch' ? 1.15 : 1; B.push({ x: (Math.random() - .5) * 16, y: (Math.random() - .5) * 8, r: (2.2 + Math.random() * 1.3) * big, t: now(), c: kind === 'fish' ? 1 : 0 }); if (B.length > 6) B.shift(); }
+  function drawBruise(g, o, fx, fy, sc) { const B = o.bruise; if (!B || !B.length) return; const tn = now(); o.bruise = B.filter(b => tn - b.t < 60000); for (const b of o.bruise) { const age = (tn - b.t) / 60000, a = (1 - age) * .85, x = fx + b.x * sc, y = fy + b.y * sc, r = b.r * sc;
+      const gr = g.createRadialGradient(x, y, 0, x, y, r * 1.4); gr.addColorStop(0, b.c ? `rgba(120,200,120,${a})` : `rgba(90,40,140,${a})`); gr.addColorStop(.55, b.c ? `rgba(150,220,140,${a * .6})` : `rgba(70,90,190,${a * .55})`); gr.addColorStop(1, 'rgba(70,90,190,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, r * 1.3, r, 0, 0, 7); g.fill(); g.fillStyle = b.c ? `rgba(90,160,90,${a * .9})` : `rgba(80,30,120,${a * .9})`; g.beginPath(); g.arc(x, y, r * .45, 0, 7); g.fill(); }
+    if (o.bruise.length >= 4) { g.save(); g.translate(fx + 6 * sc, fy - 6 * sc); g.rotate(-.5); g.fillStyle = '#f3d2b0'; g.fillRect(-5 * sc, -1.8 * sc, 10 * sc, 3.6 * sc); g.fillStyle = '#e2b892'; g.fillRect(-1.5 * sc, -1.8 * sc, 3 * sc, 3.6 * sc); g.restore(); } }
   function attack(kind) { if (O.cool > 0) return; O.cool = .55; const me = O.me; me.swing = { kind, t: 0 }; let best = null, bd = 1e9;
     for (const id in O.others) { const p = O.others[id]; if (p.m !== O.map) continue; const dx = p.x - me.x, dy = p.y - me.y, d = Math.hypot(dx, dy * 1.4); if (d < 92 && (Math.sign(dx) === me.dir || Math.abs(dx) < 25) && d < bd) { bd = d; best = id; } }
     let bnpc = null; for (const n of MP().npcs) { if (!n.ouch) continue; const dx = n.x - me.x, dy = n.y - me.y, d = Math.hypot(dx, dy * 1.4); if (d < 92 && (Math.sign(dx) === me.dir || Math.abs(dx) < 25) && d < bd) { bd = d; bnpc = n; best = null; } }
-    if (kind === 'hammer') Snd.tone(900, .08, 'square', .06, 1600); else Snd.noise(.08, .3, 1200);
+    wSnd(kind, true);
     if (bnpc) setTimeout(() => { npcHit(bnpc, kind); if (O.onNpcHit && O.onNpcHit()) { me.coinT = 1; Snd.tone(1568, .06, 'square', .05, null, .08); } }, 140);
     if (best) setTimeout(() => { const p = O.others[best]; if (p) { boing(p, me, kind, false); me.coinT = 1; if (O.onCoin) O.onCoin(1); Snd.tone(1568, .06, 'square', .05, null, .08); } }, 140);
     push({ at: kind, att: TS(), tg: best || '' }); }
-  function npcHit(n, kind) { n.hitT = 1.4; n.hitTxt = pick(n.ouch.filter(x => x !== n.hitTxt)); n.hfxR = Math.random();
-    Snd.tone(kind === 'hammer' ? 1500 : 500, .06, 'square', .08); Snd.tone(220, .35, 'sine', .1, 700, .05); }
-  function boing(p, from, kind, isMe) { p.boing = 1.6; p.hitTxt = pick(kind === 'hammer' ? ['띠용~', '뿅!', '뿅망치!'] : ['퍽!', '띠용~', '아야!']); p.hitT = 1;
-    Snd.tone(kind === 'hammer' ? 1500 : 500, .06, 'square', .08); Snd.tone(180, .45, 'sine', .12, 900, .05);
+  function npcHit(n, kind) { addBruise(n, kind); n.hitT = 1.4; n.hitTxt = pick(n.ouch.filter(x => x !== n.hitTxt)); n.hfxR = Math.random();
+    wSnd(kind); }
+  function boing(p, from, kind, isMe) { p.boing = 1.6; addBruise(p, kind); p.hitTxt = pick((WPN[kind] || WPN.hammer).txt); p.hitT = 1;
+    wSnd(kind);
     if (isMe) { const m = MP(), dx = p.x - from.x || from.dir || 1, dy = p.y - from.y, d = Math.hypot(dx, dy) || 1; let k = 70; while (k > 0 && !los(m, p.x, p.y, p.x + dx / d * k, p.y + dy / d * k * .45)) k -= 10;
       p.path = k > 0 ? [[p.x + dx / d * k, p.y + dy / d * k * .45]] : []; p.knock = .35; } }
   /* ---- moving between places ---- */
@@ -3302,7 +3309,7 @@ const Office = (() => {
     if (KEYS[code]) { O.held[code] = down; if (down) { O.me.path = []; O.me.pend = null; } return true; }
     if (!down) return false;
     if (code === 'Space' || code === 'Enter') { if (O.near && !(code === 'Space' && O.near.npc && O.near.npc.ouch)) interact(O.near); else if (code === 'Space') attack('hammer'); return true; }
-    if (code === 'KeyJ') { attack('hammer'); return true; } if (code === 'KeyF' || code === 'KeyK') { attack('punch'); return true; }
+    if (code === 'KeyJ') { attack('hammer'); return true; } if (code === 'KeyG') { attack('club'); return true; } if (code === 'KeyH') { attack('slipper'); return true; } if (code === 'KeyY') { attack('fish'); return true; } if (code === 'KeyF' || code === 'KeyK') { attack('punch'); return true; }
     if (code === 'KeyM') { openTravel(); return true; } return false; }
   function clearKeys() { O.held = {}; }
   const JX = 92, JY = 446, JR = 52;
@@ -3369,7 +3376,7 @@ const Office = (() => {
     if (eqp.pet) { const pp = p.petP || (p.petP = { x: p.x - 30, y: p.y + 4, d: 1 }), tx = p.x - p.dir * 34, ty = p.y + 6, dx = tx - pp.x, dy = ty - pp.y, d = Math.hypot(dx, dy); if (d > 300) { pp.x = tx; pp.y = ty; } else if (d > 3) { const k = Math.min(1, (d / 70) * .22); pp.x += dx * k; pp.y += dy * k; if (Math.abs(dx) > 2) pp.d = dx > 0 ? 1 : -1; } pp.mv = d > 6;
       const plv = isMe ? (typeof petLvOf === 'function' ? petLvOf(eqp.pet) : 1) : eqp.pl || 1; p.plv = plv; if (pp.y <= p.y) (typeof drawPetLv === 'function' ? drawPetLv : drawPet)(g, eqp.pet, pp.x, pp.y, 34, t, pp.d, pp.mv, plv); else p.petFront = true; }
     if (rk) drawRide(g, rk, p.x, p.y - (rk === 'cloud' ? bob * .3 : 0), H * 1.1, t, p.dir, 'back', mv);
-    const bo = p.boing || 0, sq = bo > 0 ? 1 + Math.sin(bo * 22) * .28 * (bo / 1.6) : 1; g.save(); g.translate(p.x, p.y - (rk ? lift + (rk === 'cloud' ? 0 : bob * .3) : bob)); g.rotate(p.walk && !rk ? Math.sin(p.walk) * .06 : bo > 0 ? Math.sin(bo * 9) * .18 * (bo / 1.6) : 0); g.scale(p.dir * sc / Math.sqrt(sq), sc * sq); drawChar(g, 'plain', -W / 2, -H, W, H, { S, eq: isMe ? undefined : p.eq || null }); g.restore();
+    const bo = p.boing || 0, sq = bo > 0 ? 1 + Math.sin(bo * 22) * .28 * (bo / 1.6) : 1; g.save(); g.translate(p.x, p.y - (rk ? lift + (rk === 'cloud' ? 0 : bob * .3) : bob)); g.rotate(p.walk && !rk ? Math.sin(p.walk) * .06 : bo > 0 ? Math.sin(bo * 9) * .18 * (bo / 1.6) : 0); g.scale(p.dir * sc / Math.sqrt(sq), sc * sq); drawChar(g, 'plain', -W / 2, -H, W, H, { S, eq: isMe ? undefined : p.eq || null }); drawBruise(g, p, 0, -H * .62, 1); g.restore();
     if (rk) drawRide(g, rk, p.x, p.y, H * 1.1, t, p.dir, 'front', mv);
     if (p.petFront && eqp.pet) { p.petFront = false; (typeof drawPetLv === 'function' ? drawPetLv : drawPet)(g, eqp.pet, p.petP.x, p.petP.y, 34, t, p.petP.d, p.petP.mv, p.plv || 1); }
     const cr = (Rank.crown && Rank.crown(isMe ? Rank.me : p.id)) || '', nm = cr + (isMe ? (Rank.nick || CHARS[ch].name) : p.n);
@@ -3380,7 +3387,11 @@ const Office = (() => {
     if (p.boing > 0) { for (let i = 0; i < 3; i++) { const an = t * 7 + i * 2.1, rx = 26, ry = 8; g.fillStyle = i % 2 ? '#ffe14d' : '#fff'; g.font = `18px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('★', p.x + Math.cos(an) * rx, p.y - H - 4 + Math.sin(an) * ry); } }
     if (p.hitT > 0) { const k = 1 - p.hitT; g.globalAlpha = Math.min(1, p.hitT * 2); g.save(); g.translate(p.x, p.y - H - 22 - k * 24); g.rotate(-.15); g.font = `900 ${22 + (1 - p.hitT) * 6}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 5; g.strokeStyle = '#fff'; g.strokeText(p.hitTxt, 0, 0); g.fillStyle = '#ff3b5c'; g.fillText(p.hitTxt, 0, 0); g.restore(); g.globalAlpha = 1; }
     if (p.swing) { const k = p.swing.t / .45, d = p.dir; g.save(); g.translate(p.x + d * 14, p.y - H * .55); g.scale(d, 1);
-      if (p.swing.kind === 'hammer') { const an = k < .3 ? -2.2 + k / .3 * .4 : k < .55 ? -1.8 + (k - .3) / .25 * 2.6 : .8; g.rotate(an); g.fillStyle = '#ffcc33'; g.strokeStyle = '#3b3550'; g.lineWidth = 2.5; rr(g, -3, -46, 6, 46, 3); g.fill(); g.stroke();
+      const wk = p.swing.kind; if (wk === 'club' || wk === 'slipper' || wk === 'fish') { const an = k < .3 ? -2.2 + k / .3 * .4 : k < .55 ? -1.8 + (k - .3) / .25 * 2.6 : .8; g.rotate(an); g.strokeStyle = '#3b3550'; g.lineWidth = 2.5;
+        if (wk === 'club') { g.fillStyle = '#a8743f'; g.beginPath(); g.moveTo(-3, 0); g.lineTo(3, 0); g.lineTo(8, -58); g.quadraticCurveTo(0, -68, -8, -58); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#c48c52'; g.fillRect(-1, -54, 3, 44); g.fillStyle = '#5a3a20'; g.fillRect(-4, -10, 8, 10); }
+        else if (wk === 'slipper') { g.fillStyle = '#4f86ff'; rr(g, -11, -58, 22, 50, 10); g.fill(); g.stroke(); g.fillStyle = '#ffd23f'; g.fillRect(-9, -46, 18, 5); g.fillStyle = '#3b3550'; g.fillRect(-2, -10, 4, 10); }
+        else { g.fillStyle = '#7fb0d8'; g.beginPath(); g.ellipse(0, -36, 10, 26, 0, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.moveTo(0, -10); g.lineTo(-9, 2); g.lineTo(9, 2); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(-3, -52, 3, 0, 7); g.fill(); g.fillStyle = '#222'; g.beginPath(); g.arc(-3, -52, 1.5, 0, 7); g.fill(); g.strokeStyle = '#5a8ab0'; for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(-6, -40 + i * 8); g.lineTo(6, -36 + i * 8); g.stroke(); } } }
+      else if (p.swing.kind === 'hammer') { const an = k < .3 ? -2.2 + k / .3 * .4 : k < .55 ? -1.8 + (k - .3) / .25 * 2.6 : .8; g.rotate(an); g.fillStyle = '#ffcc33'; g.strokeStyle = '#3b3550'; g.lineWidth = 2.5; rr(g, -3, -46, 6, 46, 3); g.fill(); g.stroke();
         g.fillStyle = '#ff4d4d'; rr(g, -18, -62, 36, 20, 8); g.fill(); g.stroke(); g.fillStyle = '#ffe14d'; rr(g, -18, -62, 8, 20, 4); g.fill(); rr(g, 10, -62, 8, 20, 4); g.fill(); }
       else { const ext = k < .4 ? k / .4 : 1 - (k - .4) / .6; g.fillStyle = '#000'; g.font = `30px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🥊', 18 + ext * 38, 4); }
       g.restore(); if (k > .28 && k < .5) { g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 3; for (let i = 0; i < 5; i++) { const an = i * 1.256 + k * 4, cx2 = p.x + d * 62, cy2 = p.y - H * .45; g.beginPath(); g.moveTo(cx2 + Math.cos(an) * 8, cy2 + Math.sin(an) * 8); g.lineTo(cx2 + Math.cos(an) * 18, cy2 + Math.sin(an) * 18); g.stroke(); } } }
@@ -3392,7 +3403,7 @@ const Office = (() => {
     const sp = PX.npcSprite(lk, 0), P = PX.P, bob = Math.round((Math.sin(t * 3 + n.x) > .6 ? 1 : 0)) * P, face = Math.abs(O.me.x - n.x) > 6 ? (O.me.x > n.x ? 1 : -1) : 1;
     const wob = ht > 0 ? Math.sin(hk * 28) * .22 * (1 - hk) : 0, hop = ht > 0 && n.hfx === 'hop' ? Math.abs(Math.sin(hk * 14)) * 16 * (1 - hk * .6) : ht > 0 ? Math.abs(Math.sin(hk * 20)) * 4 * (1 - hk) : 0;
     const HL = n.hl ? n.hl() : null; if (HL) { const pu = .5 + .5 * Math.sin(t * 4); g.save(); g.fillStyle = HL.col; g.globalAlpha = .28 + pu * .18; g.beginPath(); g.ellipse(n.x, n.y, 30 + pu * 4, 10 + pu * 1.5, 0, 0, 7); g.fill(); g.globalAlpha = 1; g.strokeStyle = HL.col; g.lineWidth = 2.5; g.setLineDash([7, 5]); g.lineDashOffset = -t * 18; g.beginPath(); g.ellipse(n.x, n.y, 36 + pu * 5, 13 + pu * 2, 0, 0, 7); g.stroke(); g.setLineDash([]); g.restore(); }
-    g.fillStyle = 'rgba(40,20,60,.22)'; g.fillRect(n.x - 14, n.y - 3, 28, 6); g.save(); g.translate(n.x, n.y - hop); g.rotate(wob); g.scale(lk.img ? 1 : face, 1); g.imageSmoothingEnabled = false; { const [sw, sh] = lk.sz || [44, 68]; g.drawImage(sp, -sw / 2, -sh - (lk.img ? 0 : bob), sw, sh); } g.imageSmoothingEnabled = true;
+    g.fillStyle = 'rgba(40,20,60,.22)'; g.fillRect(n.x - 14, n.y - 3, 28, 6); g.save(); g.translate(n.x, n.y - hop); g.rotate(wob); g.scale(lk.img ? 1 : face, 1); g.imageSmoothingEnabled = false; { const [sw, sh] = lk.sz || [44, 68]; g.drawImage(sp, -sw / 2, -sh - (lk.img ? 0 : bob), sw, sh); drawBruise(g, n, 0, -sh * (lk.img ? .72 : .74) - (lk.img ? 0 : bob), sh / 68); } g.imageSmoothingEnabled = true;
     if (ht > 0 && n.hfx === 'glasses') { g.strokeStyle = '#2a2233'; g.lineWidth = 2; g.save(); g.translate(2, -40); g.rotate(.45); g.strokeRect(-9, -3, 7, 6); g.strokeRect(2, -3, 7, 6); g.restore(); }
     if (ht > 0 && n.hfx === 'tie') { g.fillStyle = '#ff4d4d'; g.save(); g.translate(0, -28); g.rotate(-1.2 + Math.sin(t * 30) * .5); g.fillRect(-2, 0, 4, 12); g.restore(); }
     g.restore();
@@ -4913,8 +4924,8 @@ const MVIMG = {"yard": "data:image/webp;base64,UklGRpZNAwBXRUJQVlA4IIpNAwDQNgudA
       label: [[472, 640, '🛗 엘리베이터 · 층 이동'], [530, 836, '◀ 홍보담당관'], [420, 700, '🏅 도체전TF']],
       room: [['대회의실', 100, 0, 740, 330], ['복도', 100, 330, 740, 360], ['복도', 360, 690, 220, 982], ['체육과', 22, 720, 308, 420], ['민생경제과', 22, 1175, 308, 477], ['기업일자리', 610, 1175, 305, 477]] },
     hongbo: { iw: 2172, ih: 724, S: .78,
-      block: [[0, 0, 2172, 135], [0, 0, 545, 190], [80, 300, 255, 100], [545, 200, 240, 100], [820, 250, 270, 170], [1170, 250, 250, 170], [1530, 250, 270, 180], [560, 450, 300, 70], [1900, 400, 245, 110], [0, 540, 955, 184], [1092, 540, 1080, 184]],
-      npc: [['과장님', 686, 360], ['유인동 주무관', 950, 470], ['soccer', 1296, 470], ['김아롬 주무관', 1130, 212], ['이기영 주무관', 1660, 470], ['강훈희 주무관', 1856, 330], ['안승민 주무관', 300, 520]],
+      block: [[0, 0, 545, 135], [800, 0, 1372, 135], [545, 0, 255, 105], [0, 0, 545, 190], [80, 300, 255, 100], [590, 225, 170, 55], [820, 250, 270, 170], [1170, 250, 250, 170], [1530, 250, 270, 180], [560, 450, 300, 70], [1900, 400, 245, 110], [0, 540, 955, 184], [1092, 540, 1080, 184]],
+      npc: [['과장님', 700, 372], ['유인동 주무관', 950, 470], ['soccer', 1296, 470], ['김아롬 주무관', 1130, 212], ['이기영 주무관', 1660, 470], ['강훈희 주무관', 1856, 330], ['안승민 주무관', 300, 520]],
       portal: [['f3', 958, 520, 128, 20, 545, 905]],
       label: [[1022, 506, '▼ 복도로 나가기']],
       room: [['방송실', 0, 0, 545, 540], ['과장석', 545, 140, 260, 300], ['언론홍보팀', 805, 140, 330, 300], ['뉴미디어', 1135, 140, 330, 300], ['기획홍보팀', 1465, 140, 400, 300], ['기자 소파석', 545, 420, 400, 120], ['탕비실', 1865, 300, 307, 240]] } };
