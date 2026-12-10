@@ -749,6 +749,7 @@ html,body{color:var(--ink)!important;background:radial-gradient(ellipse 70% 50% 
 #splash .xs i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 4px rgba(120,160,210,.6);animation:xsn linear infinite}
 @keyframes xsn{to{transform:translate(30px,105vh)}}
 .sit.chit{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}.sit.chit img{width:64px;height:64px;object-fit:contain;image-rendering:auto}.sit.chit .ds{font-size:11px;color:var(--sub);line-height:1.3}
+.onb .ochs:not(.one){grid-template-columns:repeat(3,1fr);gap:8px}.onb .ochs:not(.one) .och img{max-width:86px}.onb .ochs:not(.one) .och b{font-size:16px}.onb .ochs:not(.one) .och i{font-size:11px}.onb .ochs:not(.one) .och{padding:6px 4px 8px;border-radius:18px}
 </style>
 </head>
 <body oncontextmenu="return false">
@@ -3873,7 +3874,7 @@ function openBox(free) { if (boxBusy) return; if (free === true) { if (!(Save.in
 let obSel = null, obMode = 'first';
 function openOnb(mode) { obMode = mode; obSel = mode === 'first' ? null : curChar(); $('onbOv').classList.remove('hidden');
   $('onbTitle').textContent = mode === 'first' ? '어떤 친구로 참가할까요?' : '내 프로필';
-  $('onbSub').textContent = mode === 'first' ? '⚠️ 한 번 고르면 바꿀 수 없어요! 신중하게 골라 주세요' : '캐릭터는 바꿀 수 없어요 · 닉네임은 고칠 수 있어요';
+  $('onbSub').textContent = mode === 'first' ? '처음 함께할 친구를 골라요! (다른 친구는 나중에 상점 › 🐣 캐릭터에서 살 수 있어요)' : '캐릭터는 바꿀 수 없어요 · 닉네임은 고칠 수 있어요';
   $('onbNick').value = Rank.nick || ''; $('onbGo').textContent = mode === 'first' ? '🏁 대회 참가하기!' : '닉네임 저장';
   $('onbClose').classList.toggle('hidden', mode === 'first'); $('resetBox').classList.toggle('hidden', mode === 'first'); resetArm(false); renderOnb(); }
 function renderOnb() { const L = $('onbChars'); L.innerHTML = ''; L.classList.toggle('one', obMode !== 'first');
