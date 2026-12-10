@@ -5496,7 +5496,16 @@ function walkSpr(ch, fr, color) { const set = WK[ch]; if (!set) return null; con
   const M = (WKM[ch] || {})[fr] || (WKM[ch] || {}).f || [.5, .1, []];
   return sprCache[ck] = { im: cv, w, h, eyes: M[2], top: M[1], ex: M[0], wk: 1 }; }
 /* 눈꽃이는 미니게임 동작 그림이 없어서 정면 그림으로 */
-{ const sp0 = sprite; sprite = function (key, ch, color) { const c2 = ch || curChar(); if (c2 === 'snow' || (key === 'plain' && WK[c2])) { const S = walkSpr(c2, key === 'wave' ? 'w' : 'f', color); if (S || c2 === 'snow') return S; } return sp0(key, ch, color); }; }
+/* 미니게임 동작 그림도 새 캐릭터로: 정면/옆모습 그림 + 종목 소품(drawProp) */
+const POSE_FR = { track: 'r', fly: 'r', swim: 'r', soccer_play: 'r', run: 'r', wave: 'w' };
+function poseSpr(ch, key, color) { const fr = POSE_FR[key] || 'f', S0 = walkSpr(ch, fr, color); if (!S0) return null; color = color === undefined ? (Save && Save.eq && Save.eq.color) || '' : color;
+  const ck = 'wp:' + ch + ':' + key + ':' + color; if (sprCache[ck]) return sprCache[ck];
+  const [c, x] = mkC(480, 480); let fh = ch === 'snow' ? 430 : 396, fw = fh * S0.w / S0.h; if (fw > 430) { fh *= 430 / fw; fw = 430; } const x0 = 240 - fw / 2, y0 = 472 - fh;
+  x.imageSmoothingEnabled = true; x.drawImage(S0.im, x0, y0, fw, fh);
+  const head = [x0 + S0.ex * fw, y0 + fh * (ch === 'snow' ? .32 : .3)], L = [x0 + fw * .14, y0 + fh * .66], R = [x0 + fw * .86, y0 + fh * .66];
+  try { drawProp(x, key, [L, R], head); } catch (e) {}
+  return sprCache[ck] = { im: c, w: 480, h: 480, eyes: (S0.eyes || []).map(([a, b, w, h]) => [(x0 + a * fw) / 480, (y0 + b * fh) / 480, w * fw / 480, h * fh / 480]), top: (y0 + S0.top * fh) / 480, ex: (x0 + S0.ex * fw) / 480 }; }
+{ const sp0 = sprite; sprite = function (key, ch, color) { const c2 = ch || curChar(); if (WK[c2]) { const S = poseSpr(c2, key, color); if (S || c2 === 'snow') return S; } return sp0(key, ch, color); }; }
 /* 걷는 방향 → 그림 */
 function walkFrame(p, moving) { const vx = p.x - (p._wx == null ? p.x : p._wx), vy = p.y - (p._wy == null ? p.y : p._wy); p._wx = p.x; p._wy = p.y;
   if (Math.abs(vx) + Math.abs(vy) > .05) p._wd = Math.abs(vx) >= Math.abs(vy) * .7 ? (vx < 0 ? 'l' : 'r') : 'f'; return moving ? p._wd || 'f' : 'f'; }
