@@ -721,6 +721,33 @@ html,body{color:var(--ink)!important;background:radial-gradient(ellipse 70% 50% 
 .sbpi.me{border-color:var(--acc)!important}
 #chatIn{box-shadow:none!important}
 @media (max-width:640px){.topline{padding:4px 5px;gap:4px;border-width:2px;border-radius:14px;box-shadow:0 3px 0 var(--tealD)}.topline .pbtn,.topline .prof,.topline .coinpill{border-width:1px!important}}
+
+/* ---- splash v4: 밝은 크리스마스 (v53) ---- */
+#splash.lt{background:radial-gradient(ellipse 70% 50% at 50% 18%,rgba(255,255,255,.9),transparent 70%),linear-gradient(180deg,#a9dcff 0%,#d9f0ff 45%,#f3faff 70%)!important}
+#splash.lt .sky{opacity:.9!important}#splash.lt .sky svg g{fill:#b9d3ec}#splash.lt .sky svg g g,#splash.lt .sky svg rect[fill="#ffd36a"],#splash.lt .sky svg rect[fill*="ff"]{fill:#fff3b0}
+#splash.lt .ground{background:linear-gradient(180deg,#ffffff 0%,#eef5fc 40%,#e4eef9 100%)!important;box-shadow:0 -6px 18px rgba(120,160,210,.25)}
+#splash.lt .track{background:linear-gradient(90deg,transparent,rgba(130,170,215,.7) 20%,rgba(130,170,215,.7) 80%,transparent)!important}
+#splash.lt .dust{background:rgba(255,255,255,.95)!important}
+#splash.lt .runner{filter:drop-shadow(0 10px 10px rgba(60,90,140,.3))!important}
+#splash.lt .tag{color:#2c6b68!important}#splash.lt .tag small{color:#d6334a!important}
+#splash.lt .ttl2{color:#1f4f4d!important;text-shadow:0 4px 0 #fff,0 10px 30px rgba(80,140,200,.35)!important}
+#splash.lt .ttl2 small{color:#d6334a!important;letter-spacing:.22em!important;font-weight:800}
+#splash.lt .ttl2 .ln{background:linear-gradient(90deg,#d6334a 0 33%,#fff 33% 66%,#2f8f5a 66%)!important;height:4px!important;width:90px!important;border-radius:2px}
+#splash.lt .ttl2 em{color:#4b6b8a!important;font-weight:700!important}
+#splash.lt .hi{color:#1f4f4d!important;border:2px solid #d6334a}
+#splash .xl{position:absolute;left:0;top:0;width:100%;height:min(14vh,110px);z-index:1;pointer-events:none}
+#splash .xl .b{animation:xb 1.2s ease-in-out infinite}#splash .xl .b1{animation-delay:.4s}#splash .xl .b2{animation-delay:.8s}
+@keyframes xb{50%{opacity:.35}}
+#splash .xt{position:absolute;bottom:30%;width:calc(min(18vw,150px) * var(--s));z-index:1;pointer-events:none;filter:drop-shadow(0 8px 8px rgba(60,90,140,.25))}
+#splash .xt.t1{left:4%}#splash .xt.t2{left:17%;bottom:29.4%}#splash .xt.t3{right:5%}
+#splash .xt .o{animation:xb 1.6s ease-in-out infinite}#splash .xt .o1{animation-delay:.5s}#splash .xt .o2{animation-delay:1s}
+#splash .xt .st{transform-origin:50px 20px;animation:xst 2s ease-in-out infinite}@keyframes xst{50%{transform:scale(1.18)}}
+#splash .xg{position:absolute;right:calc(5% + min(16vw,135px));bottom:29.5%;display:flex;align-items:flex-end;gap:4px;z-index:1;pointer-events:none}
+#splash .xg i{display:block;width:min(6vw,40px);height:min(5vw,32px);background:linear-gradient(90deg,transparent 42%,var(--r) 42% 58%,transparent 58%),var(--c);border-radius:4px;box-shadow:inset 0 6px 0 rgba(255,255,255,.25),0 4px 6px rgba(60,90,140,.2)}
+#splash .xg i:nth-child(2){height:min(7vw,46px)}
+#splash .xs{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+#splash .xs i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 4px rgba(120,160,210,.6);animation:xsn linear infinite}
+@keyframes xsn{to{transform:translate(30px,105vh)}}
 </style>
 </head>
 <body oncontextmenu="return false">
@@ -5389,6 +5416,25 @@ setInterval(() => { try { sbNetInit(); sbLobbyTick(); } catch (e) {} }, 500);
 { const op0 = Office.O.onPerson; Office.O.onPerson = (id, p) => { op0(id, p); const L = document.querySelector('.sxov .wlist'); if (!L) return; const bt = document.createElement('button'); bt.className = 'witem'; bt.innerHTML = '<b>❄️ 팀 눈싸움 초대하기</b><span>같이 대기판에 올라가요 · 2명부터 바로 시작 (홀수면 봇 합류)</span>'; bt.onclick = () => sbInvite(id, p); L.insertBefore(bt, L.children[1] || null); }; }
 window.__S45 = { SB, SBQ, openSB, closeSB, sbLobby, sbJoin, sbCreate, sbInvited, pkQuiz, pkHonor, pkExhibit, SB_OBS, sbFire };
 Office.log({ sys: '🕊️ 죽미령 평화공원 오픈! 앞마당 왼쪽 아래 길로 가요 · 해설사 이야기 · 헌화 · 역사 퀴즈 · ❄️ 1:1~4:4 팀 눈싸움', medal: 1 });
+
+/* ===================== v53 · 밝은 크리스마스 첫 화면 ===================== */
+{ const sp = document.getElementById('splash'); if (sp) { const d = new Date(), xm = d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 15); sp.classList.add('lt'); if (xm) sp.classList.add('xmas');
+  const sm = sp.querySelector('.ttl2 small'); if (sm && xm) sm.textContent = '🎄 MERRY CHRISTMAS · 2027 경기도체육대회';
+  const hi = sp.querySelector('.hi'); if (hi && xm) hi.textContent = '메리 크리스마스! 🎄';
+  if (xm) { const add = h => { const t = document.createElement('div'); t.innerHTML = h; const e = t.firstElementChild; sp.appendChild(e); return e; };
+    /* 전구 줄 */
+    let L = '<svg class="xl" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMin slice"><path d="M0 18 Q150 92 300 30 T600 30 T900 30 T1200 18" fill="none" stroke="#3b5a3a" stroke-width="3"/>';
+    const cols = ['#ff4d5e', '#ffd23f', '#3fc77a', '#4aa8ff', '#ff8a3d'];
+    for (let i = 0; i < 24; i++) { const x = 25 + i * 48.5, k = (x % 300) / 300, y = 18 + Math.sin(k * Math.PI) * (x < 300 ? 42 : 34) + (x < 300 ? 0 : 6); L += `<g class="b b${i % 3}"><rect x="${x - 4}" y="${y - 2}" width="8" height="7" rx="1" fill="#3b5a3a"/><ellipse cx="${x}" cy="${y + 14}" rx="8" ry="11" fill="${cols[i % 5]}"/><ellipse cx="${x - 3}" cy="${y + 10}" rx="2.5" ry="4" fill="#fff" opacity=".7"/></g>`; }
+    add(L + '</svg>');
+    /* 트리 */
+    const tree = (cls, s) => { let o = ''; for (let i = 0; i < 9; i++) { const a = [[50, 62], [36, 80], [64, 82], [30, 104], [70, 100], [48, 96], [26, 126], [74, 124], [52, 120]][i]; o += `<circle class="o o${i % 3}" cx="${a[0]}" cy="${a[1]}" r="4.5" fill="${cols[i % 5]}"/>`; }
+      return add(`<svg class="xt ${cls}" viewBox="0 0 100 160" style="--s:${s}"><rect x="43" y="132" width="14" height="22" fill="#8a5a33"/><path d="M50 22 L78 70 L64 70 L86 104 L70 104 L94 140 L6 140 L30 104 L14 104 L36 70 L22 70 Z" fill="#2f8f5a"/><path d="M50 22 L66 50 L34 50 Z M22 70 L78 70 L72 76 L28 76 Z M14 104 L86 104 L80 110 L20 110 Z M6 140 L94 140 L90 146 L10 146 Z" fill="#fff" opacity=".9"/>${o}<path class="st" d="M50 6 L54 17 L65 17 L56 24 L59 35 L50 28 L41 35 L44 24 L35 17 L46 17 Z" fill="#ffd23f" stroke="#e0a800"/></svg>`); };
+    tree('t1', 1); tree('t2', .72); tree('t3', .9);
+    /* 선물 */
+    add('<div class="xg"><i style="--c:#ff4d5e;--r:#ffd23f"></i><i style="--c:#3fc77a;--r:#fff"></i><i style="--c:#4aa8ff;--r:#ff4d5e"></i></div>');
+    /* 눈 */
+    const sn = add('<div class="xs"></div>'); for (let i = 0; i < 46; i++) { const e = document.createElement('i'), z = 3 + Math.random() * 7; e.style.cssText = `left:${Math.random() * 100}%;width:${z}px;height:${z}px;animation-duration:${5 + Math.random() * 7}s;animation-delay:${-Math.random() * 10}s;opacity:${.55 + Math.random() * .45}`; sn.appendChild(e); } } } }
 
 }
 </script>
