@@ -2930,18 +2930,17 @@ const TUG_PEST = {
 def({ id: 'tug', name: '줄다리기 영차영차', short: '줄다리기', img: 'plain', scene: 'hall', color: '#e8803a', isNew: true, time: 40,
   how: ['"영~차!" 박자에 맞춰 💪 버튼을 누르면 힘껏 당겨요! 박자를 놓치거나 마구 연타하면 헛힘이에요', '깃발이 우리 쪽에 오래 있을수록 점수가 쌓여요 (우리 쪽 깊을수록 2배!) · 💢으랏차! 경고엔 꾹 버티기 · 상대가 💦지치면 몰아치기 · ⏰시계를 잡으면 +5초 · 방해꾼은 안내대로 쫓아내요'],
   ctl: '💪 박자 맞춰 톡 · 💢 땐 꾹 / Space · 방해꾼: ↓ 톡 · ← → 문지르기 · ↑ 시계 잡기',
-  ctrl: [{ id: 'A', label: '💪 영차!', main: true }], tapA: false, medal: [800, 550, 300], fmt: s => s + '점',
-  make(ctx) { const fx = new FX(), K = TK(ctx, fx), others = arShuf(Object.keys(CHARS).filter(c => c !== curChar() && c !== 'kao')), BEAT = .62;
+  ctrl: [{ id: 'A', label: '💪 영차!', main: true }], tapA: false, medal: [900, 550, 250], fmt: s => s + '점',
+  make(ctx) { const fx = new FX(), K = TK(ctx, fx), others = arShuf(Object.keys(CHARS).filter(c => c !== curChar() && c !== 'kao')), BEAT = .5;
     const S = { go: false, f: 0, v: 0, pts: 0, mine: 0, tot: 0, hold: false, combo: 0, best: 0, beatT: 0, lastP: -9, push: 0, pushO: 0,
       rage: null, tired: 0, tiredT: rand(9, 13), rageT: rand(5, 7), fall: 0, ofall: 0, revCd: 0, side: 0, clock: null, clockT: rand(10, 14), pest: null, pestQ: arShuf(Object.keys(TUG_PEST)).slice(0, 3), pestAt: [8, 18, 28], seen: {}, slow: 0, steals: 0, pulls: 0, rubX: null, rubDir: 0,
       finish() { o.score = Math.round(S.pts); o.coins = Math.round(S.pts / 25) + S.pulls * 3; o.msg = `우리 쪽 유지 ${Math.round(S.mine / Math.max(1, S.tot) * 100)}% · 끌어오기 ${S.pulls}번 · 뺏김 ${S.steals}번`; } };
     const lv = () => Math.min(1, K.el / 45), ropeX = () => -S.f * 220, teamX = () => -S.f * 70;
     const pestPos = k => k === 'pigeon' ? [300 + teamX(), 600] : k === 'kao' ? [150 + teamX(), 700] : k === 'dog' ? [290 + teamX(), 690] : [180 + teamX(), 745];
-    const onBeat = () => { const ph = S.beatT % BEAT, d = Math.min(ph, BEAT - ph); return d < (S.pest && S.pest.k === 'kao' ? .055 : .13); };
+    const onBeat = () => { const ph = S.beatT % BEAT, d = Math.min(ph, BEAT - ph); return d < (S.pest && S.pest.k === 'kao' ? .06 : .1); };
     const pull = () => { if (!S.go || K.over || S.fall > 0) return; const now = K.el, gap = now - S.lastP; S.lastP = now;
-      if (gap < .2) { S.combo = 0; fx.pop('헛힘!', 210, 470, '#8a95b5', 24, .5); Snd.tone(220, .05, 'square', .04); return; }
-      let p = onBeat() ? 1 : .32; if (S.tired > 0) p = Math.max(p, .9) * 1.6; if (S.pest && S.pest.k === 'pigeon') p *= .5;
-      S.v += p * .19; S.push = 1;
+      const spam = gap < .13; let p = onBeat() ? 2.4 : .45; if (spam) p = .2; if (S.tired > 0) p = Math.max(p, .9) * 1.6; if (S.pest && S.pest.k === 'pigeon') p *= .5;
+      S.v += p * .2; S.push = 1;
       if (onBeat()) { S.combo++; S.best = Math.max(S.best, S.combo); Snd.tone(520 + Math.min(10, S.combo) * 30, .07, 'triangle', .08); fx.pop(S.combo > 2 ? `영차! ×${S.combo}` : '영차!', 200, 470, '#e8803a', 26 + Math.min(10, S.combo), .5);
         if (S.combo % 15 === 0 && (S.cb = (S.cb || 0) + 1) <= 3) { K.gain(3, 200, 420); fx.pop('🔥 박자 콤보 +3초', 360, 380, '#16a34a', 34, 1); } }
       else { S.combo = 0; Snd.tone(300, .05, 'sine', .05); } };
@@ -2960,17 +2959,17 @@ def({ id: 'tug', name: '줄다리기 영차영차', short: '줄다리기', img: 
         else if (type === 'move' && S.rubX != null) { const d = Math.sign(x - S.rubX); if (Math.abs(x - S.rubX) > 26) { if (d !== S.rubDir) { S.rubDir = d; rubPest(); } S.rubX = x; } }
         else if (type === 'up') { S.hold = false; S.rubX = null; } },
       update(dt) { fx.update(dt); if (S.slow > 0) { S.slow -= dt; dt *= .3; } if (!S.go) return; K.tick(dt); endCheck(o, K, S); if (K.over) return;
-        const L = lv(); S.beatT += dt; S.push = Math.max(0, S.push - dt * 5); S.fall = Math.max(0, S.fall - dt); S.ofall = Math.max(0, S.ofall - dt); S.revCd = Math.max(0, S.revCd - dt);
+        const L = lv(); S.beatT += dt; S.push = Math.max(0, S.push - dt * 5); S.fall = Math.max(0, S.fall - dt); S.ofall = Math.max(0, S.ofall - dt); S.revCd = Math.max(0, S.revCd - dt); S.pcd = Math.max(0, (S.pcd || 0) - dt);
         if (Math.floor(S.beatT / BEAT) !== Math.floor((S.beatT - dt) / BEAT)) Snd.tone(S.tired > 0 ? 880 : 440, .04, 'sine', .035);
-        /* 상대 힘 */ let opp = .085 + L * .09; if (S.ofall > 0) opp = 0; if (S.tired > 0) { S.tired -= dt; opp *= .3; }
+        /* 상대 힘 */ let opp = .28 + L * .18; if (S.ofall > 0) opp = 0; if (S.tired > 0) { S.tired -= dt; opp *= .3; }
         else { S.tiredT -= dt; if (S.tiredT <= 0 && !S.rage) { S.tired = 2.6; S.tiredT = rand(9, 13); fx.pop('상대가 지쳤다! 💦 지금 몰아쳐!', 360, 380, '#2f7bff', 34, 1.3); Snd.tone(990, .1, 'triangle', .07); } }
-        if (S.rage) { S.rage.t += dt; if (S.rage.t > .9) { opp += (S.hold ? .06 : .36) * (1 + L * .5); S.pushO = 1; } if (S.rage.t > 2.1) S.rage = null; }
+        if (S.rage) { S.rage.t += dt; if (S.rage.t > .9) { opp += (S.hold ? .03 : .17) * (1 + L * .4); S.pushO = 1; } if (S.rage.t > 2.1) S.rage = null; }
         else if (S.tired <= 0) { S.rageT -= dt; if (S.rageT <= 0) { S.rage = { t: 0 }; S.rageT = rand(6, 9) - L * 2; Snd.tone(160, .25, 'sawtooth', .08, 120); } }
         if (S.pest && !S.pest.gone && S.pest.k === 'dog') opp += .09;
         S.pushO = Math.max(0, S.pushO - dt * 3);
         S.v -= opp * dt * 2.2; S.v *= Math.pow(.18, dt); S.f += S.v * dt * 3;
         /* 끌어오기 / 뺏기기 */
-        if (S.f >= 1) { S.f = .3; S.v = 0; S.pulls++; S.pts += 100; S.ofall = 1.6; K.flash = 0; fx.pop('🎉 끌어왔다!! +100', 360, 360, '#e8803a', 54, 1.6); fx.burst(560, 640, ['#ffd23f', '#ff7a00', '#fff'], 30, 380, 260, 7); Snd.fanfare(); }
+        if (S.f >= 1) { S.f = 1; S.v = Math.min(S.v, 0); if (S.ofall <= 0 && (S.pcd || 0) <= 0) { S.pulls++; S.pts += 40; S.ofall = .8; S.pcd = 2.5; fx.pop('🎉 끝까지 끌어왔다! +40', 360, 360, '#e8803a', 46, 1.3); fx.burst(560, 640, ['#ffd23f', '#ff7a00', '#fff'], 24, 360, 260, 7); Snd.fanfare(); } }
         if (S.f <= -1) { S.f = 0; S.v = 0; S.steals++; const lost = Math.round(S.pts * .1); S.pts -= lost; S.fall = 1.2; S.combo = 0; K.hurt(5, 360, 360); fx.pop(`😱 뺏겼다! -${lost}점`, 360, 420, '#e5484d', 46, 1.5); }
         /* 역전 보너스 */ const side = S.f > .12 ? 1 : S.f < -.12 ? -1 : S.side; if (S.side === -1 && side === 1 && S.revCd <= 0) { K.gain(2, 360, 340); fx.pop('역전! ↩️', 360, 300, '#16a34a', 34, 1); S.revCd = 5; } S.side = side;
         /* 점수: 우리 쪽에 있는 동안 계속 */ S.tot += dt; if (S.f > 0) { S.mine += dt; S.pts += dt * 10 * (1 + clamp(S.f, 0, 1)); }
@@ -3024,23 +3023,25 @@ def({ id: 'tug', name: '줄다리기 영차영차', short: '줄다리기', img: 
 def({ id: 'cloud', name: '구름 높이뛰기', short: '높이뛰기', img: 'plain', scene: 'hall', color: '#ff7ac0', isNew: true, time: 60,
   how: ['통통! 저절로 뛰어요 · 화면 왼쪽/오른쪽을 톡 하면 그쪽으로 방향을 바꿔요 (← →)', '구름 가운데를 밟으면 🎯콤보 점수! 끝을 밟으면 점프가 반만 돼요 · ☁️흰 구름은 밟으면 펑 사라지고 🌈무지개 구름은 훨씬 높이 튀어 올라요 · 떨어지면 끝!'],
   ctl: '👆 화면 왼쪽·오른쪽 톡 = 방향 바꾸기 / ← → (Space = 반대로)',
-  ctrl: [{ id: 'L', label: '◀ 왼쪽' }, { id: 'R', label: '오른쪽 ▶' }], tapA: false, medal: [750, 450, 200], fmt: s => s + '점',
+  ctrl: [{ id: 'L', label: '◀ 왼쪽' }, { id: 'R', label: '오른쪽 ▶' }], tapA: false, medal: [1000, 550, 200], fmt: s => s + '점',
   make(ctx) { const fx = new FX(), K = TK(ctx, fx), G = 2500, V0 = 1180, SPD = 330, CWD = 150;
     const S = { go: false, x: 360, y: 0, vy: 0, dir: 1, cam: 0, maxY: 0, combo: 0, best: 0, bonus: 0, sq: 0, clouds: [], topY: 0, dead: false, parts: [], lastLand: null, stars: Array.from({ length: 50 }, () => [Math.random() * CW, Math.random() * 1400]),
       finish() { o.score = score(); o.coins = Math.round(score() / 30); o.msg = `${Math.floor(S.maxY / 20)}m · 최고 콤보 ${S.best}`; } };
     const score = () => Math.floor(S.maxY / 20) + S.bonus;
     const mk = (y, x, kind) => S.clouds.push({ x, y, w: kind === 'g' ? CW * 3 : kind === 'r' ? 128 : CWD, k: kind, gone: 0, wob: 0, ph: Math.random() * 6 });
-    const gen = () => { while (S.topY < S.cam + CH + 400) { const h = S.topY, lvl = Math.min(1, h / 9000), gap = 150 + lvl * 110 + Math.random() * 40;
-        const prev = S.clouds.length ? S.clouds[S.clouds.length - 1] : { x: 360 }; let x = clamp(prev.x + (Math.random() * 2 - 1) * (140 + lvl * 120), 90, CW - 90);
+    const gen = () => { while (S.topY < S.cam + CH + 400) { const h = S.topY, lvl = Math.min(1, h / 9000), gap = 110 + lvl * 60 + Math.random() * 25;
+        const prev = S.clouds.length ? S.clouds[S.clouds.length - 1] : { x: 360 }; let x = clamp(prev.x + (Math.random() * 2 - 1) * (100 + lvl * 80), 90, CW - 90);
         const r = Math.random(), kind = r < .08 + lvl * .04 ? 'r' : r < .08 + lvl * .04 + (.12 + lvl * .45) ? 'w' : 'n'; S.topY = h + gap; mk(S.topY, x, kind);
         if (Math.random() < .35 - lvl * .25) mk(S.topY - gap * .5, clamp(x + (Math.random() < .5 ? -1 : 1) * rand(200, 300), 90, CW - 90), Math.random() < .5 ? 'w' : 'n'); } };
     const sy = wy => CH - 120 - (wy - S.cam);
     const jump = (v, msg, col) => { S.vy = v; S.sq = 1; if (msg) fx.pop(msg, S.x, sy(S.y) - 120, col, 26, .6); };
     const land = c => { const dx = Math.abs(S.x - c.x), half = c.w / 2;
       if (c.k === 'r') { jump(V0 * 1.45, '🌈 슈우웅~!', '#ff5aa8'); fx.burst(S.x, sy(S.y), ['#ff6b6b', '#ffd23f', '#5ce08c', '#4aa8ff', '#b896ff'], 22, 340, 260, 7); Snd.tone(660, .25, 'sine', .1, 1600); }
-      if (dx < half * .24) { S.combo++; S.best = Math.max(S.best, S.combo); const p = 5 * S.combo; S.bonus += p; if (c.k !== 'r') jump(V0, S.combo > 1 ? `🎯 콤보 ${S.combo}! +${p}` : `🎯 +${p}`, '#e5484d'); Snd.tone(700 + Math.min(12, S.combo) * 40, .07, 'triangle', .08);
-        if (S.combo % 10 === 0) { K.gain(5, S.x, sy(S.y) - 160); fx.pop(`🔥 ${S.combo}콤보!`, 360, 300, '#ff7a00', 48, 1.2); } }
-      else if (dx > half * .66) { if (S.combo > 2) fx.pop('콤보 끊김…', S.x, sy(S.y) - 90, '#8a95b5', 22, .6); S.combo = 0; if (c.k !== 'r') jump(V0 * .7, '끝자락! 반 점프', '#8a95b5'); Snd.tone(300, .06, 'sine', .06); }
+      const fresh = c !== S.lastC && c.y > (S.lastC ? S.lastC.y : -1); S.lastC = c;
+      if (dx < half * .24 && !fresh) { if (c.k !== 'r') jump(V0); Snd.tone(520, .05, 'sine', .05); if (!S.tipT || K.el - S.tipT > 4) { S.tipT = K.el; fx.pop('더 높은 구름으로! ⬆️', S.x, sy(S.y) - 120, '#8a95b5', 22, .8); } }
+      else if (dx < half * .24) { S.combo++; S.best = Math.max(S.best, S.combo); const p = Math.min(30, 5 * S.combo); S.bonus += p; if (c.k !== 'r') jump(V0, S.combo > 1 ? `🎯 콤보 ${S.combo}! +${p}` : `🎯 +${p}`, '#e5484d'); Snd.tone(700 + Math.min(12, S.combo) * 40, .07, 'triangle', .08);
+        if (S.combo % 10 === 0 && (S.cg = (S.cg || 0) + 1) <= 4) { K.gain(4, S.x, sy(S.y) - 160); fx.pop(`🔥 ${S.combo}콤보!`, 360, 300, '#ff7a00', 48, 1.2); } }
+      else if (dx > half * .66) { if (S.combo > 2) fx.pop('콤보 끊김…', S.x, sy(S.y) - 90, '#8a95b5', 22, .6); S.combo = 0; if (c.k !== 'r') jump(V0 * .86, '끝자락! 살짝 점프', '#8a95b5'); Snd.tone(300, .06, 'sine', .06); }
       else { if (c.k !== 'r') jump(V0); Snd.tone(520, .05, 'sine', .05); }
       c.wob = 1; if (c.k === 'w') { c.gone = .001; fx.burst(c.x, sy(c.y), ['#fff', '#eaf6ff'], 14, 260, 200, 8); Snd.noise && Snd.noise(.12, .1, 1800); } };
     const setDir = d => { if (!S.go || S.dead) return; if (d !== S.dir) { S.dir = d; Snd.tone(880, .03, 'square', .03); } };
