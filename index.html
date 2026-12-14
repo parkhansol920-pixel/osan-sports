@@ -3021,15 +3021,15 @@ def({ id: 'tug', name: '줄다리기 영차영차', short: '줄다리기', img: 
 
 /* ---------- 🌈 구름 높이뛰기 ---------- */
 def({ id: 'cloud', name: '구름 높이뛰기', short: '높이뛰기', img: 'plain', scene: 'hall', color: '#ff7ac0', isNew: true, time: 60,
-  how: ['통통! 저절로 뛰어요 · 화면 왼쪽/오른쪽을 톡 하면 그쪽으로 방향을 바꿔요 (← →)', '구름 가운데를 밟으면 🎯콤보 점수! 끝을 밟으면 점프가 반만 돼요 · ☁️흰 구름은 밟으면 펑 사라지고 🌈무지개 구름은 훨씬 높이 튀어 올라요 · 떨어지면 끝!'],
-  ctl: '👆 화면 왼쪽·오른쪽 톡 = 방향 바꾸기 / ← → (Space = 반대로)',
-  ctrl: [{ id: 'L', label: '◀ 왼쪽' }, { id: 'R', label: '오른쪽 ▶' }], tapA: false, medal: [1000, 550, 200], fmt: s => s + '점',
-  make(ctx) { const fx = new FX(), K = TK(ctx, fx), G = 2500, V0 = 1180, SPD = 330, CWD = 150;
-    const S = { go: false, x: 360, y: 0, vy: 0, dir: 1, cam: 0, maxY: 0, combo: 0, best: 0, bonus: 0, sq: 0, clouds: [], topY: 0, dead: false, parts: [], lastLand: null, stars: Array.from({ length: 50 }, () => [Math.random() * CW, Math.random() * 1400]),
+  how: ['통통! 저절로 뛰어요 · 화면 왼쪽/오른쪽을 꾹 누르고 있는 동안 그쪽으로 움직여요 (← →) · 손을 떼면 멈춰요', '구름 가운데를 밟으면 🎯콤보 점수! · ☁️흰 구름은 밟으면 펑 사라지고 🌈무지개 구름은 훨씬 높이 튀어요 · 떨어져도 🎈풍선이 구해 줘요 (-5초) · 시간 안에 최대한 높이!'],
+  ctl: '👆 화면 왼쪽·오른쪽 꾹 = 그쪽으로 이동 / ← → 꾹',
+  ctrl: [{ id: 'L', label: '◀ 왼쪽' }, { id: 'R', label: '오른쪽 ▶' }], tapA: false, medal: [800, 450, 200], fmt: s => s + '점',
+  make(ctx) { const fx = new FX(), K = TK(ctx, fx), G = 2400, V0 = 1180, SPD = 360, CWD = 175;
+    const S = { go: false, x: 360, y: 0, vy: 0, vx: 0, mv: 0, dir: 1, cam: 0, maxY: 0, combo: 0, best: 0, bonus: 0, sq: 0, clouds: [], topY: 0, dead: false, parts: [], lastLand: null, stars: Array.from({ length: 50 }, () => [Math.random() * CW, Math.random() * 1400]),
       finish() { o.score = score(); o.coins = Math.round(score() / 30); o.msg = `${Math.floor(S.maxY / 20)}m · 최고 콤보 ${S.best}`; } };
     const score = () => Math.floor(S.maxY / 20) + S.bonus;
     const mk = (y, x, kind) => S.clouds.push({ x, y, w: kind === 'g' ? CW * 3 : kind === 'r' ? 128 : CWD, k: kind, gone: 0, wob: 0, ph: Math.random() * 6 });
-    const gen = () => { while (S.topY < S.cam + CH + 400) { const h = S.topY, lvl = Math.min(1, h / 9000), gap = 110 + lvl * 60 + Math.random() * 25;
+    const gen = () => { while (S.topY < S.cam + CH + 400) { const h = S.topY, lvl = Math.min(1, h / 9000), gap = 95 + lvl * 55 + Math.random() * 25;
         const prev = S.clouds.length ? S.clouds[S.clouds.length - 1] : { x: 360 }; let x = clamp(prev.x + (Math.random() * 2 - 1) * (100 + lvl * 80), 90, CW - 90);
         const r = Math.random(), kind = r < .08 + lvl * .04 ? 'r' : r < .08 + lvl * .04 + (.12 + lvl * .45) ? 'w' : 'n'; S.topY = h + gap; mk(S.topY, x, kind);
         if (Math.random() < .35 - lvl * .25) mk(S.topY - gap * .5, clamp(x + (Math.random() < .5 ? -1 : 1) * rand(200, 300), 90, CW - 90), Math.random() < .5 ? 'w' : 'n'); } };
@@ -3041,21 +3041,24 @@ def({ id: 'cloud', name: '구름 높이뛰기', short: '높이뛰기', img: 'pla
       if (dx < half * .24 && !fresh) { if (c.k !== 'r') jump(V0); Snd.tone(520, .05, 'sine', .05); if (!S.tipT || K.el - S.tipT > 4) { S.tipT = K.el; fx.pop('더 높은 구름으로! ⬆️', S.x, sy(S.y) - 120, '#8a95b5', 22, .8); } }
       else if (dx < half * .24) { S.combo++; S.best = Math.max(S.best, S.combo); const p = Math.min(30, 5 * S.combo); S.bonus += p; if (c.k !== 'r') jump(V0, S.combo > 1 ? `🎯 콤보 ${S.combo}! +${p}` : `🎯 +${p}`, '#e5484d'); Snd.tone(700 + Math.min(12, S.combo) * 40, .07, 'triangle', .08);
         if (S.combo % 10 === 0 && (S.cg = (S.cg || 0) + 1) <= 4) { K.gain(4, S.x, sy(S.y) - 160); fx.pop(`🔥 ${S.combo}콤보!`, 360, 300, '#ff7a00', 48, 1.2); } }
-      else if (dx > half * .66) { if (S.combo > 2) fx.pop('콤보 끊김…', S.x, sy(S.y) - 90, '#8a95b5', 22, .6); S.combo = 0; if (c.k !== 'r') jump(V0 * .86, '끝자락! 살짝 점프', '#8a95b5'); Snd.tone(300, .06, 'sine', .06); }
+      else if (dx > half * .66) { if (S.combo > 2) fx.pop('콤보 끊김…', S.x, sy(S.y) - 90, '#8a95b5', 22, .6); S.combo = 0; if (c.k !== 'r') jump(V0 * .9, '끝자락! 살짝 점프', '#8a95b5'); Snd.tone(300, .06, 'sine', .06); }
       else { if (c.k !== 'r') jump(V0); Snd.tone(520, .05, 'sine', .05); }
       c.wob = 1; if (c.k === 'w') { c.gone = .001; fx.burst(c.x, sy(c.y), ['#fff', '#eaf6ff'], 14, 260, 200, 8); Snd.noise && Snd.noise(.12, .1, 1800); } };
-    const setDir = d => { if (!S.go || S.dead) return; if (d !== S.dir) { S.dir = d; Snd.tone(880, .03, 'square', .03); } };
+    const setMv = d => { if (!S.go || S.dead) return; S.mv = d; if (d) S.dir = d; };
     const o = { _S: S, start() { S.go = true; mk(0, 360, 'g'); S.topY = 0; gen(); jump(V0); fx.pop('통통! 위로 위로~ ☁️', 360, 400, '#ff5aa8', 36, 1.4); },
-      press(b) { if (b === 'L') setDir(-1); else if (b === 'R') setDir(1); else if (b === 'A') setDir(-S.dir); },
-      pointer(type, x) { if (type === 'down') setDir(x < CW / 2 ? -1 : 1); },
+      press(b) { if (b === 'L') setMv(-1); else if (b === 'R') setMv(1); }, release(b) { if ((b === 'L' && S.mv < 0) || (b === 'R' && S.mv > 0)) S.mv = 0; },
+      pointer(type, x) { if (type === 'down' || (type === 'move' && S.mv)) setMv(x < CW / 2 ? -1 : 1); else if (type === 'up') S.mv = 0; },
       update(dt) { fx.update(dt); if (!S.go) return; K.tick(dt); endCheck(o, K, S); if (K.over) return;
         S.sq = Math.max(0, S.sq - dt * 4);
-        const py = S.y; S.vy -= G * dt; S.y += S.vy * dt; S.x += S.dir * SPD * dt; if (S.x < 40) { S.x = 40; S.dir = 1; } if (S.x > CW - 40) { S.x = CW - 40; S.dir = -1; }
-        if (S.vy < 0) for (const c of S.clouds) { if (c.gone || c.y > py + 1 || c.y < S.y - 1) continue; if (Math.abs(S.x - c.x) <= c.w / 2 + 14) { S.y = c.y; land(c); break; } }
+        const py = S.y; S.vy -= G * dt; S.y += S.vy * dt; S.vx += (S.mv * SPD - S.vx) * Math.min(1, dt * 9); S.x = clamp(S.x + S.vx * dt, 40, CW - 40);
+        /* 살짝 도와주기: 내려올 때 가까운 구름 가운데로 끌어당김 */ if (S.vy < 0 && !S.mv) { let nb = null, nd = 1e9; for (const c of S.clouds) { if (c.gone || c.k === 'g') continue; const dy = S.y - c.y; if (dy > 0 && dy < 160 && Math.abs(c.x - S.x) < c.w * .75 && dy < nd) { nd = dy; nb = c; } } if (nb) S.x += (nb.x - S.x) * Math.min(1, dt * 2.2); }
+        if (S.vy < 0) for (const c of S.clouds) { if (c.gone || c.y > py + 1 || c.y < S.y - 1) continue; if (Math.abs(S.x - c.x) <= c.w / 2 + 22) { S.y = c.y; land(c); break; } }
         for (const c of S.clouds) { c.wob = Math.max(0, c.wob - dt * 3); if (c.gone) c.gone += dt; }
         S.clouds = S.clouds.filter(c => c.gone < .5 && c.y > S.cam - 200);
         S.maxY = Math.max(S.maxY, S.y); const tc = Math.max(S.cam, S.y - 380); S.cam += (tc - S.cam) * Math.min(1, dt * 6); gen();
-        if (sy(S.y) > CH + 80 && !S.dead) { S.dead = true; K.over = true; K.endT = 0; Snd.bad(); fx.pop('으앗! 떨어졌다~', 360, 440, '#e5484d', 56, 1.6); } },
+        if (sy(S.y) > CH + 80 && !S.dead) { /* 🎈 풍선 구출: 마지막으로 밟은 구름으로 */ K.hurt(5, 360, 400); const lc = S.lastC && !S.lastC.gone && S.clouds.includes(S.lastC) && S.lastC.k !== 'g' ? S.lastC : null; let ry, rx;
+          if (lc) { ry = lc.y; rx = lc.x; } else { ry = Math.max(0, S.cam + 120); rx = 360; mk(ry, rx, 'n'); S.clouds.sort((a, b) => a.y - b.y); }
+          S.x = rx; S.y = ry; S.vy = V0; S.vx = 0; S.cam = Math.min(S.cam, ry - 200); S.combo = 0; fx.pop('🎈 풍선이 구해 줬어요! -5초', 360, 380, '#2f7bff', 34, 1.4); Snd.tone(880, .2, 'sine', .08, 1320); } },
       draw(g, t) { const H = S.cam, k1 = clamp(H / 5000, 0, 1), k2 = clamp((H - 5000) / 5000, 0, 1);
         const top = k2 > 0 ? mixC([255, 150, 200], [30, 24, 80], k2) : mixC([120, 200, 255], [255, 150, 200], k1), bot = k2 > 0 ? mixC([255, 214, 160], [70, 50, 140], k2) : mixC([210, 240, 255], [255, 214, 160], k1);
         const bg = g.createLinearGradient(0, 0, 0, CH); bg.addColorStop(0, `rgb(${top})`); bg.addColorStop(1, `rgb(${bot})`); g.fillStyle = bg; g.fillRect(0, 0, CW, CH);
@@ -5873,17 +5876,18 @@ function ensureMonth() { const mo = kmonth(); if (Save.mo.id !== mo) { if (Save.
 ensureMonth();
 { const base = Rank.summary; Rank.summary = function () { ensureMonth(); const o = base.call(this), { pts, g } = weekPts(Save.mo.b); Object.assign(o, { mo: Save.mo.id, mpts: pts, mg: g });
     if (Save.pmo) Object.assign(o, { pmo: Save.pmo.id, pmpts: Save.pmo.pts, pmg: Save.pmo.g }); return o; }; }
-Rank.totalList = function () { const mo = kmonth(); return this.merged().filter(d => d.mo === mo && this.num(d.mpts) && d.mpts > 0).map(d => ({ id: d.id, pts: d.mpts, g: Array.isArray(d.mg) ? d.mg.map(v => this.num(v) ? v : 0) : [0, 0, 0] }))
+const MO_START = '2027-01', moOn = () => kmonth() >= MO_START, baseTotal = Rank.totalList;
+Rank.totalList = function () { if (!moOn()) return baseTotal.call(this); const mo = kmonth(); return this.merged().filter(d => d.mo === mo && this.num(d.mpts) && d.mpts > 0).map(d => ({ id: d.id, pts: d.mpts, g: Array.isArray(d.mg) ? d.mg.map(v => this.num(v) ? v : 0) : [0, 0, 0] }))
     .sort((a, b) => b.pts - a.pts || b.g[0] - a.g[0] || b.g[1] - a.g[1]); };
-Rank.lastMonthList = function () { const lm = kmonth(-1); return this.merged().map(d => d.mo === lm && this.num(d.mpts) ? { id: d.id, pts: d.mpts, g: d.mg || [0, 0, 0] } : d.pmo === lm && this.num(d.pmpts) ? { id: d.id, pts: d.pmpts, g: d.pmg || [0, 0, 0] } : null)
+Rank.lastMonthList = function () { const lm = kmonth(-1); if (lm < MO_START) return []; return this.merged().map(d => d.mo === lm && this.num(d.mpts) ? { id: d.id, pts: d.mpts, g: d.mg || [0, 0, 0] } : d.pmo === lm && this.num(d.pmpts) ? { id: d.id, pts: d.pmpts, g: d.pmg || [0, 0, 0] } : null)
     .filter(r => r && r.pts > 0).sort((a, b) => b.pts - a.pts || b.g[0] - a.g[0] || b.g[1] - a.g[1]); };
 { const base = finish; finish = function () { base(); try { ensureMonth(); const s = inst.score || 0, id = cur.id; if (s > (Save.mo.b[id] || 0)) { Save.mo.b[id] = s; persist(); Rank.lastSent = ''; Rank.push(); } } catch (e) { console.warn(e); } }; }
-{ const rr0 = renderRank; renderRank = function () { rr0(); if (rankTab !== 'total') return; const mo = kmonth(); $('rkTitle').textContent = `🏆 ${+mo.slice(5)}월 전체 랭킹 · 메달 점수 (매달 1일 0시 초기화)`;
+{ const rr0 = renderRank; renderRank = function () { rr0(); if (rankTab !== 'total') { return; } if (!moOn()) { $('rkTitle').textContent = '🏆 전체 랭킹 · 메달 점수 (2027년 1월 1일부터 매달 1일 초기화)'; return; } const mo = kmonth(); $('rkTitle').textContent = `🏆 ${+mo.slice(5)}월 전체 랭킹 · 메달 점수 (매달 1일 0시 초기화)`;
     const list = $('rkList'); if (!Rank.totalList().length && Rank.ready && Rank.lastMonthList().length) { list.innerHTML = ''; const n = document.createElement('div'); n.className = 'rrow empty'; n.textContent = `🏁 ${+mo.slice(5)}월은 아직 기록이 없어요! 한 판만 해도 1등 · 아래는 지난달 최종 순위`; list.appendChild(n);
       Rank.lastMonthList().slice(0, 30).forEach((r, i) => { const li = document.createElement('div'); li.className = 'rrow'; li.innerHTML = '<span class="rn"></span><span class="rname"></span><span class="rsub"></span><span class="rval"></span>';
         li.children[0].textContent = i < 3 ? ['🥇', '🥈', '🥉'][i] : String(i + 1); li.children[1].textContent = Rank.name(r.id); li.children[2].textContent = `지난달 · 🥇${r.g[0]} 🥈${r.g[1]} 🥉${r.g[2]}`; li.children[3].textContent = `${r.pts}점`; list.appendChild(li); }); } };
   }
-{ const rr1 = renderRank; renderRank = function () { rr1(); document.querySelectorAll('#rkTabs .rtab').forEach(b => { if (b.textContent === '전체') b.textContent = '🗓️ 이번 달 전체'; }); }; }
+{ const rr1 = renderRank; renderRank = function () { rr1(); if (moOn()) document.querySelectorAll('#rkTabs .rtab').forEach(b => { if (b.textContent === '전체') b.textContent = '🗓️ 이번 달 전체'; }); }; }
 
 
 /* ---------- 🕊️ 죽미령 평화공원 가는 길 안내 ---------- */
@@ -5911,7 +5915,7 @@ Rank.lastMonthList = function () { const lm = kmonth(-1); return this.merged().m
   Save.pk = Save.pk || {}; let seenNow = false; setInterval(() => { if (!seenNow && Office.O.map === 'peace') { seenNow = true; Save.pk.seen = (Save.pk.seen || 0) + 1; persist(); } }, 2000);
 }
 
-Office.log({ sys: '🆕 새 종목! 🪢 줄다리기 영차영차 · 🌈 구름 높이뛰기 (운동장) · 🗓️ 전체 랭킹은 이제 매달 1일 새로 시작 · 🕊️ 평화공원 가는 길 표시', medal: 1 });
+Office.log({ sys: '🆕 새 종목! 🪢 줄다리기 영차영차 · 🌈 구름 높이뛰기 (운동장) · 🗓️ 전체 랭킹은 1월 1일부터 매달 1일 새로 시작 · 🕊️ 평화공원 가는 길 표시', medal: 1 });
 
 }
 </script>
