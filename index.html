@@ -2567,8 +2567,8 @@ function tidyBar(g, x, y, w, h, c, t, o = {}) { const X = x - w / 2, Y = y - h /
   if (o.sel) { g.strokeStyle = '#ff6fae'; g.lineWidth = 5; g.setLineDash([10, 7]); g.lineDashOffset = -t * 30; rr(g, X - 6, Y - 6, w + 12, h + 12, h * .5); g.stroke(); g.setLineDash([]); txt(g, '💗', X + w - 4, Y - 2, 22, '#fff'); }
   g.restore(); }
 def({ id: 'tidy', name: '독산성 정리정돈 등반', short: '산악', img: 'plain', scene: 'fortress', color: '#2fa58e', isNew: true, time: 60,
-  how: ['줄 맨 아래 블록을 톡 고르고, 옮길 줄을 톡! 하면 그 줄 밑으로 넘어가요 (키보드: Space로 고르고 ← → 로 넘기기)', '같은 친구 3개가 이어지면 뿅! 💣 폭탄 · ↔ 가로줄 · ↕ 세로줄 아이템은 잡아서 쌓으면 펑! · 갈수록 색이 늘고 빨라져요'],
-  ctl: '톡 고르고 톡 넘기기 / Space + ← →', ctrl: [{ id: 'L', label: '◀ 넘기기' }, { id: 'A', label: '👆 고르기', main: true }, { id: 'R', label: '넘기기 ▶' }], tapA: false, medal: [1800, 900, 300], fmt: s => s + '점',
+  how: ['줄 맨 아래 블록을 톡 고르고, 옮길 줄을 톡! 하면 그 줄 밑으로 넘어가요 (키보드: Space로 고르고 ← → 로 넘기기) · 기다리기 싫으면 ⬇️ 내리기(↓)로 다음 줄을 바로 불러와요! 일찍 부를수록 보너스', '같은 친구 3개가 이어지면 뿅! 💣 폭탄 · ↔ 가로줄 · ↕ 세로줄 아이템은 잡아서 쌓으면 펑! · 갈수록 색이 늘고 빨라져요'],
+  ctl: '톡 고르고 톡 넘기기 · ⬇️ 내리기 / Space + ← → · ↓ 내리기', ctrl: [{ id: 'L', label: '◀ 넘기기' }, { id: 'A', label: '👆 고르기', main: true }, { id: 'D', label: '⬇️ 내리기' }, { id: 'R', label: '넘기기 ▶' }], tapA: false, medal: [1800, 900, 300], fmt: s => s + '점',
   make(ctx) { const fx = new FX(), K = TK(ctx, fx), COLS = 3, ROWS = 8, BW = 204, BH = 62, GX = 360 - (COLS * BW + (COLS - 1) * 10) / 2, TOPY = 214, LINE = TOPY + ROWS * (BH + 6), LY = LINE + 66; let uid = 0;
     const S = { go: false, pts: 0, coins: 0, g: [[], [], []], col: 1, hold: null, sel: null, from: 0, drag: null, combo: 0, comboT: 0, clears: 0, downT: 6, down: 6, busy: 0, again: false, nC: 3, lvl: 1, shake: 0, warn: 0, chain: 0,
       finish() { o.score = S.pts; o.coins = Math.floor(S.pts / 12) + S.coins; o.msg = `${S.clears}번 정리 · 레벨 ${S.lvl}!`; } };
@@ -2582,6 +2582,7 @@ def({ id: 'tidy', name: '독산성 정리정돈 등반', short: '산악', img: '
       for (let r = 0; r < H; r++) { const a = S.g[0][r], b = S.g[1][r], c = S.g[2][r]; if (same3(a, b, c)) { groups++; [a, b, c].forEach(x => hit.add(x)); } }
       for (let c = 0; c < COLS; c++) { const col = S.g[c]; for (let r = 0; r + 2 < col.length; r++) if (same3(col[r], col[r + 1], col[r + 2])) { groups++; [col[r], col[r + 1], col[r + 2]].forEach(x => hit.add(x)); } }
       return { hit, groups }; }
+    function drop() { if (!S.go || K.over || S.busy > 0) return; const bonus = Math.max(0, Math.round(S.downT * 4)); lower(); S.downT = S.down; if (bonus) { S.pts += bonus; fx.pop(`⬇️ 내려와! +${bonus}`, 360, TOPY - 30, '#ff6fae', 26, .7); } }
     function lower() { const row = mkRow(); for (let c = 0; c < COLS; c++) { const b = B(row[c]); b.ax = cx(c); b.ay = cy(0) - BH - 10; S.g[c].unshift(b); } Snd.tone(240, .08, 'sine', .06, 180);
       if (S.g.some(col => col.length > ROWS)) overflow(); S.busy = Math.max(S.busy, .12); S.again = true; }
     function overflow() { K.hurt(5, 360, 520); S.shake = .4; fx.pop('바닥에 닿았어요! -5초', 360, LINE - 40, '#ff5a5f', 36, 1.2); for (let c = 0; c < COLS; c++) while (S.g[c].length > ROWS) { const x = S.g[c].pop(); if (S.sel === c) S.sel = null; fx.burst(cx(c), LINE - 20, ['#ffb3cf', '#fff', '#c0587f'], 10, 300, 400, 7); fx.pop('💨', cx(c), LINE - 10, '#fff', 30, .8); } }
@@ -2610,9 +2611,10 @@ def({ id: 'tidy', name: '독산성 정리정돈 등반', short: '산악', img: '
         S.g.forEach((col, c) => col.forEach((b, r) => { b.ax = cx(c); b.ay = cy(r) - 400 - r * 30; })); S.downT = S.down; fx.pop('톡 고르고, 옆 줄을 톡!', 360, 660, '#ff6fae', 32, 1.8); },
       press(b) { if (!S.go || K.over) return;
         if (b === 'L' || b === 'R') { const d = b === 'L' ? -1 : 1, nc = S.col + d; if (nc < 0 || nc >= COLS) return; if (S.sel != null) moveTo(nc); else { S.col = nc; Snd.tone(600, .03, 'square', .04); } }
-        else if (b === 'A' || b === 'D' || b === 'U') { if (S.sel != null) { S.sel = null; Snd.tone(400, .03, 'sine', .04); } else grab(S.col); } },
+        else if (b === 'D') drop();
+        else if (b === 'A' || b === 'U') { if (S.sel != null) { S.sel = null; Snd.tone(400, .03, 'sine', .04); } else grab(S.col); } },
       release() {},
-      pointer(type, x, y) { if (!S.go || K.over || type !== 'down') return; const c = colAt(x); if (S.sel != null) { if (c === S.sel) { S.sel = null; S.col = c; } else { moveTo(c); S.sel = null; } return; } S.col = c; grab(c); },
+      pointer(type, x, y) { if (!S.go || K.over || type !== 'down') return; if (y < TOPY - 4 && y > TOPY - 70) { drop(); return; } const c = colAt(x); if (S.sel != null) { if (c === S.sel) { S.sel = null; S.col = c; } else { moveTo(c); S.sel = null; } return; } S.col = c; grab(c); },
       update(dt) { fx.update(dt); if (!S.go) return; K.tick(dt); endCheck(o, K, S); S.comboT = Math.max(0, S.comboT - dt); if (S.comboT <= 0) S.combo = 0; S.shake = Math.max(0, S.shake - dt); if (K.over) return;
         if (S.busy > 0) { S.busy -= dt; if (S.busy <= 0 && S.again) { S.again = false; resolve(); } } if (S.busy <= 0 && S.qm != null) { const q = S.qm; S.qm = null; if (S.g[q[0]].length) { S.sel = q[0]; moveTo(q[1]); if (q[2]) S.sel = null; } }
         S.downT -= dt * (S.busy > 0 ? .4 : 1); if (S.sel != null && !S.g[S.sel].length) S.sel = null; if (S.downT <= 0) { lower(); S.downT = S.down; }
