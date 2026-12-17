@@ -3078,10 +3078,114 @@ def({ id: 'cloud', name: '구름 높이뛰기', short: '높이뛰기', img: 'pla
         hudT(g, K, '높이뛰기', score() + '점', Math.round(score() / 30)); hurtFx(g, K); fx.draw(g); } };
     return o; } });
 
+/* ===================== games_t6: 🃏 카드 짝 맞추기 · 🧠 OX 서바이벌 ===================== */
+
+/* ---------- 🃏 카드 짝 맞추기 ---------- */
+const CARD_FACES = ['⚽', '🏸', '🏀', '🏐', '🏓', '🥊', '🏆', '🥇', '🎯', '⛳', '🛷', '🏊', '🚴', '🤸', '🥌', '🏹', '⛸️', '🎿', '🛹', '🏈'];
+def({ id: 'cards', name: '카드 짝 맞추기', short: '짝맞추기', img: 'plain', scene: 'hall', color: '#7a5cff', isNew: true, time: 60,
+  how: ['카드 2장을 톡톡 뒤집어 같은 그림을 찾아요! 판을 시작할 때 2초 동안 전부 보여 주니 잘 외워 두세요', '틀리지 않고 연달아 맞히면 콤보 점수 · 판을 깨면 +8초 · 👀엿보기 짝 = 2초 전부 보기 · ⏰시계 짝 = +5초 · 🔀셔플 카드를 뒤집으면 남은 카드가 섞여요!'],
+  ctl: '👆 카드 톡 / 방향키로 고르고 Space',
+  ctrl: [{ id: 'A', label: '👆 뒤집기', main: true }], tapA: false, medal: [900, 550, 250], fmt: s => s + '점',
+  make(ctx) { const fx = new FX(), K = TK(ctx, fx), LV = [[4, 3], [4, 4], [5, 4], [6, 4], [6, 5]];
+    const S = { go: false, lv: 0, cards: [], open: [], lock: 0, peek: 0, combo: 0, best: 0, pts: 0, pairs: 0, cur: 0, cols: 4, rows: 3, clearT: 0, miss: 0,
+      finish() { o.score = Math.round(S.pts); o.coins = Math.round(S.pts / 20); o.msg = `짝 ${S.pairs}쌍 · ${S.lv + 1}판 · 최고 콤보 ${S.best}`; } };
+    const AREA = { x: 30, y: 200, w: 660, h: 690 };
+    const layout = () => { const cw = AREA.w / S.cols, ch = AREA.h / S.rows, s = Math.min(cw, ch * .8); return { cw, ch, w: s * .9, h: s * .9 / .8 }; };
+    const pos = i => { const L = layout(), c = i % S.cols, r = Math.floor(i / S.cols); return { x: AREA.x + L.cw * (c + .5), y: AREA.y + L.ch * (r + .5), w: Math.min(L.w, L.cw * .9), h: Math.min(L.h, L.ch * .9) }; };
+    const deal = () => { const [c, r] = LV[Math.min(S.lv, LV.length - 1)]; S.cols = c; S.rows = r; const n = c * r / 2, sp = []; if (S.lv >= 1) sp.push('peek'); if (S.lv >= 1) sp.push('clock'); if (S.lv >= 2) sp.push('shuf');
+      const faces = arShuf(CARD_FACES.slice()).slice(0, n - sp.length).concat(sp), list = []; faces.forEach(f => { list.push(f, f); });
+      S.cards = arShuf(list).map(f => ({ f, up: 0, gone: 0, flip: 0, wob: 0 })); S.open = []; S.peek = 2.2; S.lock = 2.2; S.cur = 0; fx.pop(`${S.lv + 1}판! 잘 외워요 👀`, 360, 160, '#7a5cff', 34, 1.2); };
+    const faceOf = f => f === 'peek' ? '👀' : f === 'clock' ? '⏰' : f === 'shuf' ? '🔀' : f;
+    const shuffle = () => { const idx = S.cards.map((c, i) => i).filter(i => !S.cards[i].gone && !S.cards[i].up); const fs = arShuf(idx.map(i => S.cards[i].f)); idx.forEach((i, k) => { S.cards[i].f = fs[k]; S.cards[i].wob = 1; }); fx.pop('🔀 섞였다!', 360, 160, '#e5484d', 36, 1); Snd.tone(300, .2, 'sawtooth', .06, 160); };
+    const flip = i => { if (!S.go || K.over || S.lock > 0) return; const c = S.cards[i]; if (!c || c.gone || c.up) return; c.up = 1; c.flip = 1; S.open.push(i); Snd.tone(700, .04, 'triangle', .05);
+      if (c.f === 'shuf') shuffle();
+      if (S.open.length === 2) { const [a, b] = S.open.map(k => S.cards[k]);
+        if (a.f === b.f) { S.combo++; S.best = Math.max(S.best, S.combo); S.pairs++; const p = 20 + (S.combo - 1) * 10; S.pts += p; S.lock = .35;
+          setTimeout(() => { a.gone = b.gone = 1; }, 300); const P = pos(i); fx.burst(P.x, P.y, ['#ffd23f', '#b896ff', '#fff'], 16, 300, 260, 6); fx.pop(S.combo > 1 ? `콤보 ${S.combo}! +${p}` : `+${p}`, P.x, P.y - 60, '#7a5cff', 28, .8); Snd.good();
+          if (a.f === 'peek') { S.peek = 2; fx.pop('👀 2초 엿보기!', 360, 160, '#2f7bff', 34, 1); } if (a.f === 'clock') K.gain(5, P.x, P.y);
+          S.open = []; if (S.cards.every(c => c.gone || c === a || c === b)) { S.lock = 1.4; S.clearT = 1.4; S.pts += 50; K.gain(8, 360, 300); fx.pop('🎉 판 클리어! +50 · +8초', 360, 420, '#16a34a', 40, 1.4); Snd.fanfare(); } }
+        else { S.combo = 0; S.miss++; S.lock = .75; setTimeout(() => { a.up = b.up = 0; a.flip = b.flip = 1; }, 700); S.open = []; Snd.tone(240, .08, 'sine', .06); } } };
+    const o = { _S: S, start() { S.go = true; deal(); },
+      press(b) { if (!S.go || K.over) return; const n = S.cards.length; if (b === 'L') S.cur = (S.cur - 1 + n) % n; else if (b === 'R') S.cur = (S.cur + 1) % n; else if (b === 'U') S.cur = (S.cur - S.cols + n) % n; else if (b === 'D') S.cur = (S.cur + S.cols) % n; else if (b === 'A') flip(S.cur); },
+      pointer(type, x, y) { if (type !== 'down') return; for (let i = 0; i < S.cards.length; i++) { const P = pos(i); if (Math.abs(x - P.x) < P.w / 2 && Math.abs(y - P.y) < P.h / 2) { S.cur = i; flip(i); return; } } },
+      update(dt) { fx.update(dt); if (!S.go) return; K.tick(dt); endCheck(o, K, S); if (K.over) return; S.lock = Math.max(0, S.lock - dt); S.peek = Math.max(0, S.peek - dt);
+        for (const c of S.cards) { c.flip = Math.max(0, c.flip - dt * 5); c.wob = Math.max(0, c.wob - dt * 3); }
+        if (S.clearT > 0) { S.clearT -= dt; if (S.clearT <= 0) { S.lv++; deal(); } } },
+      draw(g, t) { const bg = g.createLinearGradient(0, 0, 0, CH); bg.addColorStop(0, '#efe8ff'); bg.addColorStop(1, '#ffe9f3'); g.fillStyle = bg; g.fillRect(0, 0, CW, CH);
+        for (let i = 0; i < 14; i++) { g.fillStyle = 'rgba(122,92,255,.06)'; g.beginPath(); g.arc((i * 137) % CW, (i * 211 + t * 10) % CH, 30 + (i % 4) * 12, 0, 7); g.fill(); }
+        S.cards.forEach((c, i) => { if (c.gone) return; const P = pos(i), show = c.up || S.peek > 0, sx = Math.abs(Math.cos(c.flip * Math.PI)) || .05, wob = Math.sin(t * 40) * c.wob * 4;
+          g.save(); g.translate(P.x + wob, P.y); g.scale(sx, 1); g.fillStyle = 'rgba(60,40,120,.18)'; rr(g, -P.w / 2 + 3, -P.h / 2 + 5, P.w, P.h, 12); g.fill();
+          if (show) { g.fillStyle = c.f === 'shuf' ? '#ffe1e1' : c.f === 'peek' || c.f === 'clock' ? '#e3f0ff' : '#ffffff'; rr(g, -P.w / 2, -P.h / 2, P.w, P.h, 12); g.fill(); g.strokeStyle = '#b8a6ff'; g.lineWidth = 3; g.stroke(); txt(g, faceOf(c.f), 0, 2, P.w * .52, '#000'); }
+          else { const gr = g.createLinearGradient(0, -P.h / 2, 0, P.h / 2); gr.addColorStop(0, '#9b82ff'); gr.addColorStop(1, '#6a4be0'); g.fillStyle = gr; rr(g, -P.w / 2, -P.h / 2, P.w, P.h, 12); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 3; rr(g, -P.w / 2 + 6, -P.h / 2 + 6, P.w - 12, P.h - 12, 8); g.stroke(); txt(g, '❔', 0, 2, P.w * .34, '#fff'); }
+          g.restore(); if (i === S.cur && S.lastKey) { g.strokeStyle = '#ff8a3d'; g.lineWidth = 4; rr(g, P.x - P.w / 2 - 5, P.y - P.h / 2 - 5, P.w + 10, P.h + 10, 14); g.stroke(); } });
+        if (S.peek > 0) txt(g, `👀 외우세요! ${S.peek.toFixed(1)}`, 360, 160, 30, '#7a5cff', 'center', '#fff'); else if (S.combo > 1) txt(g, `🔥 콤보 ${S.combo}`, 360, 160, 26, '#e8803a', 'center', '#fff');
+        hudT(g, K, '짝맞추기', S.pts + '점', Math.round(S.pts / 20)); hurtFx(g, K); fx.draw(g); } };
+    { const p0 = o.press; o.press = function (b) { if (b !== 'A') S.lastKey = 1; return p0.call(this, b); }; }
+    return o; } });
+
+/* ---------- 🧠 스포츠 퀴즈 OX 서바이벌 ---------- */
+const OX_Q = [
+  ['축구는 경기장에서 한 팀에 11명이 뛴다', 1], ['농구는 코트 위에서 한 팀에 5명이 뛴다', 1], ['배구는 코트 위에서 한 팀에 6명이 뛴다', 1], ['야구는 한 팀에 9명이 수비를 한다', 1],
+  ['마라톤 풀코스는 42.195km다', 1], ['올림픽 오륜기의 고리는 5개다', 1], ['테니스에서 0점을 "러브"라고 부른다', 1], ['볼링 퍼펙트게임 점수는 300점이다', 1],
+  ['골프에서 기준 타수보다 1타 적게 치면 "버디"다', 1], ['태권도는 우리나라에서 시작된 무예다', 1], ['씨름은 모래판에서 경기를 한다', 1], ['펜싱 종목에는 플뢰레, 에페, 사브르가 있다', 1],
+  ['양궁 과녁의 정중앙은 노란색이다', 1], ['배드민턴은 셔틀콕을 쳐서 넘기는 운동이다', 1], ['수영 자유형에서는 어떤 영법으로 헤엄쳐도 된다', 1], ['올림픽 금메달은 1위에게 준다', 1],
+  ['농구에서 3점 라인 밖에서 넣은 슛은 4점이다', 0], ['야구 정규 경기는 기본 7이닝이다', 0], ['축구 경기는 전반과 후반 각각 30분이다', 0], ['탁구 한 게임은 21점을 먼저 내면 이긴다', 0],
+  ['볼링 핀은 모두 9개다', 0], ['골프 정규 라운드는 9홀이다', 0], ['마라톤 풀코스는 50km다', 0], ['하계 올림픽은 2년마다 열린다', 0], ['배구 한 세트(5세트 제외)는 15점을 먼저 내면 끝난다', 0],
+  ['축구에서 골키퍼는 자기 팀 페널티 구역 밖에서도 손을 쓸 수 있다', 0], ['테니스 윔블던 대회는 흙(클레이) 코트에서 열린다', 0], ['농구 골대 높이는 2미터다', 0], ['씨름에서 이기면 노란 띠를 준다', 0],
+  ['오산시는 경기도에 있다', 1], ['오산(烏山)의 "오(烏)"는 까마귀라는 뜻이다', 1], ['독산성 세마대는 오산에 있다', 1], ['죽미령은 6·25 전쟁 때 유엔군과 북한군의 첫 지상 전투가 벌어진 곳이다', 1],
+  ['오산시는 강원도에 있다', 0], ['오산천은 바다 위에 떠 있는 섬이다', 0], ['도체전은 "경기도체육대회"를 줄여 부르는 말이다', 1],
+  ['수영 접영은 두 팔을 동시에 앞으로 돌린다', 1], ['핸드볼은 발로 공을 차서 골을 넣는 경기다', 0], ['아이스하키는 공 대신 퍽을 쓴다', 1], ['컬링은 얼음 위에서 스톤을 미끄러뜨리는 경기다', 1],
+  ['역도는 바벨을 들어 올리는 경기다', 1], ['리듬체조는 남자 선수만 출전한다', 0], ['줄다리기는 줄을 상대편 쪽으로 밀어내는 경기다', 0], ['탁구공은 테니스공보다 크다', 0], ['배드민턴 셔틀콕에는 깃털이 달려 있다', 1]];
+def({ id: 'ox', name: '스포츠 퀴즈 OX 서바이벌', short: 'OX퀴즈', img: 'plain', scene: 'hall', color: '#2f7bff', isNew: true, time: 150,
+  how: ['문제를 보고 ⭕ 구역(왼쪽)이나 ❌ 구역(오른쪽)으로 이동해요! 시간이 끝나면 틀린 쪽 바닥이 와르르~', '하트 3개 · 맞힐수록 연속 보너스 · 갈수록 시간이 짧아지고 가끔 ⚡ 3초 문제! · 친구들이 일부러 헷갈리게 움직이니 속지 마세요'],
+  ctl: '◀ ⭕ / ❌ ▶ · 화면 왼쪽·오른쪽 톡',
+  ctrl: [{ id: 'L', label: '◀ ⭕ 맞다' }, { id: 'R', label: '❌ 아니다 ▶' }], tapA: false, medal: [260, 160, 80], fmt: s => s + '점',
+  make(ctx) { const fx = new FX(), K = TK(ctx, fx), others = arShuf(Object.keys(CHARS).filter(c => c !== curChar())), Q = arShuf(OX_Q.slice());
+    const S = { go: false, side: 0, x: 360, hearts: 3, qi: -1, q: null, qT: 0, qMax: 5, phase: 'q', resT: 0, streak: 0, best: 0, pts: 0, right: 0, fall: 0, bots: [], fast: false, collapse: null,
+      finish() { o.score = S.pts; o.coins = Math.round(S.pts / 5); o.msg = `${S.right}문제 정답 · 최고 연속 ${S.best}`; } };
+    for (let i = 0; i < 5; i++) S.bots.push({ ch: others[i % others.length], x: rand(120, 600), tx: 360, out: 0, fall: 0, smart: rand(.55, .9), y: 0 });
+    const next = () => { S.qi++; if (S.qi >= Q.length) { K.over = true; return; } S.q = Q[S.qi]; S.fast = S.qi > 3 && Math.random() < .18; S.qMax = S.fast ? 3 : Math.max(3.2, 5.5 - S.qi * .15); S.qT = S.qMax; S.phase = 'q'; S.collapse = null;
+      for (const b of S.bots) if (!b.out) { b.choice = Math.random() < b.smart ? S.q[1] : 1 - S.q[1]; b.fake = Math.random() < .4; b.tx = rand(90, 300); if (!(b.fake ? 1 - b.choice : b.choice)) b.tx = CW - b.tx; b.switchT = rand(1, S.qMax - .8); } Snd.tone(880, .08, 'triangle', .06); };
+    const judge = () => { const ans = S.q[1], mine = S.x < 360 ? 1 : 0; S.phase = 'res'; S.resT = 2; S.collapse = { side: ans ? 1 : 0, t: 0 };
+      for (const b of S.bots) if (!b.out) { const bc = b.x < 360 ? 1 : 0; if (bc !== ans) { b.fall = 1; } }
+      if (mine === ans) { S.streak++; S.best = Math.max(S.best, S.streak); S.right++; const p = 10 + (S.streak - 1) * 5 + (S.fast ? 10 : 0); S.pts += p; fx.pop(`정답! +${p}`, S.x, 520, '#16a34a', 34, 1.1); Snd.good(); }
+      else { S.streak = 0; S.hearts--; S.fall = 1; fx.pop(`땡! 정답은 ${ans ? '⭕' : '❌'}`, 360, 420, '#e5484d', 40, 1.4); Snd.bad(); K.hurt(0, S.x, 600); } };
+    const move = d => { if (S.phase !== 'q' || S.fall > 0) return; S.side = d; };
+    const o = { _S: S, start() { S.go = true; next(); },
+      press(b) { if (!S.go || K.over) return; if (b === 'L') move(-1); else if (b === 'R') move(1); },
+      release(b) { if ((b === 'L' && S.side < 0) || (b === 'R' && S.side > 0)) S.side = 0; },
+      pointer(type, x) { if (!S.go || K.over) return; if (type === 'down' || (type === 'move' && S.side)) move(x < CW / 2 ? -1 : 1); else if (type === 'up') S.side = 0; },
+      update(dt) { fx.update(dt); if (!S.go) return; K.tick(dt); if (S.hearts <= 0 && S.phase !== 'res') K.over = true; endCheck(o, K, S); if (K.over) return;
+        if (S.phase === 'q') { S.qT -= dt; S.x = clamp(S.x + S.side * 420 * dt, 50, CW - 50);
+          for (const b of S.bots) if (!b.out) { if (b.fake && S.qMax - S.qT > b.switchT) { b.fake = false; b.tx = CW - b.tx; } b.x += clamp(b.tx - b.x, -260 * dt, 260 * dt); }
+          if (S.qT <= 0) judge(); }
+        else { S.resT -= dt; if (S.collapse) S.collapse.t += dt; if (S.fall > 0) S.fall += dt; for (const b of S.bots) if (b.fall) b.fall += dt;
+          if (S.resT <= 0) { for (const b of S.bots) if (b.fall) { b.fall = 0; b.out = 1; } S.fall = 0; if (S.hearts <= 0) { K.over = true; return; }
+            if (S.bots.every(b => b.out)) for (const b of S.bots) { b.out = 0; b.x = rand(120, 600); } next(); } } },
+      draw(g, t) { const bg = g.createLinearGradient(0, 0, 0, CH); bg.addColorStop(0, '#bfe6ff'); bg.addColorStop(1, '#eef8ff'); g.fillStyle = bg; g.fillRect(0, 0, CW, CH);
+        /* 문제판 */ g.fillStyle = '#fff'; rr(g, 30, 110, 660, 190, 24); g.fill(); g.strokeStyle = S.fast ? '#ff7a00' : '#2f7bff'; g.lineWidth = 5; g.stroke();
+        if (S.q) { txt(g, `Q${S.qi + 1}${S.fast ? ' ⚡ 빠른 문제!' : ''}`, 360, 140, 20, S.fast ? '#ff7a00' : '#2f7bff');
+          g.font = '800 26px sans-serif'; const words = S.q[0].split(' '), lines = []; let cur = ''; for (const w of words) { const tt = cur ? cur + ' ' + w : w; if (g.measureText(tt).width > 600) { lines.push(cur); cur = w; } else cur = tt; } lines.push(cur);
+          lines.slice(0, 3).forEach((l, i) => txt(g, l, 360, 200 + (i - (lines.length - 1) / 2) * 36, 26, '#1d2a5c'));
+          if (S.phase === 'q') { g.fillStyle = '#e3ecff'; rr(g, 60, 272, 600, 14, 7); g.fill(); g.fillStyle = S.qT < 1.5 ? '#e5484d' : '#2f7bff'; rr(g, 60, 272, 600 * clamp(S.qT / S.qMax, 0, 1), 14, 7); g.fill(); } }
+        /* 바닥 O / X */ const FY = 640, col = S.collapse;
+        for (let k = 0; k < 2; k++) { const isO = k === 0, x0 = isO ? 20 : 370, gone = col && (col.side === 1 ? !isO : isO), dy = gone ? Math.min(500, col.t * col.t * 900) : 0;
+          g.save(); g.globalAlpha = gone ? Math.max(0, 1 - col.t / 1.6) : 1; g.fillStyle = isO ? '#ffe3e3' : '#e3ecff'; rr(g, x0, FY + dy, 330, 220, 22); g.fill(); g.strokeStyle = isO ? '#e5484d' : '#2f7bff'; g.lineWidth = 5; g.stroke();
+          if (gone) { g.strokeStyle = 'rgba(90,60,40,.6)'; g.lineWidth = 3; g.beginPath(); g.moveTo(x0 + 60, FY + dy); g.lineTo(x0 + 140, FY + 110 + dy); g.lineTo(x0 + 90, FY + 220 + dy); g.moveTo(x0 + 220, FY + dy); g.lineTo(x0 + 180, FY + 120 + dy); g.stroke(); }
+          txt(g, isO ? '⭕' : '❌', x0 + 165, FY + 150 + dy, 90, '#000'); g.restore(); }
+        g.fillStyle = 'rgba(255,255,255,.9)'; g.fillRect(356, FY - 20, 8, 260);
+        /* 친구들 · 나 */ const drawP = (ch, x, fall, me) => { const y = FY + 10 + (fall ? Math.min(600, fall * fall * 900) : 0); g.save(); g.globalAlpha = fall ? Math.max(0, 1 - fall / 1.6) : 1; img(g, 'plain', x, y, me ? 130 : 108, ch ? { ch, rot: fall ? fall * 3 : Math.sin(t * 6 + x) * .05 } : { rot: fall ? fall * 3 : Math.sin(t * 6) * .05 }); g.restore(); if (me && !fall) { g.fillStyle = '#2f7bff'; rr(g, x - 20, y - 160, 40, 22, 8); g.fill(); txt(g, '나', x, y - 149, 14, '#fff'); } };
+        for (const b of S.bots) if (!b.out) drawP(b.ch, b.x, b.fall, false);
+        drawP(null, S.x, S.fall, true);
+        for (let i = 0; i < 3; i++) txt(g, i < S.hearts ? '❤️' : '🤍', 300 + i * 40, 330, 30, '#000');
+        if (S.streak > 1) txt(g, `🔥 ${S.streak}연속 정답!`, 360, 370, 24, '#e8803a', 'center', '#fff');
+        hudT(g, K, 'OX퀴즈', S.pts + '점', Math.round(S.pts / 5)); hurtFx(g, K); fx.draw(g); } };
+    return o; } });
+
 /* ===== 오산시청 메타버스: 지도 · 그림 ===== */
 const World = (() => {
   const WT = 16, FACE = 36;
-  const GICON = { fly: '🔥', track: '🏃', swim: '🏊', lifting: '🏋️', tidy: '⛰️', baseball: '⚾', soccer: '⚽', sled: '🛷', badminton: '🏸', shooting: '🎯', dance: '💃', bowling: '🎳', billiards: '🎱', alkkagi: '⚫', boxing: '🥊', bodybuild: '💪', climb: '🧗', snowball: '⛄', archery: '🏹', cheer: '📣', tug: '🪢', cloud: '🌈' };
+  const GICON = { fly: '🔥', track: '🏃', swim: '🏊', lifting: '🏋️', tidy: '⛰️', baseball: '⚾', soccer: '⚽', sled: '🛷', badminton: '🏸', shooting: '🎯', dance: '💃', bowling: '🎳', billiards: '🎱', alkkagi: '⚫', boxing: '🥊', bodybuild: '💪', climb: '🧗', snowball: '⛄', archery: '🏹', cheer: '📣', tug: '🪢', cloud: '🌈', cards: '🃏', ox: '🧠' };
   const maps = {};
   function M(id, name, short, w, h, bg) { const m = { id, name, short, w, h, bg, solids: [], walls: [], floors: [], rooms: [], spots: [], portals: [], items: [], signs: [], anim: [] }; maps[id] = m; return m; }
   /* walls */
@@ -3629,8 +3733,8 @@ const PX = (() => {
 const Office = (() => {
   const OW = 760, OH = 540, FW = 13; let Z = .76, VW = OW / Z, VH = OH / Z; const setZ = z => { Z = z; VW = OW / Z; VH = OH / Z; };
   const O = { onLog: null, logged: {}, me: null, others: {}, db: null, ref: null, on: false, online: 1, toasts: [], off: 0, lastSay: 0, err: '', map: 'yard', cam: { x: 0, y: 0 }, fade: 0, near: null, joy: null, touch: false, held: {}, cool: 0, lastPush: 0, pcool: 0, here: 1 };
-  const encEq = () => [Save.eq.color || '', Save.eq.hat || '', Save.eq.face || '', Save.eq.body || '', Save.eq.aura || '', Save.eq.pet || '', Save.eq.trail || '', Save.eq.ride || '', Save.eq.pet && typeof petLvOf === 'function' ? petLvOf(Save.eq.pet) : ''].join('|');
-  const decEq = s => { const [color, hat, face, body, aura, pet, trail, ride, pl] = String(s || '').split('|'); const ok = (sl, v) => v && DECO[sl][v] ? v : ''; return { color: color && COLORS[color] ? color : '', hat: ok('hat', hat), face: ok('face', face), body: ok('body', body), aura: ok('aura', aura), pet: ok('pet', pet), trail: ok('trail', trail), ride: ok('ride', ride), pl: Math.max(1, Math.min(10, parseInt(pl) || 1)) }; };
+  const encEq = () => [Save.eq.color || '', Save.eq.hat || '', Save.eq.face || '', Save.eq.body || '', Save.eq.aura || '', Save.eq.pet || '', Save.eq.trail || '', Save.eq.ride || '', Save.eq.pet && typeof petLvOf === 'function' ? petLvOf(Save.eq.pet) : '', Save.eq.bub || ''].join('|');
+  const decEq = s => { const [color, hat, face, body, aura, pet, trail, ride, pl, bub] = String(s || '').split('|'); const ok = (sl, v) => v && DECO[sl][v] ? v : ''; return { color: color && COLORS[color] ? color : '', hat: ok('hat', hat), face: ok('face', face), body: ok('body', body), aura: ok('aura', aura), pet: ok('pet', pet), trail: ok('trail', trail), ride: ok('ride', ride), pl: Math.max(1, Math.min(10, parseInt(pl) || 1)), bub: bub && DECO.bub && DECO.bub[bub] ? bub : '' }; };
   const now = () => Date.now() + O.off, DAY = 864e5, KST = 9 * 36e5, dayStart = () => Math.floor((now() + KST) / DAY) * DAY - KST;
   const MP = () => World.maps[O.map];
   const TS = () => typeof firebase !== 'undefined' && firebase.database ? firebase.database.ServerValue.TIMESTAMP : Date.now();
@@ -3657,7 +3761,7 @@ const Office = (() => {
     const out = []; let cx = sx, cy = sy, k = 0; while (k < pts.length) { let best = k; for (let j = pts.length - 1; j > k; j--) if (los(m, cx, cy, pts[j][0], pts[j][1])) { best = j; break; } out.push(pts[best]); [cx, cy] = pts[best]; k = best + 1; } return out; }
   /* ---- me ---- */
   function initMe() { const m = World.maps.yard; const [x, y] = free(m, m.spawn[0] + rand(-40, 40), m.spawn[1] + rand(-10, 20)); O.map = 'yard'; O.me = { x, y, tx: x, ty: y, walk: 0, dir: 1, msg: '', msgT: 0, em: '', emT: 0, pop: .6, path: [] }; snapCam(); }
-  function payload() { return { n: (Rank.nick || CHARS[curChar()].name).slice(0, 12), ti: typeof myTitleTxt === 'function' ? myTitleTxt() : '', fr: Save.eq.frame || '', c: curChar(), e: encEq(), x: Math.round(O.me.x), y: Math.round(O.me.y), m: O.map, du: O.du || '' }; }
+  function payload() { return { n: (Rank.nick || CHARS[curChar()].name).slice(0, 12), ti: typeof myTitleTxt === 'function' ? myTitleTxt() : '', fr: Save.eq.frame || '', c: (typeof morphCh === 'function' && morphCh()) || curChar(), co: Save.coins > 0 ? 1 : 0, e: encEq(), x: Math.round(O.me.x), y: Math.round(O.me.y), m: O.map, du: O.du || '' }; }
   function push(extra) { if (!O.ref) return; try { O.ref.update(Object.assign(payload(), extra || {})); } catch (e) {} }
   function countHere() { let n = 1; for (const id in O.others) if (O.others[id].m === O.map) n++; O.here = n; O.online = 1 + Object.keys(O.others).length; }
   async function connect(cfg, uid) {
@@ -3671,10 +3775,10 @@ const Office = (() => {
       const STALE = 180000, snow = () => Date.now() + (O.off || 0);
       const upd = s => { const id = s.key; if (id === uid) return; const d = s.val() || {}; if (d.t && snow() - d.t > STALE) { if (O.others[id]) { delete O.others[id]; countHere(); } return; } let p = O.others[id]; const mp = World.maps[d.m] ? d.m : 'yard';
         if (!p) { if (O.ready) log({ sys: `${String(d.n || '친구').slice(0, 12)}님이 시청에 들어왔어요 👋` }); p = O.others[id] = { x: +d.x || 700, y: +d.y || 760, walk: 0, dir: 1, msg: '', msgT: 0, em: '', emT: 0, pop: .6, m: mp }; }
-        p.id = id; p.t = +d.t || 0; p.ti = typeof d.ti === 'string' ? d.ti.slice(0, 16) : ''; p.fr = typeof d.fr === 'string' ? d.fr.slice(0, 12) : ''; p.du = typeof d.du === 'string' ? d.du.slice(0, 40) : ''; p.n = String(d.n || '친구').slice(0, 12); p.c = CHARS[d.c] ? d.c : 'kasan'; p.eq = decEq(d.e); const M2 = World.maps[mp]; [p.tx, p.ty] = [clamp(+d.x || p.x, 0, M2.w), clamp(+d.y || p.y, 0, M2.h)];
+        p.id = id; p.t = +d.t || 0; p.ti = typeof d.ti === 'string' ? d.ti.slice(0, 16) : ''; p.fr = typeof d.fr === 'string' ? d.fr.slice(0, 12) : ''; p.du = typeof d.du === 'string' ? d.du.slice(0, 40) : ''; p.n = String(d.n || '친구').slice(0, 12); p.c = CHARS[d.c] ? d.c : 'kasan'; p.co = d.co === 0 ? 0 : 1; p.eq = decEq(d.e); const M2 = World.maps[mp]; [p.tx, p.ty] = [clamp(+d.x || p.x, 0, M2.w), clamp(+d.y || p.y, 0, M2.h)];
         if (p.m !== mp) { p.m = mp; p.x = p.tx; p.y = p.ty; p.pop = .6; }
         if (d.m2 && d.mt && d.mt !== p.mt) { p.mt = d.mt; }
-        if (d.att && d.att !== p.att) { const fresh = !p.att0 || now() - d.att < 3000; p.att = d.att; if (fresh && p.att0 && p.m === O.map) { p.swing = { kind: WPN[d.at] ? d.at : 'hammer', t: 0 }; const tg = d.tg, kind = p.swing.kind; setTimeout(() => { if (tg === uid) boing(O.me, p, kind, true); else if (O.others[tg]) boing(O.others[tg], p, kind, false); }, 140); } }
+        if (d.att && d.att !== p.att) { const fresh = !p.att0 || now() - d.att < 3000; p.att = d.att; if (fresh && p.att0 && p.m === O.map) { p.swing = { kind: WPN[d.at] ? d.at : 'hammer', t: 0 }; const tg = d.tg, kind = p.swing.kind; setTimeout(() => { if (tg === uid) { boing(O.me, p, kind, true); if (Save.coins > 0) { Save.coins--; persist(); try { setCoins(); } catch (e) {} O.me.loseT = 1; } } else if (O.others[tg]) boing(O.others[tg], p, kind, false); }, 140); } }
         p.att0 = 1;
         if (d.em && d.et && d.et !== p.et) { p.et = d.et; if (now() - d.et < 4000) { p.em = String(d.em).slice(0, 4); p.emT = 2.5; } }
         countHere(); };
@@ -3719,7 +3823,7 @@ const Office = (() => {
     let bnpc = null; for (const n of MP().npcs) { if (!n.ouch) continue; const dx = n.x - me.x, dy = n.y - me.y, d = Math.hypot(dx, dy * 1.4); if (d < 92 && (Math.sign(dx) === me.dir || Math.abs(dx) < 25) && d < bd) { bd = d; bnpc = n; best = null; } }
     wSnd(kind, true);
     if (bnpc) setTimeout(() => { npcHit(bnpc, kind); if (O.onNpcHit && O.onNpcHit()) { me.coinT = 1; Snd.tone(1568, .06, 'square', .05, null, .08); } }, 140);
-    if (best) setTimeout(() => { const p = O.others[best]; if (p) { boing(p, me, kind, false); me.coinT = 1; if (O.onCoin) O.onCoin(1); Snd.tone(1568, .06, 'square', .05, null, .08); } }, 140);
+    if (best) setTimeout(() => { const p = O.others[best]; if (p) { boing(p, me, kind, false); if (p.co !== 0) { me.coinT = 1; me.coinTx = '+1 🪙 뺏음!'; if (O.onCoin) O.onCoin(1); Snd.tone(1568, .06, 'square', .05, null, .08); } else { me.coinT = 1; me.coinTx = '빈털터리 😅'; } } }, 140);
     push({ at: kind, att: TS(), tg: best || '' }); }
   function npcHit(n, kind) { addBruise(n, kind); n.hitT = 1.4; n.hitTxt = pick(n.ouch.filter(x => x !== n.hitTxt)); n.hfxR = Math.random();
     wSnd(kind); }
@@ -3838,11 +3942,13 @@ const Office = (() => {
       World.plate(g, s.x, s.y - 78, `${World.GICON[gd.id] || ''} ${gd.short}${md ? ' ' + md : ''}`, gd.color, near ? 17 : 15); }
     if (near) { const y = s.y - (s.kind === 'game' ? 108 : 40), msg = O.touch ? '눌러서 ' + (s.kind === 'elev' ? '층 이동' : s.kind === 'rank' ? '랭킹 보기' : s.kind === 'tf' ? '도체전 안내판' : '열기') : 'Space · 클릭  ' + (s.kind === 'elev' ? '층 이동' : s.kind === 'rank' ? '랭킹 보기' : s.kind === 'tf' ? '도체전 안내판' : '열기');
       g.font = `600 13px ${FONT}`; const w = g.measureText(msg).width + 20; g.fillStyle = '#3b6cf6'; rr(g, s.x - w / 2, y - 12, w, 24, 6); g.fill(); World.T2(g, msg, s.x, y, 13, '#fff', 'center', '600 '); } }
-  function bubble(g, x, y, txt) { g.font = `15px ${FONT}`; const lines = []; let cur = ''; for (const ch of txt) { if (g.measureText(cur + ch).width > 170) { lines.push(cur); cur = ch; } else cur += ch; } if (cur) lines.push(cur); const L = lines.slice(0, 3);
+  function bubble(g, x, y, txt, sk, t) { g.font = `15px ${FONT}`; const lines = []; let cur = ''; for (const ch of txt) { if (g.measureText(cur + ch).width > 170) { lines.push(cur); cur = ch; } else cur += ch; } if (cur) lines.push(cur); const L = lines.slice(0, 3);
     const w = Math.max(...L.map(l => g.measureText(l).width)) + 20, h = L.length * 19 + 11, bx = clamp(x - w / 2, O.cam.x + 6, O.cam.x + VW - w - 6), by = y - h - 10;
+    const SK = sk && typeof BUB !== 'undefined' && BUB[sk]; let tc = '#1d2a5c';
+    if (SK) tc = SK.draw(g, bx, by, w, h, x, t || 0) || tc; else {
     g.save(); g.shadowColor = 'rgba(0,40,90,.22)'; g.shadowBlur = 6; g.shadowOffsetY = 2; g.fillStyle = '#fff'; rr(g, bx, by, w, h, 9); g.fill(); g.restore(); g.strokeStyle = 'rgba(42,34,51,.35)'; g.lineWidth = 1.5; rr(g, bx, by, w, h, 9); g.stroke();
-    g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x - 7, by + h - 1); g.lineTo(x, by + h + 9); g.lineTo(x + 7, by + h - 1); g.fill();
-    L.forEach((l, i) => txt2(g, l, bx + w / 2, by + 15 + i * 19, 15, '#1d2a5c')); }
+    g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x - 7, by + h - 1); g.lineTo(x, by + h + 9); g.lineTo(x + 7, by + h - 1); g.fill(); }
+    L.forEach((l, i) => txt2(g, l, bx + w / 2, by + 15 + i * 19, 15, tc)); }
   function txt2(g, s, x, y, size, col) { g.font = `${size}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(s, x, y); }
   function person(g, p, isMe, t) { const ch = p.c || curChar(), col = isMe ? undefined : (p.eq || {}).color || '', wkS = typeof walkSpr === 'function' && WK[ch] ? walkSpr(ch, walkFrame(p, !!p.walk), col) : null, S = wkS || sprite('plain', ch, col); if (!S) return;
     const H = wkS ? WK_H(ch) : 70, W = H * S.w / S.h, bob = p.walk ? Math.abs(Math.sin(p.walk)) * 5 : Math.sin(t * 2 + p.x) * 1.5, sc = p.pop > 0 ? 1 + Math.sin((1 - p.pop / .6) * Math.PI) * .2 : 1;
@@ -3873,8 +3979,9 @@ const Office = (() => {
         g.fillStyle = '#ff4d4d'; rr(g, -18, -62, 36, 20, 8); g.fill(); g.stroke(); g.fillStyle = '#ffe14d'; rr(g, -18, -62, 8, 20, 4); g.fill(); rr(g, 10, -62, 8, 20, 4); g.fill(); }
       else { const ext = k < .4 ? k / .4 : 1 - (k - .4) / .6; g.fillStyle = '#000'; g.font = `30px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🥊', 18 + ext * 38, 4); }
       g.restore(); if (k > .28 && k < .5) { g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 3; for (let i = 0; i < 5; i++) { const an = i * 1.256 + k * 4, cx2 = p.x + d * 62, cy2 = p.y - H * .45; g.beginPath(); g.moveTo(cx2 + Math.cos(an) * 8, cy2 + Math.sin(an) * 8); g.lineTo(cx2 + Math.cos(an) * 18, cy2 + Math.sin(an) * 18); g.stroke(); } } }
-    if (p.coinT > 0) { p.coinT = Math.max(0, p.coinT - 1 / 60); const k = 1 - p.coinT; g.globalAlpha = Math.min(1, p.coinT * 2.5); World.T2(g, '+1 🪙', p.x + 26, p.y - H - 10 - k * 26, 16, '#f2c94c', 'center', '700 '); g.globalAlpha = 1; }
-    if (p.msgT > 0) { g.globalAlpha = Math.min(1, p.msgT * 2); bubble(g, p.x, p.y - H, p.msg); g.globalAlpha = 1; } }
+    if (p.coinT > 0) { p.coinT = Math.max(0, p.coinT - 1 / 60); const k = 1 - p.coinT; g.globalAlpha = Math.min(1, p.coinT * 2.5); World.T2(g, p.coinTx || '+1 🪙', p.x + 26, p.y - H - 10 - k * 26, 16, p.coinTx === '빈털터리 😅' ? '#8a95b5' : '#f2c94c', 'center', '700 '); g.globalAlpha = 1; }
+    if (p.loseT > 0) { p.loseT = Math.max(0, p.loseT - 1 / 60); const k = 1 - p.loseT; g.globalAlpha = Math.min(1, p.loseT * 2.5); World.T2(g, '-1 🪙 털림!', p.x - 26, p.y - H - 10 - k * 26, 16, '#e5484d', 'center', '700 '); g.globalAlpha = 1; }
+    if (p.msgT > 0) { g.globalAlpha = Math.min(1, p.msgT * 2); bubble(g, p.x, p.y - H, p.msg, isMe ? Save.eq.bub : (p.eq || {}).bub, t); g.globalAlpha = 1; } }
   function pxSign(g, x, y, text, col, size = 14) { size = Math.min(size, 15); g.font = `600 ${size}px ${FONT}`; const w = Math.round(g.measureText(text).width + 18), h = size + 10, x0 = Math.round(x - w / 2), y0 = Math.round(y - h / 2);
     g.fillStyle = 'rgba(27,32,48,.9)'; g.fillRect(x0, y0, w, h); g.fillStyle = col; g.fillRect(x0, y0 + h - 2, w, 2); World.T2(g, text, x, y, size, '#f2f4f8', 'center', '600 '); }
   function drawNpc(g, n, t, near) { const ht = n.hitT > 0 ? (n.hitT = Math.max(0, n.hitT - 1 / 60)) : 0, hk = ht > 0 ? 1 - ht / 1.4 : 1, lk = ht > 0 && n.hfx === 'snack' ? Object.assign({}, n.look, { snack: false }) : n.look;
@@ -5937,8 +6044,8 @@ Office.log({ sys: '🆕 새 종목! 🪢 줄다리기 영차영차 · 🌈 구�
   const L = { slot: -1, mode: 'wander', x: 0, y: 0, runT: 0, restT: 0, say: '', sayT: 0, tieT: 0, gone: -1, dir: 1, ang: 0, walk: false, hide: false };
   const sayIt = arr => { L.say = arr[Math.floor(Math.random() * arr.length)]; L.sayT = 1.6; };
   function onCatch() { const O = Office.O, m = World.maps[O.map]; for (const dx of [48, -48, 0]) { const nx = O.me.x + dx, ny = O.me.y + (dx ? 0 : -40); if (!blk(m, nx, ny)) { L.x = nx; L.y = ny; break; } } L.mode = 'tied'; L.tieT = 3; sayIt(HS.caught); Snd.good && Snd.good(); const today = kday(), first = Save.hsDay !== today;
-    if (first) { Save.hsDay = today; Save.coins += 1000; persist(); try { setCoins(); } catch (e) {} toast('🪢 박한솔 주무관을 잡았다! 🪙 +1000'); try { Office.brag(`🎉 ${(Rank.nick || '누군가').slice(0, 10)}님이 박한솔 주무관을 잡았어요!`); } catch (e) {} }
-    else toast('🪢 또 잡았다! (오늘 코인은 이미 받았어요)'); }
+    if (first) { Save.hsDay = today; Save.coins += 1000; persist(); try { setCoins(); } catch (e) {} sxToast('🪢 박한솔 주무관을 잡았다! 🪙 +1000'); try { Office.brag(`🎉 ${(Rank.nick || '누군가').slice(0, 10)}님이 박한솔 주무관을 잡았어요!`); } catch (e) {} }
+    else sxToast('🪢 또 잡았다! (오늘 코인은 이미 받았어요)'); }
   { const up = Office.update; Office.update = function (dt) { up.apply(this, arguments); try {
       const O = Office.O, now = Office.now(), W = where(now); if (W.slot !== L.slot) { L.slot = W.slot; L.mode = 'wander'; L.gone = -1; }
       if (L.gone === L.slot || O.map !== W.map) { if (L.mode !== 'wander' && O.map !== W.map) L.mode = 'wander'; return; }
@@ -5969,6 +6076,137 @@ Office.log({ sys: '🆕 새 종목! 🪢 줄다리기 영차영차 · 🌈 구�
     } catch (e) {} }); }
   window.__S49 = { where, L, plan };
 }
+
+/* ===================== x50: 대규모 업데이트 (종목 정리 · 칭호 · 탈것 · 변신 · 말풍선 · 관리자 통계) ===================== */
+
+/* ---------- 🏁 은퇴 종목: 역도 · 볼링 · 보디빌딩 ----------
+   목록·지도에서는 빼고, 12월까지 '전체 랭킹' 점수에는 그대로 남김 (1월 1일 월간 랭킹부터 빠짐) */
+const RETIRED_IDS = ['lifting', 'bowling', 'bodybuild'], RETIRED = GAMES.filter(gd => RETIRED_IDS.includes(gd.id));
+for (const gd of RETIRED) GAMES.splice(GAMES.indexOf(gd), 1);
+for (const k in World.maps) { const m = World.maps[k]; if (m.spots) m.spots = m.spots.filter(s => !RETIRED_IDS.includes(s.gid));
+  for (const n of m.npcs || []) if (RETIRED_IDS.includes(n.gid)) {
+    if (n.gid === 'bodybuild') { n.gid = 'cards'; n.name = '카드 짝 맞추기 주무관'; n.say = '🃏 처음 2초 동안 잘 외워 두세요! 기억력 대결~'; }
+    else if (n.gid === 'lifting') { n.gid = 'ox'; n.name = 'OX 퀴즈 사회자'; n.say = '🧠 ⭕일까 ❌일까? 틀리면 바닥이 와르르~!'; }
+    else { delete n.gid; n.say = '볼링 레인은 치웠어요… 이제 일만 합니다 😅'; } } }
+{ const allRet = () => (typeof kmonth === 'function' ? kmonth() < '2027-01' : true);
+  medalPts = function () { let pts = 0; const gm = [0, 0, 0]; for (const gd of allRet() ? GAMES.concat(RETIRED) : GAMES) { const m = medalOf(gd, bestOf(gd.id)); if (m) { pts += m; gm[3 - m]++; } } return { pts, gm }; };
+  const sm = Rank.summary; Rank.summary = function () { const o = sm.call(this); if (allRet()) for (const gd of RETIRED) if (bestOf(gd.id) > 0) o.b[gd.id] = bestOf(gd.id); return o; }; }
+
+/* ---------- 💰 부자 칭호 단계 ---------- */
+{ const i = ACH.findIndex(a => a.id === 'rich'); ACH.splice(i + 1, 0,
+    { id: 'rich2', ic: '💎', ti: '오산 갑부', d: '코인 30,000개 모으기', v: () => Save.coins, n: 30000 },
+    { id: 'rich3', ic: '🏦', ti: '오산 재벌', d: '코인 100,000개 모으기', v: () => Save.coins, n: 100000 },
+    { id: 'rich4', ic: '👑', ti: '오산 회장님', d: '코인 300,000개 모으기', v: () => Save.coins, n: 300000 }); }
+
+/* ---------- 🛸 새 탈것 ---------- */
+Object.assign(DECO.ride, { ufo: ['UFO (+85%)', '🛸', 10000, 'l'], unicorn: ['무지개 유니콘 (+90%)', '🦄', 20000, 'l'], dragon: ['황금 용 (+100%)', '🐉', 50000, 'l'] });
+Object.assign(RIDE, { ufo: { spd: .85, lift: .3 }, unicorn: { spd: .9, lift: .2 }, dragon: { spd: 1, lift: .34 } });
+{ const dr0 = drawRide; drawRide = function (g, key, x, by, s, t, dir, layer, moving) { if (key !== 'ufo' && key !== 'unicorn' && key !== 'dragon') return dr0.apply(this, arguments);
+    const u = s / 100; g.save(); g.translate(x, by); g.scale(dir, 1);
+    if (key === 'ufo') { const bob = Math.sin(t * 3) * 3 * u;
+      if (layer === 'back') { g.fillStyle = 'rgba(160,255,230,.22)'; g.beginPath(); g.moveTo(-18 * u, -8 * u + bob); g.lineTo(18 * u, -8 * u + bob); g.lineTo(30 * u, 18 * u); g.lineTo(-30 * u, 18 * u); g.closePath(); g.fill();
+        g.fillStyle = 'rgba(190,230,255,.55)'; g.beginPath(); g.ellipse(0, -30 * u + bob, 20 * u, 18 * u, 0, Math.PI, 0); g.fill(); }
+      else { const gr = g.createLinearGradient(0, -26 * u, 0, -6 * u); gr.addColorStop(0, '#e8edf5'); gr.addColorStop(1, '#8a94a6'); g.fillStyle = gr; g.beginPath(); g.ellipse(0, -16 * u + bob, 46 * u, 11 * u, 0, 0, 7); g.fill();
+        g.strokeStyle = '#5a6478'; g.lineWidth = 1.5 * u; g.stroke(); for (let i = 0; i < 6; i++) { const a = t * 4 + i * 1.047, lx = Math.cos(a) * 36 * u; if (Math.sin(a) < 0) continue; g.fillStyle = ['#ff5a8a', '#ffd23f', '#5ce0b0'][i % 3]; g.beginPath(); g.arc(lx, -14 * u + bob, 3.6 * u, 0, 7); g.fill(); } } }
+    else if (key === 'unicorn') { const gal = moving ? Math.sin(t * 14) : 0, up = -Math.abs(gal) * 3 * u;
+      if (layer === 'back') { if (moving) for (let i = 0; i < 6; i++) { g.strokeStyle = ['#ff6b6b', '#ffb347', '#ffe066', '#6ee7a0', '#6cc4ff', '#b48cff'][i]; g.lineWidth = 3 * u; g.beginPath(); g.moveTo(-36 * u, -26 * u + i * 3 * u + up); g.quadraticCurveTo(-60 * u, -30 * u + i * 3 * u + Math.sin(t * 8 + i) * 4 * u, -84 * u, -22 * u + i * 3 * u); g.stroke(); }
+        g.fillStyle = '#f7f3ff'; for (const [lx, ph] of [[-22, 0], [-12, 1.6], [12, 3.1], [22, 4.7]]) { const sw2 = moving ? Math.sin(t * 14 + ph) * 5 * u : 0; rr(g, lx * u + sw2 - 3 * u, -20 * u + up, 6 * u, 20 * u, 2 * u); g.fill(); }
+        g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(0, -28 * u + up, 34 * u, 14 * u, 0, 0, 7); g.fill(); g.strokeStyle = '#d8cfee'; g.lineWidth = 1.5 * u; g.stroke();
+        g.save(); g.translate(30 * u, -40 * u + up); g.rotate(-.5); g.fillStyle = '#fff'; rr(g, 0, -7 * u, 20 * u, 14 * u, 6 * u); g.fill(); g.restore(); g.beginPath(); g.ellipse(46 * u, -54 * u + up, 11 * u, 8 * u, .2, 0, 7); g.fill(); g.stroke();
+        g.fillStyle = '#ffd23f'; g.beginPath(); g.moveTo(48 * u, -62 * u + up); g.lineTo(54 * u, -80 * u + up); g.lineTo(53 * u, -60 * u + up); g.fill();
+        for (let i = 0; i < 4; i++) { g.fillStyle = ['#ff8ab4', '#b48cff', '#6cc4ff', '#ffb347'][i]; g.beginPath(); g.ellipse(34 * u - i * 6 * u, -52 * u + i * 3 * u + up, 6 * u, 4 * u, -.6, 0, 7); g.fill(); }
+        g.fillStyle = '#2a2233'; g.beginPath(); g.arc(50 * u, -56 * u + up, 1.6 * u, 0, 7); g.fill(); } }
+    else { const wv = t * 6, up = Math.sin(t * 3) * 3 * u;
+      if (layer === 'back') { g.lineCap = 'round'; for (let i = 14; i >= 0; i--) { const px = -70 * u + i * 9 * u, py = -22 * u + Math.sin(wv - i * .5) * 7 * u + up, r = (6 + Math.sin(i / 14 * Math.PI) * 7) * u; const gr = g.createRadialGradient(px - r * .3, py - r * .3, 1, px, py, r); gr.addColorStop(0, '#fff3a6'); gr.addColorStop(1, '#e0a412'); g.fillStyle = gr; g.beginPath(); g.arc(px, py, r, 0, 7); g.fill(); if (i % 3 === 0) { g.fillStyle = '#ff7a3d'; g.beginPath(); g.moveTo(px - 3 * u, py - r); g.lineTo(px, py - r - 7 * u); g.lineTo(px + 3 * u, py - r); g.fill(); } }
+        const hx = 66 * u, hy = -30 * u + Math.sin(wv) * 6 * u + up; g.fillStyle = '#f2c230'; g.beginPath(); g.ellipse(hx, hy, 15 * u, 11 * u, 0, 0, 7); g.fill(); g.fillStyle = '#ffe58a'; g.beginPath(); g.ellipse(hx + 10 * u, hy + 3 * u, 8 * u, 6 * u, 0, 0, 7); g.fill();
+        g.strokeStyle = '#c98a10'; g.lineWidth = 2.5 * u; g.beginPath(); g.moveTo(hx - 4 * u, hy - 9 * u); g.lineTo(hx - 12 * u, hy - 22 * u); g.moveTo(hx + 3 * u, hy - 10 * u); g.lineTo(hx, hy - 24 * u); g.stroke();
+        g.fillStyle = '#2a2233'; g.beginPath(); g.arc(hx + 4 * u, hy - 3 * u, 2 * u, 0, 7); g.fill(); if (Math.sin(t * 2) > .6) { g.fillStyle = 'rgba(255,140,40,.8)'; g.beginPath(); g.moveTo(hx + 18 * u, hy + 2 * u); g.lineTo(hx + 34 * u, hy - 4 * u); g.lineTo(hx + 30 * u, hy + 4 * u); g.lineTo(hx + 36 * u, hy + 8 * u); g.closePath(); g.fill(); }
+        if (Math.random() < .3) { g.fillStyle = 'rgba(255,230,120,.9)'; g.beginPath(); g.arc(-60 * u + Math.random() * 120 * u, -40 * u + Math.random() * 40 * u, 2 * u, 0, 7); g.fill(); } } }
+    g.restore(); }; }
+
+/* ---------- 💬 말풍선 스킨 ---------- */
+const BUB = (() => { const tail = (g, x, by, h, fill, stroke) => { g.fillStyle = fill; g.beginPath(); g.moveTo(x - 7, by + h - 1); g.lineTo(x, by + h + 9); g.lineTo(x + 7, by + h - 1); g.fill(); if (stroke) { g.strokeStyle = stroke; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x - 7, by + h); g.lineTo(x, by + h + 9); g.lineTo(x + 7, by + h); g.stroke(); } };
+  const box = (fill, stroke, tc, r = 9, lw = 2, extra) => (g, bx, by, w, h, x, t) => { g.save(); g.fillStyle = typeof fill === 'function' ? fill(g, bx, by, w, h, t) : fill; rr(g, bx, by, w, h, r); g.fill(); if (stroke) { g.strokeStyle = typeof stroke === 'function' ? stroke(g, bx, by, w, h, t) : stroke; g.lineWidth = lw; rr(g, bx, by, w, h, r); g.stroke(); } tail(g, x, by, h, typeof fill === 'function' ? '#fff' : fill); if (extra) extra(g, bx, by, w, h, x, t); g.restore(); return tc; };
+  const corner = (ic, n = 2) => (g, bx, by, w, h, x, t) => { g.font = '14px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ic, bx + 2, by + 2 + Math.sin(t * 3) * 1.5); if (n > 1) g.fillText(ic, bx + w - 2, by + h - 2 + Math.cos(t * 3) * 1.5); };
+  const glow = (col, bg, tc) => (g, bx, by, w, h, x, t) => { g.save(); g.shadowColor = col; g.shadowBlur = 12 + Math.sin(t * 5) * 5; g.fillStyle = bg; rr(g, bx, by, w, h, 12); g.fill(); g.strokeStyle = col; g.lineWidth = 2.5; rr(g, bx, by, w, h, 12); g.stroke(); g.restore(); tail(g, x, by, h, bg); g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.moveTo(x - 7, by + h); g.lineTo(x, by + h + 9); g.lineTo(x + 7, by + h); g.stroke(); return tc; };
+  return {
+    heart: { draw: box('#ffe3ef', '#ff7aa8', '#a0285a', 14, 2, corner('💗')) },
+    cloud: { draw: (g, bx, by, w, h, x, t) => { g.save(); g.fillStyle = '#ffffff'; g.strokeStyle = '#b9d8ff'; g.lineWidth = 2; g.beginPath(); const n = Math.max(3, Math.round(w / 26)); for (let i = 0; i <= n; i++) { const cx = bx + (w / n) * i; g.moveTo(cx + 12, by + 2); g.arc(cx, by + 2, 12, 0, 7); g.moveTo(cx + 12, by + h - 2); g.arc(cx, by + h - 2, 12, 0, 7); } g.rect(bx - 4, by, w + 8, h); g.fill(); rr(g, bx - 4, by - 6, w + 8, h + 12, 16); g.stroke(); g.restore(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x - 4, by + h + 12, 5, 0, 7); g.arc(x + 2, by + h + 22, 3, 0, 7); g.fill(); return '#2a4a7a'; } },
+    neon: { draw: glow('#ff2fd0', '#2a0b2e', '#ffd6f6') },
+    neonb: { draw: glow('#16f0ff', '#061f2e', '#c8fbff') },
+    neong: { draw: glow('#39ff14', '#0b2410', '#d6ffcc') },
+    gold: { draw: box((g, bx, by, w, h) => { const gr = g.createLinearGradient(bx, by, bx, by + h); gr.addColorStop(0, '#fff3b0'); gr.addColorStop(1, '#f2c230'); return gr; }, '#b8860b', '#5a3a00', 10, 2.5, corner('👑', 1)) },
+    candy: { draw: box('#fff', (g, bx, by, w, h, t) => { const p = g.createPattern((() => { const c = document.createElement('canvas'); c.width = c.height = 12; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 12, 12); x.fillStyle = '#ff5a8a'; x.beginPath(); x.moveTo(0, 0); x.lineTo(6, 0); x.lineTo(12, 6); x.lineTo(12, 12); x.closePath(); x.fill(); return c; })(), 'repeat'); return p; }, '#a0285a', 12, 5, corner('🍬')) },
+    night: { draw: box('#1b2350', '#6a78d8', '#eef0ff', 12, 2, (g, bx, by, w, h, x, t) => { g.fillStyle = '#ffe680'; for (let i = 0; i < 6; i++) { const sx = bx + ((i * 37) % w), sy = by + ((i * 23) % h); g.globalAlpha = .5 + .5 * Math.sin(t * 4 + i); g.fillRect(sx, sy, 2, 2); } g.globalAlpha = 1; corner('🌙', 1)(g, bx, by, w, h, x, t); }) },
+    sakura: { draw: box('#fff0f5', '#f4a6c0', '#8a3a5a', 14, 2, corner('🌸')) },
+    xmas: { draw: box('#fff', (g) => '#2e9b4f', '#b81d2a', 10, 4, (g, bx, by, w, h, x, t) => { g.strokeStyle = '#e53935'; g.setLineDash([6, 6]); g.lineDashOffset = t * 10; g.lineWidth = 4; rr(g, bx, by, w, h, 10); g.stroke(); g.setLineDash([]); corner('🎄', 1)(g, bx, by, w, h, x, t); }) },
+    mint: { draw: box('#e3fbf2', '#3cc8a0', '#0f5a48', 16, 2, corner('🌿', 1)) },
+    comic: { draw: (g, bx, by, w, h, x, t) => { g.save(); g.fillStyle = '#ffe94a'; g.strokeStyle = '#1d1d1d'; g.lineWidth = 2.5; g.beginPath(); const cx = bx + w / 2, cy = by + h / 2, n = 18; for (let i = 0; i <= n; i++) { const a = i / n * Math.PI * 2, r = i % 2 ? 1 : 1.16; g.lineTo(cx + Math.cos(a) * (w / 2 + 8) * r, cy + Math.sin(a) * (h / 2 + 8) * r); } g.closePath(); g.fill(); g.stroke(); g.restore(); return '#1d1d1d'; } },
+    pixel: { draw: (g, bx, by, w, h, x) => { g.save(); g.fillStyle = '#fff'; g.fillRect(bx, by, w, h); g.fillStyle = '#2a2233'; g.fillRect(bx - 3, by, 3, h); g.fillRect(bx + w, by, 3, h); g.fillRect(bx, by - 3, w, 3); g.fillRect(bx, by + h, w, 3); g.fillRect(x - 3, by + h + 3, 6, 4); g.fillRect(x - 1, by + h + 7, 3, 3); g.restore(); return '#2a2233'; } },
+    paper: { draw: box('#f6e7c1', '#a87b3c', '#4a3216', 4, 2, corner('📜', 1)) },
+    rainbow: { draw: box('#fff', (g, bx, by, w) => { const gr = g.createLinearGradient(bx, 0, bx + w, 0); ['#ff6b6b', '#ffb347', '#ffe066', '#6ee7a0', '#6cc4ff', '#b48cff'].forEach((c, i) => gr.addColorStop(i / 5, c)); return gr; }, '#4a3a7a', 12, 4, corner('🌈', 1)) },
+    choco: { draw: box('#6b3f24', '#3d2414', '#ffe9d2', 8, 3, corner('🍫', 1)) },
+    ghost: { draw: (g, bx, by, w, h, x, t) => { g.save(); g.globalAlpha *= .7 + .2 * Math.sin(t * 3); g.fillStyle = '#eef2ff'; rr(g, bx, by, w, h, 14); g.fill(); g.fillStyle = '#eef2ff'; for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(bx + 10 + i * (w - 20) / 3, by + h, 7, 0, Math.PI); g.fill(); } g.restore(); g.font = '14px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('👻', bx + w - 4, by - 2 + Math.sin(t * 4) * 2); return '#4a4f7a'; } },
+    fire: { draw: glow('#ff7a00', '#3a1204', '#ffe2b0') },
+    sea: { draw: box('#dff4ff', '#3a9ad9', '#0c3a5a', 14, 2, (g, bx, by, w, h, x, t) => { g.strokeStyle = 'rgba(58,154,217,.5)'; g.lineWidth = 2; g.beginPath(); for (let i = 0; i <= w; i += 4) g.lineTo(bx + i, by + h - 4 + Math.sin(t * 4 + i * .2) * 2); g.stroke(); corner('🐳', 1)(g, bx, by, w, h, x, t); }) },
+    kakao: { draw: box('#ffe812', '#e0c800', '#3a1d1d', 14, 1.5) },
+  }; })();
+DECO.bub = { '': ['기본 말풍선', '💬', 0, 'c'], heart: ['하트 말풍선', '💗', 400, 'c'], cloud: ['뭉게구름 말풍선', '☁️', 500, 'c'], mint: ['민트 말풍선', '🌿', 400, 'c'], kakao: ['노랑 톡 말풍선', '💛', 400, 'c'],
+  sakura: ['벚꽃 말풍선', '🌸', 600, 'r'], paper: ['양피지 말풍선', '📜', 600, 'r'], pixel: ['픽셀 말풍선', '👾', 700, 'r'], choco: ['초코 말풍선', '🍫', 700, 'r'], sea: ['바다 말풍선', '🐳', 800, 'r'], comic: ['만화 펑! 말풍선', '💥', 900, 'r'],
+  candy: ['캔디 말풍선', '🍬', 1200, 'e'], night: ['밤하늘 말풍선', '🌙', 1200, 'e'], xmas: ['크리스마스 말풍선', '🎄', 1200, 'e'], ghost: ['유령 말풍선', '👻', 1500, 'e'], rainbow: ['무지개 말풍선', '🌈', 1800, 'e'],
+  neon: ['네온 핑크 말풍선', '💖', 2500, 'l'], neonb: ['네온 블루 말풍선', '💙', 2500, 'l'], neong: ['네온 그린 말풍선', '💚', 2500, 'l'], fire: ['불꽃 말풍선', '🔥', 3000, 'l'], gold: ['황금 말풍선', '👑', 5000, 'l'] };
+Save.own.bub = Save.own.bub || ['']; Save.eq.bub = Save.eq.bub || '';
+TABS.splice(TABS.findIndex(t => t[0] === 'ride') + 1, 0, ['bub', '💬 말풍선'], ['morph', '🪄 변신']);
+{ const dp0 = drawPrevNow; drawPrevNow = function () { dp0.apply(this, arguments); if (shopTab === 'bub') try { bubPreview(); } catch (e) {} }; }
+{ const rs0 = renderShop; renderShop = function () { if (shopTab === 'bub') { rs0.apply(this, arguments); try { bubPreview(); } catch (e) {} return; } if (shopTab === 'morph') { rs0.apply(this, arguments); return renderMorph(); } return rs0.apply(this, arguments); }; }
+DECO.morph = {}; Save.own.morph = [];
+function bubPreview() { const k = shopSel && shopSel[0] === 'bub' ? shopSel[1] : Save.eq.bub, cv = $('prevC') || document.querySelector('#shopPrev canvas'); if (!cv) return; const g = cv.getContext('2d'); const W = cv.width, H = cv.height;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); const x = W / 2, y = H * .34, txt = '안녕하세요~ 반가워요!'; g.font = '15px sans-serif'; const w = g.measureText(txt).width + 20, h = 30, bx = x - w / 2, by = y - h - 10, sc = W * .86 / (w + 24); g.translate(x, y); g.scale(sc, sc); g.translate(-x, -y);
+  const S = BUB[k]; let tc = '#1d2a5c'; if (S) tc = S.draw(g, bx, by, w, h, x, performance.now() / 1000) || tc; else { g.fillStyle = '#fff'; rr(g, bx, by, w, h, 9); g.fill(); g.strokeStyle = 'rgba(42,34,51,.35)'; g.lineWidth = 1.5; rr(g, bx, by, w, h, 9); g.stroke(); }
+  g.fillStyle = tc; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '15px sans-serif'; g.fillText(txt, x, by + h / 2); g.restore(); }
+
+/* ---------- 🪄 변신 물약 (10분) ---------- */
+const MORPH_PRICE = 300, MORPH_MS = 10 * 60 * 1000;
+Save.morph = Save.morph || null;
+function morphCh() { const m = Save.morph; if (!m) return null; if (Date.now() > m.until || !CHARS[m.ch]) { Save.morph = null; persist(); return null; } return m.ch; }
+function renderMorph() { const gr = document.querySelector('#shopList .sgrid') || $('shopList'); gr.innerHTML = ''; const cur = morphCh();
+  const head = document.createElement('div'); head.className = 'rrow empty'; head.style.gridColumn = '1 / -1'; head.textContent = cur ? `🪄 지금 ${CHARS[cur].name}(으)로 변신 중! 남은 시간 ${Math.ceil((Save.morph.until - Date.now()) / 60000)}분` : `🪄 변신 물약 · 🪙 ${MORPH_PRICE} · 10분 동안 다른 캐릭터로 변신 (안 산 캐릭터도 OK!)`; gr.appendChild(head);
+  for (const k in CHARS) { const b = document.createElement('button'); b.className = 'sit rar-e' + (Save.coins < MORPH_PRICE ? ' poor' : '') + (cur === k ? ' eq' : ''); b.innerHTML = '<span class="rb"></span><span class="ic"></span><span class="nm"></span><span class="pr"></span>';
+    b.querySelector('.ic').textContent = '🪄'; b.querySelector('.nm').textContent = CHARS[k].name + '(으)로 변신'; b.querySelector('.pr').textContent = cur === k ? '변신 중' : `🪙 ${MORPH_PRICE}`;
+    b.onclick = () => { if (cur === k) return; if (Save.coins < MORPH_PRICE) { Snd.bad(); return; } Save.coins -= MORPH_PRICE; Save.morph = { ch: k, until: Date.now() + MORPH_MS }; persist(); try { setCoins(); buyFx(); } catch (e) {} Office.O.me.c = k; try { Office.refreshMe && Office.refreshMe(); } catch (e) {} sxToast ? sxToast(`🪄 펑! ${CHARS[k].name}(으)로 변신! (10분)`) : 0; renderShop(); };
+    gr.appendChild(b); }
+  if (cur) { const b = document.createElement('button'); b.className = 'sit rar-c'; b.innerHTML = '<span class="rb"></span><span class="ic">↩️</span><span class="nm">원래 모습으로</span><span class="pr">무료</span>'; b.onclick = () => { Save.morph = null; persist(); delete Office.O.me.c; renderShop(); }; gr.appendChild(b); }
+  try { $('prevN').textContent = '🪄 변신하면 다른 사람 눈에도 그 캐릭터로 보여요'; } catch (e) {} }
+setInterval(() => { const c = morphCh(); if (c) Office.O.me.c = c; else if (Office.O.me && Office.O.me.c) { delete Office.O.me.c; try { sxToast('🪄 변신이 풀렸어요!'); } catch (e) {} } }, 1000);
+
+/* ---------- 📊 플레이 횟수 기록 (랭킹 문서에 함께 저장 → 관리자 통계) ---------- */
+Save.pc = Save.pc || {}; Save.pd = Save.pd || {};
+{ const fin = finish; finish = function () { try { const id = cur && cur.id; if (id) { Save.pc[id] = (Save.pc[id] || 0) + 1; const d = kday(); Save.pd[d] = Save.pd[d] || {}; Save.pd[d][id] = (Save.pd[d][id] || 0) + 1; const ks = Object.keys(Save.pd).sort(); while (ks.length > 14) delete Save.pd[ks.shift()]; persist(); } } catch (e) {} return fin.apply(this, arguments); }; }
+{ const sm = Rank.summary; Rank.summary = function () { const o = sm.call(this); o.pc = Save.pc; o.pd = Save.pd; return o; }; }
+
+/* ---------- 🔒 관리자 통계 (랭킹 제목 5번 톡 → 비밀번호) ---------- */
+{ const H = 'c6d3e1'; let n = 0, tm = 0; const hash = s => { let h = 5381; for (const ch of s) h = ((h << 5) + h + ch.charCodeAt(0)) >>> 0; return h.toString(16); };
+  const PW = hash('osan1234');
+  document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('#rkTitle'); if (!t) return; n++; clearTimeout(tm); tm = setTimeout(() => n = 0, 1500); if (n < 5) return; n = 0;
+    if (sessionStorage.getItem('osanAdm') === PW) { openStats(); return; }
+    const v = prompt('🔒 관리자 비밀번호'); if (v == null) return; if (hash(v.trim()) === PW) { sessionStorage.setItem('osanAdm', PW); openStats(); } else { try { sxToast('비밀번호가 달라요'); } catch (er) { alert('비밀번호가 달라요'); } } }); }
+function openStats() { const docs = Rank.merged(), wk = typeof kweek === 'function' ? kweek() : '', today = kday(), days = []; for (let i = 6; i >= 0; i--) { const d = new Date(Office.now() + KSTMS - i * 864e5); days.push(d.toISOString().slice(0, 10)); }
+  const rows = GAMES.concat(RETIRED).map(gd => { let hold = 0, week = 0, plays = 0, td = 0; const dd = days.map(() => 0);
+    for (const d of docs) { if (d.b && d.b[gd.id] > 0) hold++; if (d.w === wk && d.wb && d.wb[gd.id] > 0) week++; if (d.pc && d.pc[gd.id]) plays += +d.pc[gd.id] || 0; if (d.pd) days.forEach((k, i) => { const v = d.pd[k] && d.pd[k][gd.id]; if (v) dd[i] += +v || 0; }); }
+    td = dd[6]; return { gd, hold, week, plays, td, dd, ret: RETIRED.includes(gd) }; }).sort((a, b) => b.plays - a.plays || b.hold - a.hold);
+  const ov = document.createElement('div'); ov.className = 'sxov'; ov.style.cssText = 'position:fixed;inset:0;z-index:99;background:rgba(20,24,40,.55);display:flex;align-items:center;justify-content:center;padding:12px';
+  const mx = Math.max(1, ...rows.map(r => Math.max(...r.dd)));
+  const card = document.createElement('div'); card.style.cssText = 'background:#fffaf2;border-radius:18px;max-width:760px;width:100%;max-height:90vh;overflow:auto;padding:16px 18px;font-size:14px;color:#2a2233;box-shadow:0 10px 40px rgba(0,0,0,.3)';
+  card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:18px">📊 종목 인기 통계 (관리자)</b><button class="x" style="font-size:18px;border:0;background:none;cursor:pointer">✕</button></div>
+    <div style="color:#7a7088;font-size:12px;margin-bottom:10px">랭킹에 이름을 올린 ${docs.length}명 기준 · 플레이 횟수는 이번 업데이트 이후부터 쌓여요 · 최근 7일 막대는 ${days[0].slice(5)}~${days[6].slice(5)}</div>
+    <table style="width:100%;border-collapse:collapse"><thead><tr style="text-align:left;border-bottom:2px solid #eadfcf"><th>종목</th><th style="text-align:right">기록 보유자</th><th style="text-align:right">이번 주</th><th style="text-align:right">누적 플레이</th><th style="text-align:right">오늘</th><th style="padding-left:10px">최근 7일</th></tr></thead><tbody></tbody></table>`;
+  const tb = card.querySelector('tbody'); for (const r of rows) { const tr = document.createElement('tr'); tr.style.borderBottom = '1px solid #f0e6d8'; if (r.ret) tr.style.opacity = '.5';
+    const cells = [`${r.gd.short || r.gd.name}${r.ret ? ' (삭제됨)' : ''}`, r.hold + '명', r.week + '명', r.plays + '회', r.td + '회'];
+    cells.forEach((c, i) => { const td = document.createElement('td'); td.textContent = c; td.style.padding = '6px 4px'; if (i) td.style.textAlign = 'right'; tr.appendChild(td); });
+    const td = document.createElement('td'); td.style.cssText = 'padding:6px 4px 6px 10px;white-space:nowrap'; r.dd.forEach((v, i) => { const s = document.createElement('span'); s.title = `${days[i]} · ${v}회`; s.style.cssText = `display:inline-block;width:9px;margin-right:2px;vertical-align:bottom;border-radius:2px;background:${i === 6 ? '#e8803a' : '#f0b98a'};height:${Math.max(2, Math.round(v / mx * 26))}px`; td.appendChild(s); }); tr.appendChild(td); tb.appendChild(tr); }
+  card.querySelector('.x').onclick = () => ov.remove(); ov.onclick = e => { if (e.target === ov) ov.remove(); }; ov.appendChild(card); document.body.appendChild(ov); }
+window.__S50 = { RETIRED, BUB, openStats, morphCh };
+Office.log({ sys: '🆕 대규모 업데이트! 🃏 카드 짝 맞추기 · 🧠 OX 서바이벌 (시청 1층) · 💬 말풍선 스킨 · 🪄 변신 물약 · 🛸🦄🐉 새 탈것 · 💎 부자 칭호 단계 · 👊 때리면 1🪙씩 뺏어요!', medal: 1 });
 
 }
 </script>
