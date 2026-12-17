@@ -3082,29 +3082,29 @@ def({ id: 'cloud', name: '구름 높이뛰기', short: '높이뛰기', img: 'pla
 
 /* ---------- 🃏 카드 짝 맞추기 ---------- */
 const CARD_FACES = ['⚽', '🏸', '🏀', '🏐', '🏓', '🥊', '🏆', '🥇', '🎯', '⛳', '🛷', '🏊', '🚴', '🤸', '🥌', '🏹', '⛸️', '🎿', '🛹', '🏈'];
-def({ id: 'cards', name: '카드 짝 맞추기', short: '짝맞추기', img: 'plain', scene: 'hall', color: '#7a5cff', isNew: true, time: 60,
-  how: ['카드 2장을 톡톡 뒤집어 같은 그림을 찾아요! 판을 시작할 때 2초 동안 전부 보여 주니 잘 외워 두세요', '틀리지 않고 연달아 맞히면 콤보 점수 · 판을 깨면 +5초 · 👀엿보기 짝 = 2초 전부 보기 · ⏰시계 짝 = +5초 · 🔀셔플 카드를 뒤집으면 남은 카드가 섞여요!'],
+def({ id: 'cards', name: '카드 짝 맞추기', short: '짝맞추기', img: 'plain', scene: 'hall', color: '#7a5cff', isNew: true, time: 50,
+  how: ['카드 2장을 톡톡 뒤집어 같은 그림을 찾아요! 판을 시작할 때 2초 동안 전부 보여 주니 잘 외워 두세요', '틀리지 않고 연달아 맞히면 콤보 점수 · 판을 깨면 +3초 · 틀리면 -1초! · 👀엿보기 짝 = 2초 전부 보기 · ⏰시계 짝 = +3초'],
   ctl: '👆 카드 톡 / 방향키로 고르고 Space',
-  ctrl: [{ id: 'A', label: '👆 뒤집기', main: true }], tapA: false, medal: [1300, 900, 500], fmt: s => s + '점',
+  ctrl: [{ id: 'A', label: '👆 뒤집기', main: true }], tapA: false, medal: [1600, 1050, 600], fmt: s => s + '점',
   make(ctx) { const fx = new FX(), K = TK(ctx, fx), LV = [[4, 3], [4, 4], [5, 4], [6, 4], [6, 5]];
     const S = { go: false, pend: [], lv: 0, cards: [], open: [], lock: 0, peek: 0, combo: 0, best: 0, pts: 0, pairs: 0, cur: 0, cols: 4, rows: 3, clearT: 0, miss: 0,
       finish() { o.score = Math.round(S.pts); o.coins = Math.round(S.pts / 20); o.msg = `짝 ${S.pairs}쌍 · ${S.lv + 1}판 · 최고 콤보 ${S.best}`; } };
     const AREA = { x: 30, y: 200, w: 660, h: 690 };
     const layout = () => { const cw = AREA.w / S.cols, ch = AREA.h / S.rows, s = Math.min(cw, ch * .8); return { cw, ch, w: s * .9, h: s * .9 / .8 }; };
     const pos = i => { const L = layout(), c = i % S.cols, r = Math.floor(i / S.cols); return { x: AREA.x + L.cw * (c + .5), y: AREA.y + L.ch * (r + .5), w: Math.min(L.w, L.cw * .9), h: Math.min(L.h, L.ch * .9) }; };
-    const deal = () => { const [c, r] = LV[Math.min(S.lv, LV.length - 1)]; S.cols = c; S.rows = r; const n = c * r / 2, sp = []; if (S.lv >= 1) sp.push('peek'); if (S.lv >= 1) sp.push('clock'); if (S.lv >= 2) sp.push('shuf');
+    const deal = () => { const [c, r] = LV[Math.min(S.lv, LV.length - 1)]; S.cols = c; S.rows = r; const n = c * r / 2, sp = []; if (S.lv >= 1) sp.push('peek'); if (S.lv >= 1) sp.push('clock'); 
       const faces = arShuf(CARD_FACES.slice()).slice(0, n - sp.length).concat(sp), list = []; faces.forEach(f => { list.push(f, f); });
-      S.cards = arShuf(list).map(f => ({ f, up: 0, gone: 0, flip: 0, wob: 0 })); S.open = []; S.peek = 1.6; S.lock = 1.6; S.cur = 0; fx.pop(`${S.lv + 1}판! 잘 외워요 👀`, 360, 160, '#7a5cff', 34, 1.2); };
+      S.cards = arShuf(list).map(f => ({ f, up: 0, gone: 0, flip: 0, wob: 0 })); S.open = []; S.peek = 1.3; S.lock = 1.3; S.cur = 0; fx.pop(`${S.lv + 1}판! 잘 외워요 👀`, 360, 160, '#7a5cff', 34, 1.2); };
     const faceOf = f => f === 'peek' ? '👀' : f === 'clock' ? '⏰' : f === 'shuf' ? '🔀' : f;
     const shuffle = () => { const idx = S.cards.map((c, i) => i).filter(i => !S.cards[i].gone && !S.cards[i].up); const fs = arShuf(idx.map(i => S.cards[i].f)); idx.forEach((i, k) => { S.cards[i].f = fs[k]; S.cards[i].wob = 1; }); fx.pop('🔀 섞였다!', 360, 160, '#e5484d', 36, 1); Snd.tone(300, .2, 'sawtooth', .06, 160); };
     const flip = i => { if (!S.go || K.over || S.lock > 0) return; const c = S.cards[i]; if (!c || c.gone || c.up) return; c.up = 1; c.flip = 1; S.open.push(i); Snd.tone(700, .04, 'triangle', .05);
-      if (c.f === 'shuf') shuffle();
+      
       if (S.open.length === 2) { const [a, b] = S.open.map(k => S.cards[k]);
         if (a.f === b.f) { S.combo++; S.best = Math.max(S.best, S.combo); S.pairs++; const p = 20 + Math.min(30, (S.combo - 1) * 5); S.pts += p; S.lock = .35;
           S.pend.push([.3, () => { a.gone = b.gone = 1; }]); const P = pos(i); fx.burst(P.x, P.y, ['#ffd23f', '#b896ff', '#fff'], 16, 300, 260, 6); fx.pop(S.combo > 1 ? `콤보 ${S.combo}! +${p}` : `+${p}`, P.x, P.y - 60, '#7a5cff', 28, .8); Snd.good();
-          if (a.f === 'peek') { S.peek = 2; fx.pop('👀 2초 엿보기!', 360, 160, '#2f7bff', 34, 1); } if (a.f === 'clock') K.gain(5, P.x, P.y);
-          S.open = []; if (S.cards.every(c => c.gone || c === a || c === b)) { S.lock = 1.4; S.clearT = 1.4; S.pts += 40; K.gain(5, 360, 300); fx.pop('🎉 판 클리어! +40 · +5초', 360, 420, '#16a34a', 40, 1.4); Snd.fanfare(); } }
-        else { S.combo = 0; S.miss++; S.lock = .75; S.pend.push([.7, () => { a.up = b.up = 0; a.flip = b.flip = 1; }]); S.open = []; Snd.tone(240, .08, 'sine', .06); } } };
+          if (a.f === 'peek') { S.peek = 2; fx.pop('👀 2초 엿보기!', 360, 160, '#2f7bff', 34, 1); } if (a.f === 'clock') K.gain(3, P.x, P.y);
+          S.open = []; if (S.cards.every(c => c.gone || c === a || c === b)) { S.lock = 1.4; S.clearT = 1.4; S.pts += 40; K.gain(3, 360, 300); fx.pop('🎉 판 클리어! +40 · +3초', 360, 420, '#16a34a', 40, 1.4); Snd.fanfare(); } }
+        else { S.combo = 0; S.miss++; S.lock = .75; K.left = Math.max(0, K.left - 1); fx.pop('땡! -1초', 360, 160, '#e5484d', 28, .7); S.pend.push([.7, () => { a.up = b.up = 0; a.flip = b.flip = 1; }]); S.open = []; Snd.tone(240, .08, 'sine', .06); } } };
     const o = { _S: S, start() { S.go = true; deal(); },
       press(b) { if (!S.go || K.over) return; const n = S.cards.length; if (b === 'L') S.cur = (S.cur - 1 + n) % n; else if (b === 'R') S.cur = (S.cur + 1) % n; else if (b === 'U') S.cur = (S.cur - S.cols + n) % n; else if (b === 'D') S.cur = (S.cur + S.cols) % n; else if (b === 'A') flip(S.cur); },
       pointer(type, x, y) { if (type !== 'down') return; for (let i = 0; i < S.cards.length; i++) { const P = pos(i); if (Math.abs(x - P.x) < P.w / 2 && Math.abs(y - P.y) < P.h / 2) { S.cur = i; flip(i); return; } } },
