@@ -2789,15 +2789,15 @@ function arBow(g, x, y, draw, t) { g.save(); g.translate(x, y); g.strokeStyle = 
 function arArrow(g, x, y, ang, len, stuck) { g.save(); g.translate(x, y); g.rotate(ang); g.strokeStyle = '#7a4a22'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(stuck ? -len : -len, 0); g.lineTo(stuck ? -6 : 0, 0); g.stroke();
   g.fillStyle = '#e5484d'; g.beginPath(); g.moveTo(-len, 0); g.lineTo(-len - 12, -8); g.lineTo(-len - 6, 0); g.lineTo(-len - 12, 8); g.fill(); if (!stuck) { g.fillStyle = '#9aa3b5'; g.beginPath(); g.moveTo(6, 0); g.lineTo(-4, -5); g.lineTo(-4, 5); g.fill(); } g.restore(); }
 def({ id: 'archery', name: '궁도 틀린그림 과녁', short: '궁도', img: 'plain', scene: 'fortress', color: '#c0392b', isNew: true,
-  how: ['위아래 두 그림에서 다른 곳을 찾아 톡! 누르면 화살이 날아가 꽂혀요 🏹 3순(라운드)까지, 갈수록 과녁이 멀어지고 차이는 더 작아져요', '빨리 찾을수록 🎯홍심 점수! 다 찾으면 몰기 보너스 + 시간 추가 · 3순 완주하면 남은 시간도 점수! 틀린 데를 3번 누르면 활시위가 끊어져요'],
+  how: ['위아래 두 그림에서 다른 곳을 찾아 톡! 누르면 화살이 날아가 꽂혀요 🏹 시간이 남는 한 4순, 5순… 계속! 갈수록 과녁이 멀어지고 차이는 많아지고 작아져요', '빨리 찾을수록 🎯홍심 점수! 다 찾으면 몰기 보너스 + 시간 추가(뒤로 갈수록 줄어요) · 틀리면 -3초, 3번 틀리면 활시위가 끊어져요 · 금메달은 5순은 가야 해요!'],
   ctl: '👆 다른 곳 톡 · 꾹 누르면 돋보기 · 🔍 힌트(🪙20)',
-  ctrl: [{ id: 'A', label: '🔍 힌트 🪙20' }], tapA: false, medal: [140, 80, 40], fmt: s => s + '점',
+  ctrl: [{ id: 'A', label: '🔍 힌트 🪙20' }], tapA: false, medal: [400, 230, 100], fmt: s => s + '점',
   make(ctx) { const fx = new FX(), K = TK(ctx, fx), daily = AR.daily;
     const S = { pts: 0, go: false, sc: null, round: 0, miss: 0, last: 0, arrows: [], stuck: [], press: null, hintT: 0, hintD: null, molgi: 0, cheer: 0, found: 0, draw: 0, daily, clear: false, dt: 0, hints: 0,
-      finish() { o.score = S.pts; o.coins = Math.round(S.pts / 2) + S.molgi * 5; o.msg = S.daily ? '' : `${S.found}곳 관중 · 몰기 ${S.molgi}번${S.clear ? ' · 3순 완주!' : ''} · ${S.pts}점`; } };
-    const cfg = () => S.daily ? AR.DAILY : AR.ROUNDS[S.round - 1];
+      finish() { o.score = S.pts; o.coins = Math.round(S.pts / 2) + S.molgi * 5; o.msg = S.daily ? '' : `${S.round}순까지 · ${S.found}곳 관중 · 몰기 ${S.molgi}번 · ${S.pts}점`; } };
+    const cfg = () => S.daily ? AR.DAILY : S.round <= AR.ROUNDS.length ? AR.ROUNDS[S.round - 1] : { n: Math.min(9, 4 + S.round), lvl: 2, dist: 145 + (S.round - 3) * 30 };
     const mkScene = () => { if (!S.daily) return arMake(cfg()); const R0 = Math.random; Math.random = seedRnd('pz' + kday()); try { return arMake(Object.assign({ daily: true }, AR.DAILY)); } finally { Math.random = R0; } };
-    const next = () => { if (!S.daily && S.round >= AR.ROUNDS.length) { S.clear = true; const bonus = Math.ceil(K.left); S.pts += bonus; fx.pop('🏹 3순 완주!', 360, 380, '#e5484d', 72, 1.8); fx.pop(`남은 시간 +${bonus}점`, 360, 470, '#7a3a12', 40, 1.8); Snd.fanfare(); K.over = true; K.endT = 0; return; }
+    const next = () => { if (!S.daily && S.round === 3) { S.clear = true; fx.pop('🏹 3순 완주! 계속 갑니다~', 360, 380, '#e5484d', 52, 1.6); }
       S.round++; S.sc = mkScene(); S.stuck = []; S.last = K.el; S.hintD = null; const c = cfg(); fx.pop(S.daily ? '🗓️ 오늘의 그림' : `${S.round}순 · 과녁 ${c.dist}m`, 360, 460, '#7a3a12', 34, 1.3); };
     const toPic = (x, y) => { for (let i = 0; i < 2; i++) { const py = AR_PIC.ys[i]; if (x >= AR_PIC.x && x <= AR_PIC.x + AR_PIC.w && y >= py && y <= py + AR_PIC.h) return { i, sx: (x - AR_PIC.x) / AR_PIC.w * AR.TW * PX.A, sy: (y - py) / AR_PIC.h * AR.TH * PX.A }; } return null; };
     const fromPic = (i, sx, sy) => [AR_PIC.x + sx / (AR.TW * PX.A) * AR_PIC.w, AR_PIC.ys[i] + sy / (AR.TH * PX.A) * AR_PIC.h];
@@ -2814,10 +2814,10 @@ def({ id: 'archery', name: '궁도 틀린그림 과녁', short: '궁도', img: '
         fx.burst(a.x, a.y, ['#fff', '#ffd23f', '#e5484d'], 14, 220, 160, 5); Snd.boom ? Snd.boom() : Snd.hit(); Snd.tone(110, .25, 'sine', .25, 70);
         if (S.sc.diffs.every(d => d.found)) { S.cheer = 2.6; Snd.fanfare();
           if (S.daily) { S.dt = K.el + S.miss * 5; S.done = true; fx.pop('🗓️ 오늘의 그림 완료!', 360, 380, '#e5484d', 60, 1.8); fx.pop(`${S.dt.toFixed(1)}초`, 360, 470, '#7a3a12', 50, 1.8); K.over = true; K.endT = 0; return; }
-          S.molgi++; S.pts += 15; S.molgiT = 2.6; K.left = Math.min(99, K.left + 20); K.gf = .35; fx.pop('🎯 몰기!', 360, 380, '#e5484d', 84, 1.8); fx.pop('지화자~ 🎉 +15점 · +20초', 360, 470, '#7a3a12', 40, 1.8); } }
+          S.molgi++; S.pts += 15; S.molgiT = 2.6; const add = Math.max(8, 23 - S.round * 3); K.left = Math.min(99, K.left + add); K.gf = .35; fx.pop('🎯 몰기!', 360, 380, '#e5484d', 84, 1.8); fx.pop(`지화자~ 🎉 +15점 · +${add}초`, 360, 470, '#7a3a12', 40, 1.8); } }
       else { S.miss++; K.flash = .25; Snd.bad(); S.arrows.push({ fall: true, x: a.x, y: a.y, t: 0, ang: Math.atan2(a.y - a.y0, a.x - a.x0) });
         if (S.daily) { fx.pop('빗나감… +5초', a.x, a.y - 30, '#5a6a88', 30, 1); return; }
-        fx.pop(S.miss >= 3 ? '활시위가 끊어졌어요!' : `빗나감… (${S.miss}/3)`, a.x, a.y - 30, '#5a6a88', S.miss >= 3 ? 40 : 30, 1);
+        K.left = Math.max(0, K.left - 3); fx.pop(S.miss >= 3 ? '활시위가 끊어졌어요!' : `빗나감… -3초 (${S.miss}/3)`, a.x, a.y - 30, '#5a6a88', S.miss >= 3 ? 40 : 30, 1);
         if (S.miss >= 3) { K.over = true; K.endT = 0; Snd.whistle(); } } };
     const o = { _S: S, start() { S.go = true; if (S.daily) { K.left = K.max = 300; } next(); Snd.whistle(); },
       press(b) { if (b !== 'A' || !S.go || K.over || !S.sc) return; if (S.daily) { fx.pop('오늘의 그림은 힌트 없이 도전! 💪', 360, 460, '#5a6a88', 28, 1); return; }
