@@ -3125,30 +3125,45 @@ def({ id: 'cards', name: '카드 짝 맞추기', short: '짝맞추기', img: 'pl
 
 /* ---------- 🧠 스포츠 퀴즈 OX 서바이벌 ---------- */
 const OX_Q = [
-  ['축구는 경기장에서 한 팀에 11명이 뛴다', 1], ['농구는 코트 위에서 한 팀에 5명이 뛴다', 1], ['배구는 코트 위에서 한 팀에 6명이 뛴다', 1], ['야구는 한 팀에 9명이 수비를 한다', 1],
-  ['마라톤 풀코스는 42.195km다', 1], ['올림픽 오륜기의 고리는 5개다', 1], ['테니스에서 0점을 "러브"라고 부른다', 1], ['볼링 퍼펙트게임 점수는 300점이다', 1],
-  ['골프에서 기준 타수보다 1타 적게 치면 "버디"다', 1], ['태권도는 우리나라에서 시작된 무예다', 1], ['씨름은 모래판에서 경기를 한다', 1], ['펜싱 종목에는 플뢰레, 에페, 사브르가 있다', 1],
-  ['양궁 과녁의 정중앙은 노란색이다', 1], ['배드민턴은 셔틀콕을 쳐서 넘기는 운동이다', 1], ['수영 자유형에서는 어떤 영법으로 헤엄쳐도 된다', 1], ['올림픽 금메달은 1위에게 준다', 1],
-  ['농구에서 3점 라인 밖에서 넣은 슛은 4점이다', 0], ['야구 정규 경기는 기본 7이닝이다', 0], ['축구 경기는 전반과 후반 각각 30분이다', 0], ['탁구 한 게임은 21점을 먼저 내면 이긴다', 0],
-  ['볼링 핀은 모두 9개다', 0], ['골프 정규 라운드는 9홀이다', 0], ['마라톤 풀코스는 50km다', 0], ['하계 올림픽은 2년마다 열린다', 0], ['배구 한 세트(5세트 제외)는 15점을 먼저 내면 끝난다', 0],
-  ['축구에서 골키퍼는 자기 팀 페널티 구역 밖에서도 손을 쓸 수 있다', 0], ['테니스 윔블던 대회는 흙(클레이) 코트에서 열린다', 0], ['농구 골대 높이는 2미터다', 0], ['씨름에서 이기면 노란 띠를 준다', 0],
-  ['오산시는 경기도에 있다', 1], ['오산(烏山)의 "오(烏)"는 까마귀라는 뜻이다', 1], ['독산성 세마대는 오산에 있다', 1], ['죽미령은 6·25 전쟁 때 유엔군과 북한군의 첫 지상 전투가 벌어진 곳이다', 1],
-  ['오산시는 강원도에 있다', 0], ['오산천은 바다 위에 떠 있는 섬이다', 0], ['도체전은 "경기도체육대회"를 줄여 부르는 말이다', 1],
-  ['수영 접영은 두 팔을 동시에 앞으로 돌린다', 1], ['핸드볼은 발로 공을 차서 골을 넣는 경기다', 0], ['아이스하키는 공 대신 퍽을 쓴다', 1], ['컬링은 얼음 위에서 스톤을 미끄러뜨리는 경기다', 1],
-  ['역도는 바벨을 들어 올리는 경기다', 1], ['리듬체조는 남자 선수만 출전한다', 0], ['줄다리기는 줄을 상대편 쪽으로 밀어내는 경기다', 0], ['탁구공은 테니스공보다 크다', 0], ['배드민턴 셔틀콕에는 깃털이 달려 있다', 1]];
+  /* 쉬움 */ ['축구는 경기장에서 한 팀에 11명이 뛴다', 1, 0], ['농구는 코트 위에서 한 팀에 5명이 뛴다', 1, 0], ['배구는 코트 위에서 한 팀에 6명이 뛴다', 1, 0], ['야구는 한 팀에 9명이 수비를 한다', 1, 0],
+  ['올림픽 오륜기의 고리는 5개다', 1, 0], ['볼링 핀은 모두 9개다', 0, 0], ['골프 정규 라운드는 9홀이다', 0, 0], ['마라톤 풀코스는 50km다', 0, 0], ['태권도는 우리나라에서 시작된 무예다', 1, 0],
+  ['씨름은 모래판에서 경기를 한다', 1, 0], ['탁구공은 테니스공보다 크다', 0, 0], ['아이스하키는 공 대신 퍽을 쓴다', 1, 0], ['핸드볼은 발로 공을 차서 골을 넣는 경기다', 0, 0], ['컬링은 얼음 위에서 스톤을 미끄러뜨리는 경기다', 1, 0],
+  ['리듬체조는 남자 선수만 출전한다', 0, 0], ['오산시는 경기도에 있다', 1, 0], ['오산시는 강원도에 있다', 0, 0], ['줄다리기는 줄을 상대편 쪽으로 밀어내는 경기다', 0, 0], ['배드민턴 셔틀콕에는 깃털이 달려 있다', 1, 0],
+  ['양궁 과녁의 정중앙은 노란색이다', 1, 0], ['올림픽 금메달은 1위에게 준다', 1, 0], ['수영 배영은 엎드려서 헤엄친다', 0, 0], ['축구 월드컵은 4년마다 열린다', 1, 0], ['볼링공에는 보통 손가락 구멍이 3개 있다', 1, 0],
+  /* 보통 */ ['마라톤 풀코스는 42.195km다', 1, 1], ['테니스에서 0점을 "러브"라고 부른다', 1, 1], ['볼링 퍼펙트게임 점수는 300점이다', 1, 1], ['골프에서 기준 타수보다 1타 적게 치면 "버디"다', 1, 1],
+  ['펜싱 종목에는 플뢰레, 에페, 사브르가 있다', 1, 1], ['농구에서 3점 라인 밖에서 넣은 슛은 4점이다', 0, 1], ['야구 정규 경기는 기본 7이닝이다', 0, 1], ['축구 경기는 전반과 후반 각각 30분이다', 0, 1],
+  ['탁구 한 게임은 21점을 먼저 내면 이긴다', 0, 1], ['탁구 한 게임은 11점을 먼저 내면 이긴다', 1, 1], ['하계 올림픽은 2년마다 열린다', 0, 1], ['배구 한 세트(5세트 제외)는 15점을 먼저 내면 끝난다', 0, 1], ['배구 5세트는 15점을 먼저 내면 끝난다', 1, 1],
+  ['축구에서 골키퍼는 자기 팀 페널티 구역 밖에서도 손을 쓸 수 있다', 0, 1], ['테니스 윔블던 대회는 흙(클레이) 코트에서 열린다', 0, 1], ['수영 접영은 두 팔을 동시에 앞으로 돌린다', 1, 1], ['배드민턴 한 게임은 21점을 먼저 내면 이긴다', 1, 1],
+  ['농구 자유투 한 골은 1점이다', 1, 1], ['골프에서 기준 타수보다 1타 많이 치면 "보기"다', 1, 1], ['골프에서 기준 타수보다 2타 적게 치면 "이글"이다', 1, 1], ['야구에서 볼 4개를 받으면 1루로 걸어 나간다', 1, 1],
+  ['축구에서 한 경기에 옐로카드 2장을 받으면 퇴장이다', 1, 1], ['테니스에서 40 대 40 동점을 "듀스"라고 한다', 1, 1], ['볼링에서 스트라이크 3번 연속을 "터키"라고 한다', 1, 1], ['태권도는 올림픽 정식 종목이다', 1, 1],
+  ['수영 경영 영법은 자유형·배영·평영·접영 4가지다', 1, 1], ['오산(烏山)의 "오(烏)"는 까마귀라는 뜻이다', 1, 1], ['독산성 세마대는 오산에 있다', 1, 1], ['도체전은 "경기도체육대회"를 줄여 부르는 말이다', 1, 1],
+  ['축구에는 오프사이드 반칙이 있다', 1, 1], ['배구는 한 팀이 공을 최대 3번까지 터치해서 넘긴다 (블로킹 제외)', 1, 1], ['핸드볼 골키퍼는 손을 쓸 수 있다', 1, 1], ['평영은 "개구리헤엄"이라고도 부른다', 1, 1],
+  ['1988년 하계 올림픽은 서울에서 열렸다', 1, 1], ['서울 올림픽은 1986년에 열렸다', 0, 1], ['2002년 월드컵은 한국과 일본이 함께 열었다', 1, 1], ['2018년 동계 올림픽은 평창에서 열렸다', 1, 1],
+  /* 어려움 */ ['마라톤 풀코스는 42.195m다', 0, 2], ['농구 골대(림) 높이는 3.05m다', 1, 2], ['농구 골대(림) 높이는 2.5m다', 0, 2], ['축구 골대의 너비는 7.32m다', 1, 2], ['성인 축구 경기에는 5호 공을 쓴다', 1, 2],
+  ['골프 홀컵의 지름은 약 10.8cm다', 1, 2], ['탁구 네트의 높이는 15.25cm다', 1, 2], ['배드민턴 셔틀콕의 깃털은 16개다', 1, 2], ['테니스 4대 메이저 대회 중 프랑스 오픈은 잔디 코트에서 열린다', 0, 2],
+  ['올림픽 오륜기 고리 색에는 흰색이 들어 있다', 0, 2], ['올림픽 오륜의 색은 파랑·노랑·검정·초록·빨강이다', 1, 2], ['야구 홈플레이트는 오각형이다', 1, 2], ['야구 베이스 사이의 거리는 약 27.4m다', 1, 2],
+  ['올림픽 수영 경영 경기장의 길이는 50m다', 1, 2], ['올림픽 양궁 개인전 과녁까지의 거리는 70m다', 1, 2], ['펜싱 에페는 몸 전체가 공격 유효 부위다', 1, 2], ['펜싱 사브르는 찌르기만 할 수 있다', 0, 2],
+  ['컬링 스톤의 무게는 약 20kg이다', 1, 2], ['아이스하키는 골키퍼를 포함해 한 팀에 6명이 링크에 선다', 1, 2], ['럭비 유니언은 한 팀에 15명이 뛴다', 1, 2], ['탁구는 서브를 2번씩 번갈아 넣는다 (10 대 10 전까지)', 1, 2],
+  ['죽미령은 6·25 전쟁 때 유엔군과 북한군의 첫 지상 전투가 벌어진 곳이다', 1, 2], ['축구 월드컵 첫 대회는 1930년에 열렸다', 1, 2], ['골프 파3 홀에서 한 번에 넣는 것을 "앨버트로스"라고 한다', 0, 2], ['골프에서 한 번에 홀에 넣는 것을 "홀인원"이라고 한다', 1, 2],
+  ['씨름은 발바닥이 아닌 몸의 다른 곳이 먼저 땅에 닿으면 진다', 1, 2], ['배구 리베로는 다른 선수와 다른 색 유니폼을 입는다', 1, 2], ['축구 페널티킥은 골대에서 11m 떨어진 곳에서 찬다', 1, 2], ['농구 한 쿼터는 국제 경기에서 12분이다', 0, 2],
+  ['테니스 공은 보통 노란색(형광 연두)이다', 1, 2], ['양궁 과녁은 바깥부터 흰색·검정·파랑·빨강·노랑 순서다', 1, 2]];
 def({ id: 'ox', name: '스포츠 퀴즈 OX 서바이벌', short: 'OX퀴즈', img: 'plain', scene: 'hall', color: '#2f7bff', isNew: true, time: 150,
-  how: ['문제를 보고 ⭕ 구역(왼쪽)이나 ❌ 구역(오른쪽)으로 이동해요! 시간이 끝나면 틀린 쪽 바닥이 와르르~', '하트 3개 · 맞힐수록 연속 보너스 · 갈수록 시간이 짧아지고 가끔 ⚡ 3초 문제! · 친구들이 일부러 헷갈리게 움직이니 속지 마세요'],
+  how: ['문제를 보고 ⭕ 구역(왼쪽)이나 ❌ 구역(오른쪽)으로 이동해요! 시간이 끝나면 틀린 쪽 바닥이 와르르~', '하트 2개 · 쉬운 문제·어려운 문제가 뒤죽박죽! 어려울수록(⭐⭐⭐) 점수 UP · 연속 정답 보너스 · 가끔 ⚡ 3초 문제 · 친구들이 우르르 틀린 쪽으로 몰려가거나 막판에 바꾸니 속지 마세요!'],
   ctl: '◀ ⭕ / ❌ ▶ · 화면 왼쪽·오른쪽 톡',
-  ctrl: [{ id: 'L', label: '◀ ⭕ 맞다' }, { id: 'R', label: '❌ 아니다 ▶' }], tapA: false, medal: [260, 160, 80], fmt: s => s + '점',
+  ctrl: [{ id: 'L', label: '◀ ⭕ 맞다' }, { id: 'R', label: '❌ 아니다 ▶' }], tapA: false, medal: [800, 400, 150], fmt: s => s + '점',
   make(ctx) { const fx = new FX(), K = TK(ctx, fx), others = arShuf(Object.keys(CHARS).filter(c => c !== curChar())), Q = arShuf(OX_Q.slice());
-    const S = { go: false, side: 0, x: 360, hearts: 3, qi: -1, q: null, qT: 0, qMax: 5, phase: 'q', resT: 0, streak: 0, best: 0, pts: 0, right: 0, fall: 0, bots: [], fast: false, collapse: null,
+    const S = { go: false, side: 0, x: 360, hearts: 2, qi: -1, q: null, qT: 0, qMax: 5, phase: 'q', resT: 0, streak: 0, best: 0, pts: 0, right: 0, fall: 0, bots: [], fast: false, collapse: null,
       finish() { o.score = S.pts; o.coins = Math.round(S.pts / 5); o.msg = `${S.right}문제 정답 · 최고 연속 ${S.best}`; } };
     for (let i = 0; i < 5; i++) S.bots.push({ ch: others[i % others.length], x: rand(120, 600), tx: 360, out: 0, fall: 0, smart: rand(.55, .9), y: 0 });
     const next = () => { S.qi++; if (S.qi >= Q.length) { K.over = true; return; } S.q = Q[S.qi]; S.fast = S.qi > 3 && Math.random() < .18; S.qMax = S.fast ? 3 : Math.max(3.2, 5.5 - S.qi * .15); S.qT = S.qMax; S.phase = 'q'; S.collapse = null;
-      for (const b of S.bots) if (!b.out) { b.choice = Math.random() < b.smart ? S.q[1] : 1 - S.q[1]; b.fake = Math.random() < .4; b.tx = rand(90, 300); if (!(b.fake ? 1 - b.choice : b.choice)) b.tx = CW - b.tx; b.switchT = rand(1, S.qMax - .8); } Snd.tone(880, .08, 'triangle', .06); };
+      const hard = S.q[2] === 2, mob = hard && Math.random() < .7;
+      for (const b of S.bots) if (!b.out) { const sm = hard ? (mob ? .15 : .45) : S.q[2] === 1 ? b.smart * .8 : b.smart; b.choice = Math.random() < sm ? S.q[1] : 1 - S.q[1];
+        b.fake = Math.random() < (hard ? .55 : .35); b.tx = rand(90, 300); if (!(b.fake ? 1 - b.choice : b.choice)) b.tx = CW - b.tx;
+        b.switchT = b.fake && Math.random() < .6 ? S.qMax - rand(.45, .9) : rand(1, Math.max(1.2, S.qMax - 1)); }
+      Snd.tone(880, .08, 'triangle', .06); };
     const judge = () => { const ans = S.q[1], mine = S.x < 360 ? 1 : 0; S.phase = 'res'; S.resT = 2; S.collapse = { side: ans ? 1 : 0, t: 0 };
       for (const b of S.bots) if (!b.out) { const bc = b.x < 360 ? 1 : 0; if (bc !== ans) { b.fall = 1; } }
-      if (mine === ans) { S.streak++; S.best = Math.max(S.best, S.streak); S.right++; const p = 10 + (S.streak - 1) * 5 + (S.fast ? 10 : 0); S.pts += p; fx.pop(`정답! +${p}`, S.x, 520, '#16a34a', 34, 1.1); Snd.good(); }
+      if (mine === ans) { S.streak++; S.best = Math.max(S.best, S.streak); S.right++; const p = 10 + Math.min(30, (S.streak - 1) * 5) + [0, 5, 10][S.q[2] || 0] + (S.fast ? 10 : 0); S.pts += p; fx.pop(`정답! +${p}`, S.x, 520, '#16a34a', 34, 1.1); Snd.good(); }
       else { S.streak = 0; S.hearts--; S.fall = 1; fx.pop(`땡! 정답은 ${ans ? '⭕' : '❌'}`, 360, 420, '#e5484d', 40, 1.4); Snd.bad(); K.hurt(0, S.x, 600); } };
     const move = d => { if (S.phase !== 'q' || S.fall > 0) return; S.side = d; };
     const o = { _S: S, start() { S.go = true; next(); },
@@ -3164,7 +3179,7 @@ def({ id: 'ox', name: '스포츠 퀴즈 OX 서바이벌', short: 'OX퀴즈', img
             if (S.bots.every(b => b.out)) for (const b of S.bots) { b.out = 0; b.x = rand(120, 600); } next(); } } },
       draw(g, t) { const bg = g.createLinearGradient(0, 0, 0, CH); bg.addColorStop(0, '#bfe6ff'); bg.addColorStop(1, '#eef8ff'); g.fillStyle = bg; g.fillRect(0, 0, CW, CH);
         /* 문제판 */ g.fillStyle = '#fff'; rr(g, 30, 110, 660, 190, 24); g.fill(); g.strokeStyle = S.fast ? '#ff7a00' : '#2f7bff'; g.lineWidth = 5; g.stroke();
-        if (S.q) { txt(g, `Q${S.qi + 1}${S.fast ? ' ⚡ 빠른 문제!' : ''}`, 360, 140, 20, S.fast ? '#ff7a00' : '#2f7bff');
+        if (S.q) { txt(g, `Q${S.qi + 1} ${['⭐', '⭐⭐', '⭐⭐⭐'][S.q[2] || 0]}${S.fast ? ' ⚡ 빠른 문제!' : ''}`, 360, 140, 20, S.fast ? '#ff7a00' : S.q[2] === 2 ? '#c0392b' : '#2f7bff');
           g.font = '800 26px sans-serif'; const words = S.q[0].split(' '), lines = []; let cur = ''; for (const w of words) { const tt = cur ? cur + ' ' + w : w; if (g.measureText(tt).width > 600) { lines.push(cur); cur = w; } else cur = tt; } lines.push(cur);
           lines.slice(0, 3).forEach((l, i) => txt(g, l, 360, 200 + (i - (lines.length - 1) / 2) * 36, 26, '#1d2a5c'));
           if (S.phase === 'q') { g.fillStyle = '#e3ecff'; rr(g, 60, 272, 600, 14, 7); g.fill(); g.fillStyle = S.qT < 1.5 ? '#e5484d' : '#2f7bff'; rr(g, 60, 272, 600 * clamp(S.qT / S.qMax, 0, 1), 14, 7); g.fill(); } }
@@ -3177,7 +3192,7 @@ def({ id: 'ox', name: '스포츠 퀴즈 OX 서바이벌', short: 'OX퀴즈', img
         /* 친구들 · 나 */ const drawP = (ch, x, fall, me) => { const y = FY + 10 + (fall ? Math.min(600, fall * fall * 900) : 0); g.save(); g.globalAlpha = fall ? Math.max(0, 1 - fall / 1.6) : 1; img(g, 'plain', x, y, me ? 130 : 108, ch ? { ch, rot: fall ? fall * 3 : Math.sin(t * 6 + x) * .05 } : { rot: fall ? fall * 3 : Math.sin(t * 6) * .05 }); g.restore(); if (me && !fall) { g.fillStyle = '#2f7bff'; rr(g, x - 20, y - 160, 40, 22, 8); g.fill(); txt(g, '나', x, y - 149, 14, '#fff'); } };
         for (const b of S.bots) if (!b.out) drawP(b.ch, b.x, b.fall, false);
         drawP(null, S.x, S.fall, true);
-        for (let i = 0; i < 3; i++) txt(g, i < S.hearts ? '❤️' : '🤍', 300 + i * 40, 330, 30, '#000');
+        for (let i = 0; i < 2; i++) txt(g, i < S.hearts ? '❤️' : '🤍', 340 + i * 40, 330, 30, '#000');
         if (S.streak > 1) txt(g, `🔥 ${S.streak}연속 정답!`, 360, 370, 24, '#e8803a', 'center', '#fff');
         hudT(g, K, 'OX퀴즈', S.pts + '점', Math.round(S.pts / 5)); hurtFx(g, K); fx.draw(g); } };
     return o; } });
@@ -6207,6 +6222,13 @@ function openStats() { const docs = Rank.merged(), wk = typeof kweek === 'functi
   card.querySelector('.x').onclick = () => ov.remove(); ov.onclick = e => { if (e.target === ov) ov.remove(); }; ov.appendChild(card); document.body.appendChild(ov); }
 window.__S50 = { RETIRED, BUB, openStats, morphCh };
 Office.log({ sys: '🆕 대규모 업데이트! 🃏 카드 짝 맞추기 · 🧠 OX 서바이벌 (시청 1층) · 💬 말풍선 스킨 · 🪄 변신 물약 · 🛸🦄🐉 새 탈것 · 💎 부자 칭호 단계 · 👊 때리면 1🪙씩 뺏어요!', medal: 1 });
+
+/* ---------- 🧠 OX 퀴즈 기록 초기화 (v86 난이도 개편 이전 기록 무효) ---------- */
+{ const OXV = 2;
+  if (Save.oxv !== OXV) { delete Save.b2.ox; if (Save.wk && Save.wk.b) delete Save.wk.b.ox; if (Save.mo && Save.mo.b) delete Save.mo.b.ox; Save.oxv = OXV; persist(); Rank.lastSent = ''; }
+  const sm = Rank.summary; Rank.summary = function () { const o = sm.call(this); o.oxv = OXV; return o; };
+  const mr = Rank.mergeRemote; Rank.mergeRemote = function (d) { if (d && d.oxv !== OXV && d.b && d.b.ox != null) { d = Object.assign({}, d, { b: Object.assign({}, d.b) }); delete d.b.ox; } return mr.call(this, d); };
+  const sl = Rank.sportList; Rank.sportList = function (gd) { const L = sl.call(this, gd); if (gd.id !== 'ox') return L; const ok = new Set(this.merged().filter(d => d.oxv === OXV).map(d => d.id)); return L.filter(r => ok.has(r.id)); }; }
 
 }
 </script>
