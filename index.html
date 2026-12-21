@@ -2817,7 +2817,7 @@ def({ id: 'archery', name: '궁도 틀린그림 과녁', short: '궁도', img: '
           S.molgi++; S.pts += 15; S.molgiT = 2.6; const add = Math.max(8, 23 - S.round * 3); K.left = Math.min(99, K.left + add); K.gf = .35; fx.pop('🎯 몰기!', 360, 380, '#e5484d', 84, 1.8); fx.pop(`지화자~ 🎉 +15점 · +${add}초`, 360, 470, '#7a3a12', 40, 1.8); } }
       else { S.miss++; K.flash = .25; Snd.bad(); S.arrows.push({ fall: true, x: a.x, y: a.y, t: 0, ang: Math.atan2(a.y - a.y0, a.x - a.x0) });
         if (S.daily) { fx.pop('빗나감… +5초', a.x, a.y - 30, '#5a6a88', 30, 1); return; }
-        K.left = Math.max(0, K.left - 3); fx.pop(S.miss >= 3 ? '활시위가 끊어졌어요!' : `빗나감… -3초 (${S.miss}/3)`, a.x, a.y - 30, '#5a6a88', S.miss >= 3 ? 40 : 30, 1);
+        if (K.shield > 0) { K.shield--; S.miss--; fx.pop('🛡 보호막! 빗나감을 막았어요', a.x, a.y - 70, '#2f7bff', 30, 1.1); return; } K.left = Math.max(0, K.left - 3); fx.pop(S.miss >= 3 ? '활시위가 끊어졌어요!' : `빗나감… -3초 (${S.miss}/3)`, a.x, a.y - 30, '#5a6a88', S.miss >= 3 ? 40 : 30, 1);
         if (S.miss >= 3) { K.over = true; K.endT = 0; Snd.whistle(); } } };
     const o = { _S: S, start() { S.go = true; if (S.daily) { K.left = K.max = 300; } next(); Snd.whistle(); },
       press(b) { if (b !== 'A' || !S.go || K.over || !S.sc) return; if (S.daily) { fx.pop('오늘의 그림은 힌트 없이 도전! 💪', 360, 460, '#5a6a88', 28, 1); return; }
@@ -3104,7 +3104,7 @@ def({ id: 'cards', name: '카드 짝 맞추기', short: '짝맞추기', img: 'pl
           S.pend.push([.3, () => { a.gone = b.gone = 1; }]); const P = pos(i); fx.burst(P.x, P.y, ['#ffd23f', '#b896ff', '#fff'], 16, 300, 260, 6); fx.pop(S.combo > 1 ? `콤보 ${S.combo}! +${p}` : `+${p}`, P.x, P.y - 60, '#7a5cff', 28, .8); Snd.good();
           if (a.f === 'peek') { S.peek = 2; fx.pop('👀 2초 엿보기!', 360, 160, '#2f7bff', 34, 1); } if (a.f === 'clock') K.gain(3, P.x, P.y);
           S.open = []; if (S.cards.every(c => c.gone || c === a || c === b)) { S.lock = 1.4; S.clearT = 1.4; S.pts += 40; K.gain(3, 360, 300); fx.pop('🎉 판 클리어! +40 · +3초', 360, 420, '#16a34a', 40, 1.4); Snd.fanfare(); } }
-        else { S.combo = 0; S.miss++; S.lock = .75; K.left = Math.max(0, K.left - 1); fx.pop('땡! -1초', 360, 160, '#e5484d', 28, .7); S.pend.push([.7, () => { a.up = b.up = 0; a.flip = b.flip = 1; }]); S.open = []; Snd.tone(240, .08, 'sine', .06); } } };
+        else { S.combo = 0; S.miss++; S.lock = .75; if (K.shield > 0) { K.shield--; fx.pop('🛡 보호막!', 360, 160, '#2f7bff', 28, .9); } else { K.left = Math.max(0, K.left - 1); fx.pop('땡! -1초', 360, 160, '#e5484d', 28, .7); } S.pend.push([.7, () => { a.up = b.up = 0; a.flip = b.flip = 1; }]); S.open = []; Snd.tone(240, .08, 'sine', .06); } } };
     const o = { _S: S, start() { S.go = true; deal(); },
       press(b) { if (!S.go || K.over) return; const n = S.cards.length; if (b === 'L') S.cur = (S.cur - 1 + n) % n; else if (b === 'R') S.cur = (S.cur + 1) % n; else if (b === 'U') S.cur = (S.cur - S.cols + n) % n; else if (b === 'D') S.cur = (S.cur + S.cols) % n; else if (b === 'A') flip(S.cur); },
       pointer(type, x, y) { if (type !== 'down') return; for (let i = 0; i < S.cards.length; i++) { const P = pos(i); if (Math.abs(x - P.x) < P.w / 2 && Math.abs(y - P.y) < P.h / 2) { S.cur = i; flip(i); return; } } },
@@ -3164,7 +3164,7 @@ def({ id: 'ox', name: '스포츠 퀴즈 OX 서바이벌', short: 'OX퀴즈', img
     const judge = () => { const ans = S.q[1], mine = S.x < 360 ? 1 : 0; S.phase = 'res'; S.resT = 2; S.collapse = { side: ans ? 1 : 0, t: 0 };
       for (const b of S.bots) if (!b.out) { const bc = b.x < 360 ? 1 : 0; if (bc !== ans) { b.fall = 1; } }
       if (mine === ans) { S.streak++; S.best = Math.max(S.best, S.streak); S.right++; const p = 10 + Math.min(30, (S.streak - 1) * 5) + [0, 5, 10][S.q[2] || 0] + (S.fast ? 10 : 0); S.pts += p; fx.pop(`정답! +${p}`, S.x, 520, '#16a34a', 34, 1.1); Snd.good(); }
-      else { S.streak = 0; S.hearts--; S.fall = 1; fx.pop(`땡! 정답은 ${ans ? '⭕' : '❌'}`, 360, 420, '#e5484d', 40, 1.4); Snd.bad(); K.hurt(0, S.x, 600); } };
+      else { S.streak = 0; if (K.shield > 0) { K.shield--; fx.pop('🛡 보호막! 하트를 지켰어요', 360, 470, '#2f7bff', 34, 1.4); fx.pop(`정답은 ${ans ? '⭕' : '❌'}`, 360, 420, '#e5484d', 32, 1.4); Snd.good(); S.saved = 1; S.x = ans ? 185 : 535; fx.burst(S.x, 600, ['#2f7bff', '#fff'], 18, 260, 200, 6); } else { S.hearts--; S.fall = 1; fx.pop(`땡! 정답은 ${ans ? '⭕' : '❌'}`, 360, 420, '#e5484d', 40, 1.4); Snd.bad(); K.flash = .4; } } };
     const move = d => { if (S.phase !== 'q' || S.fall > 0) return; S.side = d; };
     const o = { _S: S, start() { S.go = true; next(); },
       press(b) { if (!S.go || K.over) return; if (b === 'L') move(-1); else if (b === 'R') move(1); },
