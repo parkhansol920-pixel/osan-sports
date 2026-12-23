@@ -5239,9 +5239,13 @@ function syLocal(d, nick) { try { localStorage.setItem(SKEY, d); if (nick) local
 /* 저장할 때마다 서버에 (2.5초 모아서) */
 const syJs = () => { const t0 = Save.syncT; delete Save.syncT; const js = JSON.stringify(Save); if (t0 !== undefined) Save.syncT = t0; return js; }; SY.last = syJs();
 { const p0 = persist; persist = function () { if (SY.acct && !SY.adopting) { const js = syJs(); if (js !== SY.last) { SY.last = js; Save.syncT = syNow(); } } p0(); if (SY.acct && SY.ready && SY.dirty !== Save.syncT) { SY.dirty = Save.syncT; clearTimeout(SY.t); SY.t = setTimeout(syPush, 2500); } }; }
-function syPush() { if (!SY.acct || !syOn()) return; syDb().ref(`acct/${SY.acct}/save`).set({ d: JSON.stringify(Save), nick: Rank.nick || '', t: Save.syncT || syNow(), by: syUid() }).catch(e => console.warn('sync push', e && e.code)); }
+/* v52: 덮어쓰기 방지 — 내가 마지막으로 맞춘 뒤 다른 기기가 더 새로 저장했으면, 내 옛날 진행으로 덮지 않고 그쪽을 받아와요 */
+function syPush() { if (!SY.acct || !syOn() || SY.adopting) return; const me = syUid(), body = { d: JSON.stringify(Save), nick: Rank.nick || '', t: Save.syncT || syNow(), by: me }; let clash = null;
+  syDb().ref(`acct/${SY.acct}/save`).transaction(cur => { clash = null; if (cur && cur.by && cur.by !== me && (cur.t || 0) > (SY.base || 0) && (cur.t || 0) > (Save.syncT || 0) - 500) { clash = cur; return; } return body; }, (err, ok, snap) => {
+    if (err) { console.warn('sync push', err && err.code); return; } if (ok) { SY.base = body.t; return; }
+    const v = clash || (snap && snap.val()); if (v && v.d) { if (state === 'play') { SY.later = true; return; } SY.adopting = true; syLocal(v.d, v.nick); sxToast('📱 다른 기기의 최신 진행을 불러왔어요'); setTimeout(() => location.reload(), 700); } }, false); }
 /* 서버가 더 최신이면 받아오기 (시작할 때 · 다시 이 탭으로 돌아올 때) */
-async function syPull(why) { if (!SY.acct || !syOn()) return; try { const s = await syDb().ref(`acct/${SY.acct}/save`).once('value'), v = s.val(); SY.ready = true;
+async function syPull(why) { if (!SY.acct || !syOn()) return; try { const s = await syDb().ref(`acct/${SY.acct}/save`).once('value'), v = s.val(); SY.ready = true; if (v && (v.by === syUid() || (v.t || 0) <= (Save.syncT || 0) + 500)) SY.base = Math.max(SY.base || 0, v.t || 0);
     if (v && v.d && v.by !== syUid() && (v.t || 0) > (Save.syncT || 0) + 500) { if (state === 'play') { SY.later = true; return; } SY.adopting = true; syLocal(v.d, v.nick); sxToast('📱 다른 기기의 진행을 불러왔어요'); setTimeout(() => location.reload(), 700); return; }
     if (!v || (Save.syncT || 0) > (v.t || 0)) syPush(); } catch (e) { SY.ready = true; console.warn('sync pull', e && e.code); } }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syPull('focus'); else if (SY.acct && SY.ready) { clearTimeout(SY.t); syPush(); } });
@@ -6338,6 +6342,45 @@ function santaOn() { const d = kday(); return d >= '2026-12-21' && d <= '2026-12
     } catch (e) {} }); }
   window.__S51 = { where, plan, L };
   if (santaOn()) Office.log({ sys: '🎅 크리스마스 주간! 산타가 썰매를 끌고 오산 곳곳을 돌아다니고 있어요. 찾아서 부딪히면 🎁 선물 (하루 1번) · 박한솔 주무관은 휴가 중 🏖️', medal: 1 }); }
+
+/* ===================== 🪙 관리자 코인 지급 (복구용) ===================== */
+/* 관리자가 grant/<계정>/<id> 에 {n, msg} 를 올리면, 그 사람 기기가 한 번만 받아서 코인에 더해요 */
+Save.grants = Save.grants || [];
+{ const sm = Rank.summary; Rank.summary = function () { const o = sm.call(this); o.co = Save.coins || 0; return o; }; }
+const GR = { refs: [] };
+function grKeys() { const ks = []; if (SY.acct) ks.push(SY.acct); if (Office.O.uid && !ks.includes(Office.O.uid)) ks.push(Office.O.uid); return ks; }
+function grListen() { const db = Office.O.db; if (!db) return; GR.refs.forEach(r => r.off()); GR.refs = [];
+  for (const k of grKeys()) { const ref = db.ref('grant/' + k); GR.refs.push(ref);
+    ref.on('child_added', async s => { const v = s.val() || {}, id = s.key; if (!(+v.n > 0) || v.c || Save.grants.includes(id)) return;
+      try { const r = await ref.child(id).transaction(cur => { if (!cur || cur.c) return; cur.c = Office.O.uid; return cur; }); if (!r.committed) return; } catch (e) { console.warn('grant', e && e.code); return; }
+      const n = Math.min(1000000, Math.floor(+v.n)); Save.coins += n; Save.grants.push(id); Save.grants = Save.grants.slice(-50); persist(); try { setCoins(); } catch (e) {}
+      try { Snd.fanfare ? Snd.fanfare() : Snd.good(); } catch (e) {}
+      sxToast(`🎁 관리자가 코인 ${n.toLocaleString()}개를 보내 줬어요!${v.msg ? ' · ' + String(v.msg).slice(0, 40) : ''}`);
+      try { Office.log({ sys: `🎁 코인 ${n.toLocaleString()}개 받음${v.msg ? ' · ' + String(v.msg).slice(0, 40) : ''}`, medal: 1 }); } catch (e) {}
+      try { await ref.child(id).remove(); } catch (e) {} }, () => {}); } }
+{ let last = ''; setInterval(() => { if (!Office.O.db || !Office.O.uid) return; const k = grKeys().join(','); if (k !== last) { last = k; grListen(); } }, 1500); }
+
+function openGrant() { sxPanel('🪙 코인 지급 (관리자)', b => {
+    const n0 = document.createElement('div'); n0.className = 'wnote'; n0.innerHTML = '코인이 사라진 분께 복구해 줄 때 써요. 받는 사람이 접속해 있으면 바로, 아니면 다음에 들어올 때 들어가요.<br>옆 숫자는 그 사람이 마지막으로 접속했을 때의 코인이에요.'; b.appendChild(n0);
+    const q = document.createElement('input'); q.className = 'syin grsearch'; q.placeholder = '닉네임 검색'; q.style.width = '100%'; q.addEventListener('keydown', e => e.stopPropagation()); b.appendChild(q);
+    const list = document.createElement('div'); list.className = 'grlist'; b.appendChild(list);
+    const form = document.createElement('div'); form.className = 'grform'; form.innerHTML = '<div class="grwho wnote">받을 사람을 위에서 골라 주세요</div><div class="grq"></div><input class="syin gramt" inputmode="numeric" placeholder="코인 개수 (예: 1500)"><input class="syin grmsg" maxlength="40" placeholder="메시지 (예: 사라진 코인 복구해 드려요)"><button class="big">🪙 보내기</button><div class="wnote grres"></div>'; b.appendChild(form);
+    form.querySelectorAll('input').forEach(i => i.addEventListener('keydown', e => e.stopPropagation()));
+    const quick = form.querySelector('.grq'); [100, 500, 1000, 3000].forEach(v => { const bt = document.createElement('button'); bt.className = 'ntopt'; bt.textContent = '+' + v; bt.onclick = () => { const a = form.querySelector('.gramt'); a.value = (+a.value || 0) + v; }; quick.appendChild(bt); });
+    let pick = null; const docs = Rank.merged().filter(d => d.nick || Rank.names[d.id]).map(d => ({ key: (typeof d.acct === 'string' && d.acct) || d.id, nick: (d.nick || Rank.names[d.id] || '').slice(0, 12), co: +d.co, me: d.id === Rank.me }));
+    const draw = () => { const s = q.value.trim(); list.innerHTML = ''; const L = docs.filter(d => !s || d.nick.includes(s)).sort((a, b) => a.nick.localeCompare(b.nick, 'ko')).slice(0, 60);
+      if (!L.length) { list.innerHTML = '<div class="wnote">찾는 사람이 없어요 (랭킹에 이름이 올라간 사람만 보여요)</div>'; return; }
+      for (const d of L) { const r = document.createElement('button'); r.className = 'witem' + (pick === d ? ' on' : ''); r.innerHTML = '<b></b><span></span>'; r.querySelector('b').textContent = d.nick + (d.me ? ' (나)' : ''); r.querySelector('span').textContent = isFinite(d.co) ? '🪙 ' + d.co.toLocaleString() : '🪙 기록 없음'; r.onclick = () => { pick = d; form.querySelector('.grwho').textContent = `받는 사람: ${d.nick}`; draw(); }; list.appendChild(r); } };
+    q.oninput = draw; draw();
+    form.querySelector('.big').onclick = async () => { const res = form.querySelector('.grres'), n = Math.floor(+form.querySelector('.gramt').value || 0), msg = form.querySelector('.grmsg').value.replace(/\s+/g, ' ').trim();
+      if (!pick) { res.textContent = '받을 사람을 먼저 골라 주세요'; Snd.bad(); return; } if (!(n > 0) || n > 100000) { res.textContent = '1 ~ 100,000 사이로 적어 주세요'; Snd.bad(); return; }
+      if (!confirm(`${pick.nick}님에게 코인 ${n.toLocaleString()}개를 보낼까요?`)) return;
+      try { await Office.O.db.ref('grant/' + pick.key).push({ n, msg, by: Office.O.uid, t: TS() }); res.textContent = `✅ ${pick.nick}님에게 ${n.toLocaleString()}개 보냈어요!`; Snd.good(); form.querySelector('.gramt').value = ''; }
+      catch (e) { res.textContent = '보내지 못했어요 · Firebase 규칙에 grant 항목을 추가해야 해요'; Snd.bad(); } };
+  }); }
+{ const ob = adminBtn; adminBtn = function () { ob(); let g = $('grBtn'); if (!isAdmin()) { if (g) g.remove(); return; } if (g || !$('ntBtn')) return; g = document.createElement('button'); g.className = 'pbtn'; g.id = 'grBtn'; g.innerHTML = '🪙<span class="lb"> 지급</span>'; g.onclick = () => { Snd.init(); openGrant(); }; $('ntBtn').after(g); }; }
+{ const st = document.createElement('style'); st.textContent = '.grlist{display:grid;gap:6px;max-height:34vh;overflow:auto;margin:8px 0}.grlist .witem.on{outline:3px solid #f2b632}.grform{display:grid;gap:8px;margin-top:6px}.grq{display:flex;gap:6px;flex-wrap:wrap}.grform .syin,.grsearch{font-size:15px!important;letter-spacing:0!important;text-align:left!important;font-weight:600}'; document.head.appendChild(st); }
+window.__S52 = { openGrant, grListen, GR };
 
 }
 </script>
